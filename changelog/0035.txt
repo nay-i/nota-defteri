@@ -1,0 +1,1 @@
+- [2026-12-18.5] yeni taban sürüm: 2026-12-18.4 + kendi sitede çalışırken (Claude dışında) PDF/PNG/eser dosyası kaydetme doğrudan tarayıcı indirmesiyle

@@ -1,0 +1,1 @@
+- [2026-12-17.2] yeni taban sürüm: 2026-12-17.1 + gerçek kanun kaydı (Çalma sesi: Kanun gerçek kayıt, 19 örnek; nd-voice değeri kanunk, varsayılan)

@@ -1,0 +1,119 @@
+<section class="view" id="v-usul" aria-labelledby="h-usul">
+  <div id="usListView">
+    <h1 id="h-usul">Usul</h1>
+    <p class="lead">Usulü seçin, vuruşlarını görün, metronomla çalın.</p>
+    <ul class="seg" id="usTabs" aria-label="Usul grubu">
+      <li><button type="button" aria-pressed="true">Küçük</button></li>
+      <li><button type="button" aria-pressed="false">Büyük</button></li>
+      <li><button type="button" aria-pressed="false">Dizi</button></li>
+    </ul>
+    <label class="field" style="margin-bottom:12px">Usul ara<input id="usSearch" type="search" placeholder="Ara" autocomplete="off"></label>
+    <div class="actions" style="margin:0 0 12px"><button class="btn primary" type="button" id="qzOpen">Usul testi</button><button class="btn" type="button" id="usAdd">+ Usul ekle</button></div>
+    <p class="info" id="usMsg" aria-live="polite"></p>
+    <div id="usItems"></div>
+    <p class="note">Kalıplar, Arel’e dayanan usul-aruz kalıplarından (Rast Müzikoloji Dergisi, 2017) ve Özkan’ın usul notlarından alındı; nazariyat danışmanı onayı bekliyor. Büyük usuller, dizi usuller ve kudüm velveleleri sonraki adımda eklenecek.</p>
+  </div>
+  <div id="usDetail" hidden>
+    <div class="hd">
+      <button class="btn" type="button" id="usBack" aria-label="Usul listesine dön">← Liste</button>
+      <h1 id="usTitle"></h1>
+      <span style="margin-left:auto;display:flex;gap:8px"><button class="btn" type="button" id="usEditB">Düzenle</button><button class="btn" type="button" id="usDelB" hidden>Sil</button></span>
+    </div>
+    <div class="meta">
+      <div id="usChips" style="display:flex;gap:8px;flex-wrap:wrap"></div>
+      <ul class="seg" id="usMer" aria-label="Mertebe" style="margin:0">
+        <li><button type="button" data-m="4" aria-pressed="true">/4</button></li>
+        <li><button type="button" data-m="8" aria-pressed="false">/8</button></li>
+      </ul>
+    </div>
+    <div class="panel" id="usMeta" hidden style="margin-bottom:14px">
+      <label class="field">Usulün adı<input id="usMn" maxlength="40" autocomplete="off" placeholder="Örn. Yeni Usul"></label>
+      <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:8px">
+        <label class="field" style="flex:1;min-width:110px">Zaman sayısı<input id="usMz" type="number" min="2" max="32" inputmode="numeric"></label>
+        <label class="field" style="flex:1;min-width:110px">Ölçü birimi<select id="usMd"><option value="4">/4</option><option value="8">/8</option></select></label>
+        <label class="field" style="flex:1;min-width:110px">Grup<select id="usMg"><option value="0">Küçük</option><option value="1">Büyük</option><option value="2">Dizi</option></select></label>
+      </div>
+      <p class="note" id="usMnote" style="margin:8px 0 0"></p>
+      <div class="actions" style="margin-top:8px"><button class="btn primary" type="button" id="usMsave">Usulü kaydet</button><button class="btn" type="button" id="usMcancel">Vazgeç</button></div>
+      <p class="info" id="usMm" aria-live="polite"></p>
+    </div>
+    <ul class="seg" id="usKal" aria-label="Kalıp seçimi" style="margin:0 0 12px"></ul>
+    <div class="panel usplay">
+      <div class="staffwrap"><svg class="staff" id="usSvg" viewBox="0 0 640 190" style="min-width:0;width:100%" role="img" aria-label="Usulün vuruş yazısı"></svg></div>
+      <p class="note" style="margin:6px 0 0">Üst çizgi sağ el (düm, te), alt çizgi sol el (tek, ke, kâ).</p>
+      <div class="kud" id="usKud"></div>
+      <div class="us-play">
+        <button class="btn primary" type="button" id="usPlay">Çal</button>
+        <div class="us-tempo">
+          <button class="btn" type="button" id="bpmM" aria-label="Tempoyu azalt">−</button>
+          <strong class="bpmn"><span id="bpmV">90</span> BPM</strong>
+          <button class="btn" type="button" id="bpmP" aria-label="Tempoyu artır">+</button>
+        </div>
+      </div>
+      <input id="bpm" type="range" min="40" max="200" value="90" style="width:100%;margin:8px 0 0" aria-label="Tempo">
+    </div>
+    <details class="usac" id="usSes"><summary>Çalgı ve ses</summary><div class="in">
+      <ul class="seg" id="instr" aria-label="Çalgı seçimi" style="justify-content:center;margin:10px 0">
+        <li><button type="button" aria-pressed="true">Kudüm</button></li>
+        <li><button type="button" aria-pressed="false">Bendir</button></li>
+        <li><button type="button" aria-pressed="false">Zilli bendir</button></li>
+        <li><button type="button" aria-pressed="false">Halile</button></li>
+      </ul>
+      <div class="slr"><label for="usVol">Ses</label><output><span id="volV">70</span>%</output><input id="usVol" type="range" min="10" max="100" value="70"></div>
+      <div class="slr"><label for="usSt">Kuvvetli vuruş <small>düm, te</small></label><output><span id="stV">100</span>%</output><input id="usSt" type="range" min="0" max="150" value="100"></div>
+      <div class="slr"><label for="usWk">Zayıf vuruş <small>tek, ke, kâ</small></label><output><span id="wkV">100</span>%</output><input id="usWk" type="range" min="0" max="150" value="100"></div>
+      <div class="slr"><label for="usRev">Yankı</label><output><span id="revV">20</span>%</output><input id="usRev" type="range" min="0" max="80" value="20"></div>
+      <!-- ==[ÖZELLİK: düm / tek perde ayarı · Claude]== -->
+      <div class="slr"><label for="usPd">Düm perdesi <small>pes ↔ tiz</small></label><output><span id="pdV">0</span> sent</output><input id="usPd" type="range" min="-600" max="600" step="5" value="0"></div>
+      <div class="slr"><label for="usPdN">Düm, isimle perde</label><select id="usPdN"></select></div><p class="note" id="pdN"></p>
+      <div class="slr"><label for="usPt">Tek perdesi <small>te, ke, kâ dahil</small></label><output><span id="ptV">0</span> sent</output><input id="usPt" type="range" min="-600" max="600" step="5" value="0"></div>
+      <div class="slr"><label for="usPtN">Tek, isimle perde</label><select id="usPtN"></select></div><p class="note" id="ptN"></p>
+      <div class="actions" style="margin:4px 0"><button class="btn" type="button" id="usPdT">Düm dene</button><button class="btn" type="button" id="usPtT">Tek dene</button><button class="btn" type="button" id="usPR">Perdeleri sıfırla</button></div>
+      <p class="note">Kayıtlı kudümde düm yaklaşık 175 Hz (Fa3), tek yaklaşık 196 Hz (Sol3) ölçüldü; isimle seçim bu değerlere göre hesaplanır (kendi yüklediğiniz kayıtlarda ve diğer çalgılarda yalnızca sent farkı geçerlidir, isimler yaklaşıktır). 100 sent = bir yarım ses (12-TET), 1200 sent = bir oktav. Düm ve tek birbirinden bağımsızdır; ayar tüm usullerde, testlerde ve kayıtlı ses dosyalarında geçerlidir.</p>
+      <!-- ==[/ÖZELLİK: düm / tek perde ayarı]== -->
+      <label class="chk"><input type="checkbox" id="tick"> Her zamanda tık sesi</label>
+      <div class="actions" style="margin-top:6px"><button class="btn" type="button" id="usLvR">Seviyeleri sıfırla</button></div>
+      <p class="note" id="instrNote"></p>
+      <details class="usac" style="margin:10px 0 0"><summary>Gerçek ses dosyaları</summary>
+        <p class="note">Kendi kudüm, bendir veya zilli bendir kayıtlarınızı vuruş başına yükleyin (wav, mp3 veya m4a; en çok 3 MB; kayıt tek bir vuruş olmalı). Kayıtlar yalnızca bu cihazın tarayıcısında saklanır. Yüklenmeyen vuruşlar sentez sesle çalar. Kudüm için düm, dü, tek, te, ke, ka, me ve hek kayıtları hazır gelir; düm, tek, te ve ke için ikinci bir kayıt da vardır ve çalarken karışık kullanılır. Bendir düm ve tek kayıtları hazır gelir (Barış Bozkurt, Freesound #140291; xserra’nın mono sürümü #218920; CC BY 4.0); bendirde te ve ke vuruşları tek kaydından türetilir.</p>
+        <div id="usSmp"></div><p class="info" id="usSmpMsg" aria-live="polite"></p>
+      </details>
+    </div></details>
+    <details id="edD" class="usac"><summary>Kalıp yaz (vuruş editörü)</summary><div class="in">
+        <p class="note">Süreyi ve vuruşu seçin; vuruşlar sırayla eklenir. “+” kuvvetli, “'” orta, “−” zayıf vuruş işaretidir; işaret yazılmazsa vuruş kendi doğal şiddetinde çalar. Porteyi dokunarak da bir vuruşu seçebilirsiniz. Bir vuruşa dokunursanız seçilir, vuruş ya da süre tuşuna basınca o vuruş değişir. Toplam süre usulün zaman sayısına eşit olunca kaydedebilirsiniz. Velveleler yalnızca bu cihazın tarayıcısında saklanır.</p>
+        <label class="field" style="margin-top:8px">Ad<input id="usVn" placeholder="1. Tip Velvele" autocomplete="off"></label>
+        <div class="edstrip" id="edStrip" role="group" aria-label="Vuruşlar"></div>
+        <p class="info" id="edInfo" aria-live="polite"></p>
+        <div class="edkeys" id="edKeys" role="group" aria-label="Vuruş"></div>
+        <div class="edkeys" id="edDur" role="group" aria-label="Süre (zaman)"></div>
+        <div class="edkeys" id="edAcc" role="group" aria-label="Vuruş şiddeti"></div>
+        <div class="actions"><button class="btn" type="button" id="edDel">⌫ Sil</button><button class="btn" type="button" id="edClr">Temizle</button><button class="btn" type="button" id="edPlay" disabled>Dinle</button><button class="btn primary" type="button" id="usVs">Kaydet</button><button class="btn" type="button" id="usVdel" hidden>Seçili velveleyi sil</button></div>
+        <div class="staffwrap" style="margin-top:8px"><svg class="staff" id="edSvg" viewBox="0 0 640 190" style="min-width:460px" role="img" aria-label="Yazılan kalıbın vuruş yazısı"></svg></div>
+        <details style="margin-top:8px"><summary style="cursor:pointer;min-height:32px">Metinle yaz (ileri düzey)</summary>
+          <p class="note">Her vuruşu “ad:süre” biçiminde yazın. Örnek: Düm:1 Te:0.5 Ke:0.5 Tek:2. Vuruşlar: düm, dü, tek, te, ke, kâ, me, hek. Editörde vuruş varsa kaydederken editör kullanılır.</p>
+          <label class="field"><textarea class="data" id="usVt" spellcheck="false" placeholder="Düm:1 Te:0.5 Ke:0.5 ..."></textarea></label>
+        </details>
+        <p class="info" id="usVm" aria-live="polite"></p>
+      </div></details>
+    <details class="usac" id="usEs"><summary>Bu usulle yazılmış eserler</summary><div class="in"><div id="usWorks"></div></div></details>
+  </div>
+  <div id="qzView" hidden>
+    <div style="display:flex;align-items:center;gap:10px;margin-bottom:10px">
+      <button class="btn" type="button" id="qzBack" aria-label="Usul listesine dön">← Liste</button>
+      <h1 style="margin:0">Usul testi</h1>
+    </div>
+    <ul class="seg" id="qzMode" aria-label="Soru türü"><li><button type="button" aria-pressed="true">Sesli</button></li><li><button type="button" aria-pressed="false">Görsel</button></li></ul>
+    <p class="info" id="qzSt" style="margin:0 0 4px;font-weight:700"></p>
+    <p class="info" id="qzSc" style="margin:0 0 8px">Doğru: 0 / 0</p>
+    <div class="panel" style="margin-bottom:12px">
+      <p style="margin:0 0 10px;font:700 20px var(--serif)">Hangi usul?</p>
+      <div class="actions" style="margin:0 0 10px"><button class="btn primary" type="button" id="qzSnd">Dinle</button></div>
+      <div id="qzWrap" class="staffwrap" hidden><svg class="staff" id="qzSvg" viewBox="0 0 640 190" style="min-width:460px" role="img" aria-label="Usulün vuruş yazısı"></svg></div>
+    </div>
+    <div id="qzOpts"></div>
+    <p class="info" id="qzFb" aria-live="polite"></p>
+    <div class="actions"><button class="btn primary" type="button" id="qzNext" hidden>Sonraki soru</button></div>
+    <p class="note">Test küçük usullerden başlar ve kolaydan zora doğru ilerler. Küçük usullerde en az %70 başarı gösterirseniz büyük usullere geçilir. Sesli soruda usul iki tur çalınır, ses Usul sayfasında seçili çalgıyla gelir. Görsel soruda vuruş yazısına bakıp usulü bulun.</p>
+  </div>
+</section>
+

@@ -1,0 +1,1 @@
+- [2026-12-16.1] yeni taban sürüm: 2026-12-15.2 + ölçü araları çizgisi artık notayı taşımaz, komşu iki ölçünün genişliğini ayarlar (nota alanı wf)

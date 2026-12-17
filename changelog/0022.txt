@@ -1,0 +1,1 @@
+- [2026-12-15.1] yeni taban sürüm: 2026-12-14.1 + Egzersiz sayfası sadeleştirildi (liste üstte; ayarlar, mikrofon denemesi, kayıttan nota açılır bölümlerde)

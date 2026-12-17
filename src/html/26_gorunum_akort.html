@@ -1,0 +1,43 @@
+<section class="view" id="v-akort" aria-labelledby="h-akort">
+  <h1 id="h-akort">Akort</h1>
+  <p class="lead">Neyin karar sesini ve perdelerini mikrofonla ölçün. Ney ahengini seçin; gerekirse referans La'yı ve ince ayarı değiştirin.</p>
+  <div class="panel tnp">
+    <div class="tnhead"><div id="tnNote">—</div><div id="tnSub"></div></div>
+    <svg id="tnG" viewBox="0 0 320 188" role="img" aria-label="Akort ibresi"></svg>
+    <div class="tnnum"><div><small>Ölçülen</small><b id="tnHz">—</b></div><div><small>Sapma</small><b id="tnCt">—</b></div><div><small>Hedef</small><b id="tnTg">—</b></div></div>
+    <div class="tnst" id="tnSt">Mikrofon kapalı</div>
+    <div class="tnlv"><i id="tnLv"></i></div>
+    <div class="actions" style="justify-content:center">
+      <button class="btn primary" type="button" id="tnMic">Mikrofonu aç</button>
+      <button class="btn" type="button" id="tnHold">Dondur</button>
+      <button class="btn" type="button" id="tnTone">Hedef sesi çal</button>
+    </div>
+    <p class="note" id="tnMsg"></p>
+    <div class="actions" style="justify-content:center;margin-top:6px">
+      <button class="btn" type="button" id="tnRec">Kayıt yap ve ölç</button>
+      <button class="btn" type="button" id="tnPick">Ses dosyasından ölç</button>
+    </div>
+    <input type="file" id="tnFileRec" accept="audio/*" capture hidden>
+    <input type="file" id="tnFilePick" accept="audio/*,.wav,.mp3,.m4a,.ogg" hidden>
+    <p class="note">Mikrofon bu sayfada açılmıyorsa, telefonun kayıt uygulamasıyla kısa bir ses (2–3 saniye, sabit bir nota) kaydedip buradan ölçebilirsiniz.</p>
+    <div id="tnRes" style="text-align:left;margin-top:8px"></div>
+  </div>
+  <div class="panel" style="margin-top:14px">
+    <h2 class="sub">Ayarlar</h2>
+    <div class="tools" style="grid-template-columns:repeat(auto-fit,minmax(170px,1fr))">
+      <label class="field">Ney (ahenk)<select id="tnAh"></select></label>
+      <label class="field">Ölçüm biçimi<select id="tnMode"><option value="karar">Karar sesi (ney akordu)</option><option value="perde">Perdeler (53 koma)</option><option value="serbest">Serbest (12 ses)</option></select></label>
+    </div>
+    <p class="note" id="tnAhInfo"></p>
+    <div class="field" style="margin-top:12px">Referans La (Hz)
+      <div class="tnrow"><button class="btn" type="button" id="tnRm">−</button><input type="number" id="tnRef" min="400" max="480" step="0.5" inputmode="decimal"><button class="btn" type="button" id="tnRp">+</button>
+      <button class="btn" type="button" data-ref="415">415</button><button class="btn" type="button" data-ref="440">440</button><button class="btn" type="button" data-ref="442">442</button></div>
+    </div>
+    <div class="field" style="margin-top:12px">İnce ayar: <b id="tnInV">0 sent</b>
+      <div class="tnrow"><button class="btn" type="button" id="tnIm">−</button><input type="range" id="tnIn" min="-50" max="50" step="0.5" value="0"><button class="btn" type="button" id="tnIp">+</button><button class="btn" type="button" id="tnIr">Sıfırla</button></div>
+    </div>
+    <label class="field" style="margin-top:12px">Akortlu sayılma aralığı<select id="tnTol"><option value="1">±1 sent</option><option value="2">±2 sent</option><option value="3">±3 sent</option><option value="5">±5 sent</option></select></label>
+    <p class="note">Ney boyları Vikipedi'nin “Türk ney” tablosuna göre alınmıştır (karar sesi, A=440 eşit ayarlı). Ustadan ustaya fark olabilir; ney ustanızla doğrulayın. Bu program sesi ölçer, ayarı sizin yapmanız gerekir.</p>
+  </div>
+</section>
+

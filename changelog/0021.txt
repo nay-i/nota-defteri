@@ -1,0 +1,1 @@
+- [2026-12-14.1] yeni taban sürüm: 2026-12-12.1 + nota şekli seçimi, "Zarif" stil dahil (nd-nsty-v1) + düm/tek perde ayarı (nd-usul-ses-v1 içinde pd, pt) + ölçü çizgisini sürükleyerek satır sonu ayarı (nota alanları lb, lj; bar kaydırma nb, be) + "Satırda ölçü" seçilince satır daha sıkı doldurulur (0.7→0.5), uyarı metni düzeltildi

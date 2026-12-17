@@ -1,0 +1,1 @@
+- [2026-12-12.1] yeni taban sürüm: 2026-12-11.9 + ölçü değişimi / serbest ölçü (nota alanları bm, be)

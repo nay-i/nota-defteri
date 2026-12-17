@@ -1,0 +1,83 @@
+<section class="view" id="v-egzersiz" aria-labelledby="h-egzersiz">
+  <h1 id="h-egzersiz">Egzersiz</h1>
+  <p class="lead">Yazım sayfasında bir bölümü seçip “+ Egzersiz”e basın; burada listelenir.</p>
+  <div class="panel" style="margin-bottom:14px">
+    <h2 class="sub">Egzersiz listem</h2>
+    <div class="lib" id="exList"></div>
+  </div>
+  <!-- ==[ÖZELLİK: egzersiz sadeleştirme · Claude]== -->
+  <details class="nx-d"><summary>Çalgı ve ayarlar <small>(taslak)</small></summary>
+  <div class="stack">
+    <div class="panel">
+      <h2 class="sub">Çalışma akışı</h2>
+      <ol class="steps"><li>Melodiyi dinle</li><li>Notaya bakıp çal</li><li>Sonucu gör</li><li>Doğru olana kadar tekrarla</li></ol>
+      <div class="tools" style="grid-template-columns:1fr 1fr">
+        <label class="field">Örnek melodiyi kim çalsın?<select><option>Sistem sesi</option><option>Öğretmen (kayıt)</option><option>Başka çalgı</option></select></label>
+        <label class="field">Tolerans<select><option>±1 koma</option><option selected>±2 koma</option><option>±3 koma</option></select></label>
+      </div>
+      <label class="chk"><input type="checkbox" checked> Doğru olana kadar tekrarla</label>
+      <label class="chk"><input type="checkbox" checked> Her denemeden önce örneği çal</label>
+      <label class="field" style="margin-top:8px">Çalma hızı<input type="range" min="40" max="100" value="100" step="10"></label>
+    </div>
+    <div class="panel">
+      <h2 class="sub">Çalgı</h2>
+      <div class="tools" style="grid-template-columns:1fr 1fr">
+        <label class="field">Çalan çalgı<select id="who"><option>Ney</option><option>Kaval</option><option>Ses (şan)</option><option>Diğer çalgı</option></select></label>
+        <label class="field" id="neyBoyField">Ney boyu<select><option>Kız</option><option>Mansur</option><option selected>Şah</option><option>Davut</option><option>Bolahenk</option><option>Yıldız</option></select></label>
+      </div>
+      <p class="note">Ney boyuna göre yazılan ve duyulan ses farkı hesaba katılacak. Üflemeli çalgılarda nefes gürültüsünü ayıklamak ve sesin sabitlendiği anı ölçmek için algılama ayarları ayrıca yapılacak.</p>
+    </div>
+  </div>
+  <div class="panel" style="margin-bottom:14px">
+    <h2 class="sub">Örnek görünüm: melodi ve sonuç</h2>
+    <div class="staffwrap">
+      <svg class="staff" viewBox="0 0 720 120" role="img" aria-label="Örnek melodi, notaların doğru, pes veya tiz olduğunu renkle gösteren porte">
+        <g stroke="currentColor" stroke-width="1.2" opacity=".75">
+          <line x1="10" y1="24" x2="710" y2="24"/><line x1="10" y1="38" x2="710" y2="38"/><line x1="10" y1="52" x2="710" y2="52"/><line x1="10" y1="66" x2="710" y2="66"/><line x1="10" y1="80" x2="710" y2="80"/>
+        </g>
+        <g fill="#2E9E6B"><ellipse cx="90" cy="66" rx="9" ry="6.5"/><ellipse cx="190" cy="59" rx="9" ry="6.5"/></g>
+        <g fill="#D08A1E"><ellipse cx="290" cy="52" rx="9" ry="6.5"/></g>
+        <g fill="#2E9E6B"><ellipse cx="390" cy="45" rx="9" ry="6.5"/></g>
+        <g fill="#D2563F"><ellipse cx="490" cy="52" rx="9" ry="6.5"/></g>
+        <g fill="none" stroke="currentColor" stroke-width="1.5" opacity=".6"><ellipse cx="590" cy="59" rx="9" ry="6.5"/></g>
+        <text class="lbl" x="590" y="108" text-anchor="middle">sıradaki</text>
+      </svg>
+    </div>
+    <div class="legend"><span><i style="background:#2E9E6B"></i>doğru</span><span><i style="background:#D08A1E"></i>pes</span><span><i style="background:#D2563F"></i>tiz</span></div>
+  </div>
+  </details>
+  <details class="nx-d"><summary>Mikrofonla perde denemesi</summary>
+  <div class="panel nx-in">
+    <div class="readout">
+      <div><small>En yakın perde</small><strong id="micN">—</strong></div>
+      <div><small>Frekans</small><strong id="micF">—</strong></div>
+      <div><small>Fark</small><strong id="micD">—</strong></div>
+    </div>
+    <div class="gauge" aria-hidden="true">
+      <div class="bar"><div class="mid"></div><div id="needle" style="position:absolute;top:-8px;width:4px;height:26px;border-radius:2px;background:var(--ink);left:50%;transform:translateX(-50%);opacity:0"></div></div>
+      <div class="scale"><span>½ koma pes</span><span>tam</span><span>½ koma tiz</span></div>
+    </div>
+    <div style="height:6px;background:var(--line);border-radius:3px;margin:12px 0 4px" aria-hidden="true"><div id="micLv" style="height:100%;width:0;background:var(--accent);border-radius:3px"></div>
+    </div>
+    <div class="actions">
+      <button class="btn primary" type="button" id="micBtn">Mikrofonu aç</button>
+      <button class="btn" type="button" id="refBtn">La sesini çal (440 Hz)</button>
+    </div>
+    <p class="info" id="micMsg" aria-live="polite">Mikrofon kapalı.</p>
+    <p class="note">Bu bölüm şimdilik bir perde algılama testidir: bir sesi söyleyin ya da çalın, program en yakın koma perdesini ve farkı gösterir. “La sesini çal” ile kendi kendini deneyebilirsiniz; telefonda hoparlör yerine kulaklık kullanın. Egzersiz modu sonraki adımlarda bağlanacak.</p>
+  </div>
+  </details>
+  <details class="nx-d"><summary>Kayıttan nota <small>(taslak)</small></summary>
+  <div class="panel nx-in">
+  <div class="panel">
+        <p class="note" style="margin:0 0 10px">Mikrofon bu sayfada engelliyse telefonunuzun ses kaydedicisiyle tek sesli bir kayıt yapıp buraya yükleyin (solfej, ney ya da tek telli çalgı; arkada müzik olmasın). Program her sesin koma perdesini ve süresini bulur. Süreler, Yazım sekmesindeki tempoya göre sekizlik, dörtlük gibi değerlere yuvarlanır; bu yüzden kaydı o tempoda, mümkünse metronomla yapın. Makamı Yazım’da önceden seçin, işaretler donanıma göre yazılır.</p>
+    <label class="field"><span>Kayıt dosyası (wav, mp3, m4a; en çok 8 MB, ilk 60 saniye)</span><input id="auFile" type="file" accept="audio/*"></label>
+    <label class="field" style="margin-top:8px"><span>Ya da doğrudan kaydedin (telefonun kaydedicisi açılır)</span><input id="auRec" type="file" accept="audio/*" capture></label>
+    <p class="info" id="auMsg" aria-live="polite"></p>
+    <div id="auList"></div>
+    <div class="actions"><button class="btn primary" type="button" id="auGo" hidden>Yazıma taslak olarak aç</button></div>
+  </div>
+  </div>
+  </details>
+  <!-- ==[/ÖZELLİK: egzersiz sadeleştirme]== -->
+</section>

@@ -1,0 +1,1 @@
+- [Claude · paketleme] Dağıtım dosyası tam HTML (doctype + viewport) olarak verilir; 11.6 dosyasında viewport olmadığı için telefonda masaüstü düzeni açılıyordu. Uygulama meta etiketleri eklendi.

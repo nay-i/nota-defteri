@@ -1,0 +1,61 @@
+
+#ttlBlkP .tp{font-size:11px;margin:0}
+#ttlBlkP .tt1{font-size:20px;margin:0}
+#ttlBlkP .tt2{font-size:13px;margin:1px 0 0}
+#ttlBlkP .tr{margin-top:3px;font-size:12px}
+#ttlBlkP .ts{margin:2px 0 0;font-size:12px}
+#printArea{display:none}
+.pbar{display:none}
+#printArea.show{display:block;position:fixed;inset:0;z-index:200;overflow:auto;background:#cfd6da;padding:128px 8px 24px;-webkit-overflow-scrolling:touch}
+.pf{text-align:center;font:italic 700 13px var(--serif);margin-top:8px;color:#000}
+#printArea.show .pbar{display:flex;position:fixed;top:0;left:0;right:0;z-index:201;gap:8px;align-items:center;flex-wrap:wrap;padding:8px 10px;background:#fff;color:#12202A;border-bottom:1px solid #b9c3c9}
+#printArea.show .pbar .pbm{flex:1 1 100%;font:12px/1.35 system-ui,sans-serif;color:#546674}
+#printArea.show .pp{background:#fff;color:#000;width:min(100%,794px);margin:0 auto 14px;padding:14px;box-shadow:0 2px 10px rgba(0,0,0,.25);box-sizing:border-box}
+@page{size:A4;margin:8mm}
+.edstrip{display:flex;gap:3px;min-height:54px;margin:8px 0}
+.edb{min-width:30px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);font-size:13px;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:2px 4px;cursor:pointer}
+.edb small{font-size:10px;color:var(--muted)}
+.edb[aria-pressed="true"]{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+.edb[aria-pressed="true"] small{color:inherit}
+.edf{display:flex;align-items:center;justify-content:center;border:1px dashed var(--line);border-radius:8px;font-size:11px;color:var(--muted)}
+.edkeys{display:flex;gap:4px;margin:6px 0}
+.edkeys button{flex:1;min-width:0;height:42px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);font-weight:600;cursor:pointer}
+.edkeys button[aria-pressed="true"]{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+#usDetail .hd{display:flex;align-items:center;gap:10px;margin:0 0 8px}
+#usDetail .hd h1{margin:0;font:700 24px/1.15 var(--serif);flex:1;min-width:0}
+#usDetail .meta{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;margin:0 0 12px}
+#usChips .chip{display:inline-flex;align-items:center;height:32px;padding:0 12px;font-size:13px}
+#usKal[hidden]{display:none}
+#usMer{gap:6px}
+#usMer button{min-height:34px;padding:4px 14px}
+#bpm,#usDetail input[type=range]{accent-color:var(--accent)}
+#instr{justify-content:center;margin:0 0 12px}
+.usplay{margin-bottom:12px}
+.us-play{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-top:12px}
+.us-play .btn.primary{min-width:128px;min-height:48px;font-size:16px}
+.us-tempo{display:flex;align-items:center;gap:10px;flex:1;justify-content:flex-end}
+.bpmn{font:700 20px var(--serif);min-width:92px;text-align:center}
+.usac{background:var(--surface);border:1px solid var(--line);border-radius:10px;margin:0 0 10px}
+.usac>summary{cursor:pointer;list-style:none;padding:12px 14px;font-weight:600;display:flex;justify-content:space-between;align-items:center;min-height:46px}
+.usac>summary::-webkit-details-marker{display:none}
+.usac>summary::after{content:"\25BE";color:var(--muted)}
+.usac[open]>summary::after{content:"\25B4"}
+.usac>.in{padding:0 14px 14px}
+.usac .usac{background:var(--bg)}
+.slr{display:grid;grid-template-columns:1fr auto;gap:0 10px;align-items:center;margin:0 0 6px;font-size:14px}
+.slr small{color:var(--muted);font-size:12px;margin-left:4px}
+.slr output{color:var(--muted);font-variant-numeric:tabular-nums}
+.slr input{grid-column:1/-1;width:100%;accent-color:var(--accent);min-height:34px;margin:0}
+@media print{
+  html,body{background:#fff!important;color:#000!important;height:auto!important;overflow:visible!important}
+  body>*:not(#printArea){display:none!important}
+  #printArea{display:block}
+  .pp{break-after:page;page-break-after:always;color:#000;background:#fff}
+  .pp:last-child{break-after:auto;page-break-after:auto}
+  .pp svg{display:block;width:100%;height:auto;color:#000}
+  #printArea.show{position:static!important;padding:0!important;background:#fff!important;overflow:visible!important;inset:auto!important}
+  #printArea .pbar{display:none!important}
+  #printArea.show .pp{width:auto;margin:0;padding:0;box-shadow:none}
+  #ttlBlkP{color:#000;margin:0 0 4mm}
+  .pf{text-align:center;font:italic 700 13px var(--serif);margin-top:4mm;color:#000}
+}

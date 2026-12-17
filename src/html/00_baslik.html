@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Nota Defteri</title>
+<meta name="nd-surum" content="{{SURUM}}">
+<meta name="theme-color" content="#5A0F26">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Nota Defteri">
+<!--
+NOTA DEFTERİ · TABAN SÜRÜM 2026-12-14.1
+Bu dosya birden çok geliştiriciye dağıtılır. Geri döndüğünde TABAN ile karşılaştırılıp birleştirilir.
+
+KURALLAR (lütfen uyun)
+1. Dosyayı yeniden biçimlendirmeyin, sıkıştırmayın, satır sonlarını değiştirmeyin. Yalnızca gereken yeri değiştirin.
+2. Yeni özelliği kendi bloğunda yazın ve başına/sonuna işaret koyun: /* ==[ÖZELLİK: ad · geliştirici]== */ ... /* ==[/ÖZELLİK: ad]== */
+3. Şunların adını DEĞİŞTİRMEYİN (birleştirme ve kayıtlı veriler bozulur):
+   - HTML id'leri (#v-..., #ls..., #us..., #hc..., #del vb.)
+   - localStorage anahtarları: nd-usul-v1, nd-velvele-v1, nd-usul-ses-v1, nd-lib-v1, nd-akort-v1, nd-nsty-v1, nd-state-v2, nd-ex-v1, nd-sym-cat-v1, nd-ders-v1, nd-clip, nd-samples, nd-help, theme
+   - Ders kimlikleri (1-1, 5-1, m1-1 ...) ve usul adları
+   - Veritabanı yolları: progress/{uid}, assign/{uid}, data/users/{uid}/{anahtar}
+4. Yeni ders eklerken yeni bir kimlik verin; eski kimliği başka derse atamayın.
+5. alert(), confirm(), prompt() kullanmayın (yayınlanmış sayfada çalışmaz).
+6. Bulut katmanını (NC, clInit, clRecord, hoca paneli) bozmayın. window.claude yoksa uygulama yerel modda çalışmalıdır.
+7. Küçük, ayrı değişiklikler yapın. Bir özellik = bir blok.
+8. Dosya TAM HTML biçiminde kalmalı: <!DOCTYPE html>, <html>, <head>, <body>. Baştaki <meta charset> ve <meta name="viewport"> satırlarını SİLMEYİN; silinirse telefonda masaüstü düzeni açılır.
+9. Geri verirken: TÜM dosyayı gönderin + aşağıdaki "DEĞİŞİKLİK KAYDI"na kendi satırınızı ekleyin.
+
+DEĞİŞİKLİK KAYDI (en yenisi altta)
+- v8 tabanı: ölçü, nota yazımı, bağ, tekrar, başlık, güfte, yazdırma
+- Usul: kitaptan 50+ usul, vurgu işaretleri (+ ' −), Dü/Me/Ta/Hek tuşları, ¼ süre, satır sarma, renk takibi, kudüm animasyonu, usul testi
+- Dersler sayfası: Usul / Nota / Makam sekmeleri (makam kademe 1)
+- Hoca/öğrenci katmanı: davetle giriş, atama, ilerleme, kişiye özel ayarlar
+- Silgi 1× / ∞ (uzun basış), mu2 dosyası içe aktarma
+{{DEGISIKLIK_KAYDI}}
+-->
+<meta name="claude:search" content="Türk müziği makam ve koma nota yazım programı, usul ve nota dersleri, hoca ve öğrenci takibi">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Alegreya:wght@500;700&family=Public+Sans:wght@400;500;600&family=Noto+Music&display=swap" rel="stylesheet">
+<style>

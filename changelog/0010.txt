@@ -1,0 +1,1 @@
+- [Claude · nota sınırı] Eser başına nota sınırı 400'den 2000'e çıktı; tek yerden NOTE_MAX değişkeniyle ayarlanır (valid, giriş, yapıştır, 4 içe aktarma yolu)

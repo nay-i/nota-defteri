@@ -1,0 +1,1 @@
+- [2026-12-18.1] yeni taban sürüm: 2026-12-17.5 + staccato (nota alanı stc), nefes işareti (nf), yay/legato (sy: bu nota sonrakine yayla bağlı)

@@ -1,0 +1,1 @@
+- [2026-12-17.5] yeni taban sürüm: 2026-12-17.4 + çift nokta (nota alanı p:2) ve üçleme (nota alanı tr:1, ölçüde 2/3 süre, "3" işareti)

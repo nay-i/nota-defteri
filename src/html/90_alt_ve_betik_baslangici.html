@@ -1,0 +1,85 @@
+</main>
+</div>
+
+<div class="zhud" id="zhud" hidden aria-live="polite"></div>
+<div class="kbd" id="kbd">
+  <div class="kbh"><span id="kbRem" class="rem" aria-live="polite"></span><span class="kwin"><button class="btn" type="button" id="kbOL" aria-label="Pes perdelere kaydır">◂</button><span id="kbWin" class="win"></span><button class="btn" type="button" id="kbOR" aria-label="Tiz perdelere kaydır">▸</button></span><button class="btn" type="button" id="kbT" aria-expanded="true" aria-controls="kbBody">Klavye ▾</button></div>
+  <div class="kr1">
+    <button class="btn" type="button" id="undo">Geri al</button>
+    <button class="btn" type="button" id="del" aria-pressed="false">Silgi</button>
+    <button class="btn" type="button" id="selBtn" aria-pressed="false">Seç</button>
+    <button class="btn" type="button" id="curBtn" aria-pressed="false">İmleç</button>
+    <button class="btn primary" type="button" id="plBtn">Çal</button>
+    <details class="more" id="more">
+      <summary class="btn" aria-label="Diğer işlemler">⋯</summary>
+      <div class="morep">
+        <button class="btn" type="button" id="syr">Sarıları kaldır</button>
+        <button class="btn" type="button" id="fixov">Taşan ölçüleri düzelt</button>
+        <div class="mk">
+          <button class="btn" type="button" id="rpS">Tekrar başı ‖:</button>
+          <button class="btn" type="button" id="rpE">Tekrar sonu :‖</button>
+          <button class="btn" type="button" id="vo1">1. kapı</button>
+          <button class="btn" type="button" id="vo2">2. kapı</button>
+          <button class="btn" type="button" id="mSg">Segno</button>
+          <button class="btn" type="button" id="mFn">Fine</button>
+          <button class="btn" type="button" id="mDc">D.C.</button>
+          <button class="btn" type="button" id="mDs">D.S.</button>
+          <button class="btn" type="button" id="mB1">Çift çizgi</button>
+          <button class="btn" type="button" id="mB2">Bitiş çizgisi</button>
+          <button class="btn" type="button" id="mFe">Fermata</button>
+          <!-- ==[ÖZELLİK: staccato, nefes, yay · Claude]== -->
+          <button class="btn" type="button" id="mSt">Staccato</button>
+          <button class="btn" type="button" id="mNf">Nefes işareti</button>
+          <button class="btn" type="button" id="mSy">Yay (legato)</button>
+          <select id="dySel" aria-label="Dinamik işareti"><option value="">Dinamik…</option><option>pp</option><option>p</option><option>mp</option><option>mf</option><option>f</option><option>ff</option><option>sfz</option><option>cresc.</option><option>dim.</option><option value="x">Dinamiği kaldır</option></select>
+          <button class="btn" type="button" id="mSd">Yay yönü: otomatik/üst/alt</button>
+          <!-- ==[/ÖZELLİK: staccato, nefes, yay]== -->
+          <!-- ==[ÖZELLİK: ölçü değişimi · Claude]== -->
+          <select id="bmSel" aria-label="Ölçü değişimi"><option value="">Ölçü değişimi…</option><option value="s">Serbest (ölçüsüz)</option><option value="2/4">2/4</option><option value="3/4">3/4</option><option value="4/4">4/4</option><option value="5/4">5/4</option><option value="6/4">6/4</option><option value="7/4">7/4</option><option value="3/8">3/8</option><option value="6/8">6/8</option><option value="9/8">9/8</option><option value="x">Değişimi kaldır</option></select>
+          <button class="btn" type="button" id="bmEnd">Ölçüyü bitir (serbest)</button>
+          <!-- ==[/ÖZELLİK: ölçü değişimi]== -->
+        </div>
+        <button class="btn primary" type="button" id="prBtn">Yazdır / PDF</button>
+        <button class="btn" type="button" id="clr">Temizle</button>
+        <label class="chk"><input type="checkbox" id="plAcc"> Usulle birlikte (kudüm)</label>
+        <!-- ==[ÖZELLİK: döngü · Claude]== --><label class="chk"><input type="checkbox" id="plLoop"> Döngü (çalmayı tekrarla)</label><!-- ==[/ÖZELLİK: döngü]== -->
+        <label class="chk"><input type="checkbox" id="kbSndC"> Yazarken notayı çal</label>
+        <label class="chk">Ahenk <select id="plAhenk"></select></label>
+        <label class="chk">Ses sayısı <select id="plVoiceN"><option value="1">1 ses</option><option value="2">2 ses</option><option value="3">3 ses</option></select></label>
+        <label class="chk">Çalma sesi <select id="plVoiceSel"><option value="kanunk">Kanun (gerçek kayıt)</option><option value="kanun">Kanun (sentez)</option><option value="sade">Sade</option></select></label>
+      </div>
+    </details>
+  </div>
+  <div class="kr3" id="kr3"><button class="btn" type="button" id="curL" aria-label="Ekleme noktasını sola al">‹ Önceki</button><button class="btn" type="button" id="curR" aria-label="Ekleme noktasını sağa al">Sonraki ›</button><button class="btn" type="button" id="curE">Sona</button><span id="curTxt" style="font-size:13px;color:var(--muted);margin:0 4px"></span></div>
+  <div class="kr2" id="kr2">
+    <button class="btn" type="button" id="scCopy">Kopyala</button>
+    <button class="btn" type="button" id="scCut">Kes</button>
+    <button class="btn" type="button" id="scPaste">Yapıştır</button>
+    <button class="btn" type="button" id="scDel">Sil</button>
+    <button class="btn primary" type="button" id="scEx">+ Egzersiz</button>
+    <button class="btn" type="button" id="scDone">Bitti</button>
+  </div>
+  <div class="kbody" id="kbBody">
+    <div id="accBox" hidden>
+      <div class="palx" role="group" aria-label="Perde işareti">
+        <div class="pal" id="palA"></div>
+        <div class="pal" id="palS"></div>
+        <div class="pal" id="palF"></div>
+      </div>
+    </div>
+    <div class="durrow" role="group" aria-label="Süre">
+      <div class="pal" id="palN"></div>
+      <div class="pal" id="palR" hidden></div>
+      <button class="dotb btn" type="button" id="dotB" aria-pressed="false" aria-label="Nokta (bir basış: nokta, iki basış: çift nokta)">•</button>
+      <button class="dotb btn" type="button" id="tpB" aria-pressed="false" aria-label="Üçleme (üç nota iki notanın yerine)" title="Üçleme">3</button>
+      <button class="btn tgl" type="button" id="tgNR" aria-pressed="false" aria-label="Sus modu"></button>
+      <button class="btn tgl" type="button" id="accB" aria-pressed="false" aria-label="Koma işaretleri">♯♭</button>
+      <button class="btn tgl" type="button" id="tieB" aria-pressed="false" aria-label="Bağ: aynı perdedeki iki notayı birbirine bağla">Bağ</button>
+    </div>
+    <div class="keys" id="keys" role="group" aria-label="Nota tuşları"></div>
+    <input type="hidden" id="acc" value="0"><input type="hidden" id="dur" value="4"><input type="hidden" id="dot" value="0"><input type="hidden" id="tup" value="0"><input type="hidden" id="typ" value="0">
+  </div>
+</div>
+
+<script>
+(function(){

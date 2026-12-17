@@ -1,0 +1,1 @@
+- [2026-12-18.3] yeni taban sürüm: 2026-12-18.2 + dinamik işaretleri (nota alanı dy: pp p mp mf f ff sfz cresc. dim.; çalarken ses şiddeti)

@@ -1,0 +1,1 @@
+- [Claude · makam ekle] Makam sayfasına “Yeni makam ekle” formu: ad, durak, 7 nota donanımı. Eklenenler MK dizisinin sonuna eklenir (st:0 Doğrulanmadı), yeni anahtar nd-mk-v1 (NSK ile senkron). Silme yok, aynı adla güncellenir

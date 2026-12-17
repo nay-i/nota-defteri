@@ -1,0 +1,1 @@
+- [2026-12-17.3] yeni taban sürüm: 2026-12-17.2 + çalarken "Ses sayısı" (1-3 ses, her nota üst üste hafif ayarsız katmanlarla; nd-voice-n)

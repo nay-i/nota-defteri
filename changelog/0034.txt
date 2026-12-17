@@ -1,0 +1,1 @@
+- [2026-12-18.4] yeni taban sürüm: 2026-12-18.3 + "PDF kaydet" (yazdırma önizlemesinde; yazdırma penceresi açılmayan ortamlar için, indirme izniyle PDF)

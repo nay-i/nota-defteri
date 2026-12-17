@@ -1,0 +1,1 @@
+- [2026-12-16.2] yeni taban sürüm: 2026-12-16.1 + porteye dokunulan yere nota ekleme (satırın ortasına dokunursanız nota o noktaya girer; İmleç gerekmez)

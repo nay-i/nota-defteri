@@ -1,0 +1,1 @@
+- [Claude · ney kaydı] Kütüphanedeki esere ses kaydı (mp3/m4a/wav/ogg/aac) bağlama: Dosya seç ile yüklenir (PDF gibi, assets), kütüphanede çalar; başlangıç/bitiş saniyesi, yarım/dörtte üç hız, döngü. Yeni alan: eserde ney:{id,name,s,e}

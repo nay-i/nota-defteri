@@ -1,0 +1,1 @@
+- [2026-12-15.2] yeni taban sürüm: 2026-12-15.1 + Kademe 0 "Porteyi tanıyalım" nota dersleri (6-1, 6-2, 6-3; başka geliştiriciden birleştirildi)

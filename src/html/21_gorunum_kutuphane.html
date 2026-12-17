@@ -1,0 +1,47 @@
+<section class="view" id="v-kutuphane" aria-labelledby="h-kutuphane">
+  <h1 id="h-kutuphane">Kütüphane</h1>
+  <p class="lead">Yazım sayfasında yazdığınız eseri buraya ekleyin, kayıtlı eserleri makama göre seçin. Seçtiğiniz eser notaları, makamı ve usulüyle Yazım sayfasında açılır.</p>
+  <div class="panel" style="margin-bottom:18px">
+    <h2 class="sub">Yazımdaki eseri kütüphaneye ekle</h2>
+    <p class="info" id="libSum" style="margin:0 0 10px"></p>
+    <div class="titlebar" style="margin-bottom:0">
+      <label class="field">Eser adı<input id="eserAd" type="text" maxlength="80" placeholder="Örn. İlim İlim Bilmektir" autocomplete="off"></label>
+      <button class="btn primary" type="button" id="libSave">Kütüphaneye ekle</button>
+    </div>
+    <p class="info" id="libMsg" aria-live="polite"></p>
+  </div>
+  <div class="panel" style="margin-bottom:18px">
+    <h2 class="sub">Dosyadan ekle</h2>
+    <p class="note" style="margin:0 0 10px">Desteklenen dosyalar: SymbTr .txt (mu2 .txt dosyaları da otomatik tanınır), MusicXML (.xml, .musicxml), Nota Defteri dosyası (.json) ve PDF nota. PDF, kütüphanedeki bir esere bağlanır; bunun için eseri önce kütüphaneye kaydedin.</p>
+    <div class="titlebar">
+      <label class="field">Makam (txt ve MusicXML için)<select id="fMk"></select></label>
+      <label class="field">PDF hangi esere eklensin?<select id="fWork"></select></label>
+    </div>
+    <label class="field"><span>Dosya seç</span><input id="fileIn" type="file" accept=".txt,.xml,.musicxml,.json,.pdf,.mp3,.m4a,.wav,.ogg,.aac"></label>
+    <p class="info" id="fileMsg" aria-live="polite"></p>
+    <div class="actions"><button class="btn" type="button" id="expAll">Kendi eserlerimi dosya olarak indir</button></div>
+  </div>
+  <div class="panel" style="margin-bottom:18px">
+    <h2 class="sub">SymbTr’de ara</h2>
+    <p class="note" style="margin:0 0 10px">Bu sayfa GitHub’a doğrudan bağlanamayabilir; arama çalışmazsa şöyle ilerleyin: aşağıdaki düğmeyle SymbTr txt klasörünü açın, eseri bulun (dosya adı “makam--form--usul--eser--besteci” biçimindedir), dosya sayfasındaki indirme düğmesiyle telefonunuza kaydedin, sonra yukarıdaki “Dosyadan ekle” ile seçin. Arama çalışırsa eser adı, makam, form, usul veya besteciyle arayabilirsiniz (örn. “ussak aksak”).</p>
+    <p style="margin:0 0 10px"><a class="btn" href="https://github.com/MTG/SymbTr/tree/master/txt" target="_blank" rel="noopener">SymbTr txt klasörünü GitHub’da aç</a></p>
+    <div class="titlebar" style="margin-bottom:0">
+      <label class="field"><span>Ara</span><input id="symQ" type="search" placeholder="Örn. rast düyek" autocomplete="off"></label>
+      <button class="btn primary" type="button" id="symGo">Ara</button>
+    </div>
+    <p class="info" id="symMsg" aria-live="polite"></p>
+    <div class="lib" id="symList"></div>
+  </div>
+  <div class="panel" style="margin-bottom:18px">
+    <h2 class="sub">Elle içe aktar (yedek yöntem)</h2>
+    <p class="note" style="margin:0 0 10px">SymbTr “txt” klasöründeki bir dosyanın içeriğini yapıştırın ve makamı seçin. Notalar Yazım sayfasında açılır; kontrol edip yukarıdan eser adını yazarak kütüphaneye ekleyin. İçe aktarmada çözemediğim yerler sarı alanla işaretlenir.</p>
+    <label class="field" style="max-width:300px;margin-bottom:10px">Makam<select id="impMk"></select></label>
+    <label class="field">SymbTr txt içeriği<textarea id="impTx" rows="5" placeholder="Sira&#9;Kod&#9;Nota53&#9;NotaAE&#9;Koma53 …"></textarea></label>
+    <div class="actions"><button class="btn primary" type="button" id="impGo">İçe aktar</button></div>
+    <p class="info" id="impMsg" aria-live="polite"></p>
+  </div>
+  <h2 class="sub">Eser seç</h2>
+  <label class="field" style="max-width:300px;margin-bottom:14px">Makam<select id="libMk"></select></label>
+  <div class="lib" id="libList"></div>
+</section>
+

@@ -1,0 +1,1 @@
+- [2026-12-18.2] yeni taban sürüm: 2026-12-18.1 + yay yönü seçimi (sy: 1 otomatik, 2 üst, 3 alt)

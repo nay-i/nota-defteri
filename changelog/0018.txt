@@ -1,0 +1,1 @@
+- [Claude · akort kayıt] Canlı mikrofon açılmazsa: kayıt yap (capture) veya ses dosyasından ölç; sabit sesleri bulur, Hz ve sent verir

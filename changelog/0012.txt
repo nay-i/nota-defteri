@@ -1,0 +1,1 @@
+- [Claude · uzun ölçü] Satıra sığmayan uzun ölçü (ör. 28/4 Devr-i Kebir) artık sıkıştırılmaz: birkaç satıra bölünür, mümkünse usul grubu sınırından. LAY.meas girişlerinde segs listesi var. Sayfa yana taşmasın diye html,body{overflow-x:clip}

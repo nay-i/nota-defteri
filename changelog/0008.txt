@@ -1,0 +1,1 @@
+- [Claude · tema] Renk teması zümrüt yeşili (--accent) ve koyu bordo (--burg, --bar) oldu; açık ve koyu tema. Yeni değişkenler: --burg, --bar, --bar-ink. Üst çubuk ve h1 bordo; id/anahtarlara dokunulmadı

@@ -1,0 +1,1 @@
+- [Claude · döngü] Çal/Seçimi çal için "Döngü" kutusu (#plLoop): seçili bölüm ya da eser bitince kesintisiz tekrar eder

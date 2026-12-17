@@ -1,0 +1,71 @@
+<section class="view" id="v-yazim" aria-labelledby="h-yazim">
+  <h1 id="h-yazim" class="sr">Yazım</h1>
+  <div class="panel">
+    <div class="chips" id="chips" role="group" aria-label="Eser ayarları özeti">
+      <button class="chip" type="button" id="chMk" aria-expanded="false" aria-controls="setBox"></button>
+      <button class="chip" type="button" id="chUs" aria-expanded="false" aria-controls="setBox"></button>
+      <button class="chip" type="button" id="chKr" aria-expanded="false" aria-controls="setBox"></button>
+      <button class="chip" type="button" id="chTp" aria-expanded="false" aria-controls="setBox"></button>
+      <button class="chip" type="button" id="chTt" aria-expanded="false" aria-controls="setBox">Eser</button>
+      <button class="chip" type="button" id="chVw" aria-expanded="false" aria-controls="setBox">Görünüm</button>
+    </div>
+    <div class="setbox" id="setBox" hidden>
+      <div class="sg" id="secE">
+        <label class="field">Makam<select id="mkm"></select></label>
+        <label class="field">Usul<select id="usl"><option>Sofyan</option><option>Nim Sofyan</option><option>Semai</option><option>Türk Aksağı</option><option>Yürük Semai</option><option>Devr-i Hindî</option><option>Düyek</option><option>Müsemmen</option><option>Aksak</option><option>Aksak Semai</option><option>Curcuna</option></select></label>
+        <div class="field"><span>Karar perdesi</span><div class="krrow"><select id="kar" aria-label="Karar perdesi"></select><button class="btn" type="button" id="tas">Taşı</button></div></div>
+        <label class="field">Tempo (dörtlük/dk)<input id="tmp" type="number" value="80" min="30" max="240" inputmode="numeric"></label>
+      </div>
+      <div class="sg" id="secT" hidden>
+        <label class="field">Eser adı<input id="yTtl" type="text" maxlength="80" autocomplete="off" placeholder="Örn. Rast Saz Semâisi"></label>
+        <div class="actions"><button class="btn" type="button" id="yAuto">Makam + formdan oluştur</button></div>
+        <label class="field">Alt başlık (söz ilk dizesi vb.)<input id="ySub" type="text" maxlength="80" autocomplete="off" placeholder="Örn. Niçin baktın bana öyle?"></label>
+        <label class="field">Form<input id="yFm" type="text" maxlength="40" autocomplete="off" placeholder="Örn. Saz Semâisi, Şarkı, İlâhî"></label>
+        <label class="field">Beste<input id="yBy" type="text" maxlength="60" autocomplete="off"></label>
+        <label class="field">Güfte<input id="yGt" type="text" maxlength="60" autocomplete="off"></label>
+        <label class="field">Bölüm (ör. Birinci Hane)<input id="ySec" type="text" maxlength="40" autocomplete="off"></label>
+        <label class="field">Yayıncı / üst not (sağ üst)<input id="yPub" type="text" maxlength="60" autocomplete="off"></label>
+        <label class="chk"><input type="checkbox" id="yUp"> Usul önüne “Usûl:” yaz</label>
+      </div>
+      <div class="sg" id="secV" hidden>
+        <!-- ==[ÖZELLİK: nota şekli seçimi · Claude]== -->
+        <div class="field"><span>Nota stili</span><div id="nstyG" class="nstg" role="radiogroup" aria-label="Nota stili"></div></div>
+        <!-- ==[/ÖZELLİK: nota şekli seçimi]== -->
+        <!-- ==[ÖZELLİK: ölçü çizgisini sürükle · Claude]== -->
+        <div class="field"><span>Satır sonu</span><span class="zhint">Satır sonundaki çizgiyi sürükleyin: ölçü alt/üst satıra geçer. Ölçülerin arasındaki çizgiyi sürükleyin: iki ölçü genişler/daralır, notalar yerinde kalır.</span><button class="btn" type="button" id="lbReset">Satır düzenini ve genişlikleri sıfırla</button></div>
+        <!-- ==[/ÖZELLİK: ölçü çizgisini sürükle]== -->
+        <label class="field">Satırda ölçü<select id="mpl"><option value="0">Otomatik</option><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option><option value="5">5</option><option value="6">6</option><option value="8">8</option></select></label>
+        <div class="field"><span>Porte boyutu <b id="zmv">%130</b></span><div class="zrow"><span class="zhint">Portede iki parmakla yakınlaştırın</span><button class="btn" type="button" id="zfit">Sığdır</button></div></div>
+      </div>
+    </div>
+    <div id="ttlBlk" hidden></div>
+    <div class="staffwrap">
+      <svg class="staff" id="ed" viewBox="0 0 720 170" role="img" aria-label="Porte: nota eklemek için dokunun">
+        <g stroke="currentColor" stroke-width="1.2" opacity=".75">
+          <line x1="10" y1="34" x2="710" y2="34"/><line x1="10" y1="52" x2="710" y2="52"/>
+          <line x1="10" y1="70" x2="710" y2="70"/><line x1="10" y1="88" x2="710" y2="88"/><line x1="10" y1="106" x2="710" y2="106"/>
+          <line x1="10" y1="34" x2="10" y2="106" stroke-width="2"/>
+          <line x1="710" y1="34" x2="710" y2="106" stroke-width="2"/>
+          <line x1="360" y1="34" x2="360" y2="106"/>
+        </g>
+        <rect x="18" y="26" width="104" height="88" rx="4" fill="none" stroke="var(--accent)" stroke-dasharray="4 4"/>
+        <text class="lbl" x="22" y="132">anahtar ve donanım</text>
+        <text class="lbl" x="140" y="132">1. ölçü</text>
+        <text class="lbl" x="372" y="132">2. ölçü</text>
+      </svg>
+    </div>
+    <p class="info" id="inf" aria-live="polite"></p>
+    <p class="info"><a id="pdfA" class="btn" href="#" target="_blank" rel="noopener" hidden>PDF nota’yı aç</a></p>
+    <details class="adv" id="lyrBox"><summary>Söz (güfte)</summary>
+      <label class="field" style="margin-top:10px">Sözler<span class="hlp">Heceleri tire ile ayırın: “İ-lim i-lim bil-mek-tir”. Bir notayı sözsüz geçmek için _ yazın. Bağ ile bağlı notaların ikincisine hece verilmez.</span><textarea class="data" id="lyrT" spellcheck="false"></textarea></label>
+      <div class="actions"><button class="btn primary" type="button" id="lyrGo">Notalara dağıt</button><button class="btn" type="button" id="lyrGet">Notalardan al</button><button class="btn" type="button" id="lyrClr">Sözleri sil</button></div>
+      <p class="info" id="lyrM" aria-live="polite"></p>
+    </details>
+    <details class="adv"><summary>Veri (JSON)</summary>
+      <label class="field" style="margin-top:10px">Nota verisi<span class="hlp">n: porte basamağı (Do4 = 0) · k: yazılı işaret (0 donanıma uyar, "n" doğal) · d: süre · p: 1 noktalı · w: hece · wh: 1 hece tireyle sürer · t: 1 sonraki notaya bağlı · rs: 1 tekrar başı (ölçünün ilk notası) · re: 1 tekrar sonu (ölçünün son notası) · v: 1 veya 2 kapı (ölçünün ilk notası) · sg: segno (ölçünün ilk notası) · fn: Fine, dc: D.C., ds: D.S., bl: 1 çift çizgi / 2 bitiş çizgisi (ölçünün son notası) · fe: 1 fermata · s: 1 sarı alan</span><textarea class="data" id="dat" spellcheck="false"></textarea></label>
+      <div class="actions"><button class="btn" type="button" id="ld">Veriyi yükle</button></div>
+    </details>
+    <p class="note">Koma işaretleri (1, 4 ve 5 koma diyez ve bemol) Arel-Ezgi-Uzdilek şekillerine yakın çizilir; şekiller ve koma değerleri nazariyat danışmanıyla doğrulanacak. Usul işaretleri (Sofyan 4/4 dışındakiler) ve donanım değerleri danışmanla doğrulanacak. Çalışmanız otomatik kaydedilir: bu cihazın tarayıcısında, giriş yapılmışsa hesabınızda da. Sekizlik ve onaltılık notalar, usulün vuruş gruplarına göre kirişle birleşir (Sofyan 4+4+4+4, Nim Sofyan 2/4 4+4, Düyek 4+4+4+4, Aksak 4+4+4+6, Curcuna 6+4+4+6 onaltılık birim); gruplar da danışmanla doğrulanacak. Sarı alan, nota PDF’inden aktarırken hata olması muhtemel yerleri gösterir; kontrol ettikten sonra “Sarıları kaldır”a basın. Kütüphanedeki İlim İlim Bilmektir’de tekrar işaretleri, segno ve söz yok. Makamı değiştirince notalar yeni makamın karar perdesine taşınır; Geri al ile dönebilirsiniz. Silgi açıkken bir notaya veya suya dokunmak onu siler. Çalma sonraki adımda.</p>
+  </div>
+</section>
+

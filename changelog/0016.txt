@@ -1,0 +1,1 @@
+- [Claude · akort] Akort sekmesi: 13 ney ahengi, ibreli gösterge, Hz, referans La, ince ayar (sent), mikrofonla ölçüm (NSDF/McLeod). localStorage: nd-akort-v1
