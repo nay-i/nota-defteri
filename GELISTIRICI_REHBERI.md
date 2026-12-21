@@ -49,7 +49,7 @@ cd sonuc && python3 build.py --check && python3 build.py && NODE_PATH=$(npm root
 | Usul ve kudüm sesi | `src/js/11–13_*`, `src/data/14_veri_usDef.js`, `src/html/23_gorunum_usul.html` |
 | Dersler, test (quiz), kudüm dersi | `src/js/15_*`, `16_*` (`lsHome`, `lsOpen`, `lsExplore`, `qzBuild`), `src/html/25_gorunum_dersler.html` |
 | Öğretmen/öğrenci katmanı | `src/js/17_*` başı (`clInit`, `clPush`, `hcRender`), `src/html/24_gorunum_hoca.html` |
-| Akort (ney), mikrofon ölçümü | `src/js/17_*` sonu, `18_*` (`tn…`), `src/html/26_gorunum_akort.html` |
+| Akort aygıtı (ney, 53 koma perde adları, perde tablosu) | `src/js/17_*` (yalnız `tnDetect`), `18_*` (`tn…`), `src/html/26_gorunum_akort.html`, `src/css/05_ozellik_akort_cihazi.css` |
 
 Dosya numaraları kodun uzunluğuna göre yeniden bölündüğünde kayabilir; güncel durum için `src/manifest.json`'a bakın.
 
