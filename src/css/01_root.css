@@ -58,30 +58,8 @@ nav.tabs a[hidden]{display:none!important}
 .tools{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:14px}
 .field{display:flex;flex-direction:column;gap:4px;font-size:13px;color:var(--muted)}
 .field select,.field input{background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:9px 10px;min-height:42px;color:var(--ink);font-size:15px}
-.tnp{text-align:center}
-.tnhead{min-height:76px}
-#tnNote{font:700 44px/1.1 'Alegreya','Source Serif 4',Georgia,serif;color:var(--ink)}
-#tnSub{font-size:13px;color:var(--muted);min-height:18px}
-#tnG{width:100%;max-width:420px;height:auto;display:block;margin:0 auto}
-#tnG .tk{stroke:var(--muted);stroke-width:1.2}
-#tnG .tkM{stroke:var(--ink);stroke-width:2}
-#tnG text{fill:var(--muted);font:11px system-ui,sans-serif;text-anchor:middle}
-#tnG .zone{fill:none;stroke:#2E9E6B;stroke-width:9;opacity:.35}
-#tnNd{transition:transform .14s ease-out;transform-origin:160px 172px}
-#tnG .nd{stroke:var(--ink);stroke-width:3;stroke-linecap:round}
-#tnG .hub{fill:var(--ink)}
-.tnnum{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:6px 0 4px}
-.tnnum small{display:block;font-size:11px;color:var(--muted)}
-.tnnum b{font-size:18px;font-variant-numeric:tabular-nums}
-.tnst{font-weight:700;min-height:22px;margin-top:4px}
-.tnst.ok{color:#2E9E6B}.tnst.lo,.tnst.hi{color:#C0792B}
-.tnlv{height:5px;background:var(--soft);border-radius:3px;overflow:hidden;margin:8px auto 0;max-width:420px}
-.tnlv i{display:block;height:100%;width:0;background:var(--accent)}
 #v-akort select{min-width:0;width:100%;max-width:100%}
 #v-akort .field{min-width:0}
-.tnrow{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
-.tnrow input[type=number]{width:96px}
-.tnrow input[type=range]{flex:1;min-width:140px}
 .actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
 .btn{border:1px solid var(--line);background:transparent;border-radius:8px;padding:10px 14px;min-height:42px;cursor:pointer;font-weight:500}
 .btn.primary{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}

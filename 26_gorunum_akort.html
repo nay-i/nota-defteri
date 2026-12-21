@@ -1,0 +1,101 @@
+
+<section class="view" id="v-akort" aria-labelledby="h-akort">
+  <h1 id="h-akort">Akort</h1>
+  <p class="lead">Ney ahenginizi seçin; ölçülen sesin yazılan notasını, perde adını ve sapmasını görün. Altta, seçtiğiniz ahengin bütün perdeleri adlarıyla ve frekanslarıyla listelenir.</p>
+  <div class="tnx" id="tnDev" data-st="idle">
+    <button type="button" class="tnx-title" id="tnTitle" aria-haspopup="dialog"><span aria-hidden="true">↕</span><span id="tnTitleT">Mansûr</span></button>
+    <div class="tnx-meter">
+      <div class="tnx-cap" id="tnCap" aria-hidden="true"><b id="tnCapN">—</b><span id="tnCapH"></span></div>
+      <div class="tnx-oct" id="tnOcts" aria-hidden="true"></div>
+      <div class="tnx-hzl" id="tnHzLine"></div>
+      <div class="tnx-scale" id="tnScale" aria-hidden="true"></div>
+    </div>
+    <div class="tnx-ico">
+      <button type="button" class="tnx-b" id="tnTone" aria-pressed="false">
+        <svg viewBox="0 0 24 40" width="22" height="36" fill="currentColor" aria-hidden="true"><path d="M5 2h3v14a4 4 0 0 0 8 0V2h3v14a7 7 0 0 1-5.5 6.8V38h-3V22.8A7 7 0 0 1 5 16z"/></svg>
+        <span id="tnToneL">Referans ses</span>
+      </button>
+      <button type="button" class="tnx-b tnx-pw" id="tnMic" aria-pressed="false">
+        <span class="pw"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M12 3v8"/><path d="M6.5 6.5a8 8 0 1 0 11 0"/></svg></span>
+        <span id="tnMicL">Mikrofonu aç</span>
+      </button>
+      <div class="tnx-b tnx-lvw" aria-hidden="true"><div class="tnx-lv" id="tnLv"><i></i><i></i><i></i><i></i></div><span>Ses düzeyi</span></div>
+    </div>
+    <div class="tnx-wh">
+      <svg id="tnWh" viewBox="0 0 360 236" aria-hidden="true" focusable="false">
+        <defs>
+          <radialGradient id="tnDg" cx="50%" cy="100%" r="95%"><stop offset="0" stop-color="#f7e9b8"/><stop offset="1" stop-color="#e2cb89"/></radialGradient>
+          <linearGradient id="tnRg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f8f1da"/><stop offset="1" stop-color="#cfc095"/></linearGradient>
+          <clipPath id="tnCl"><circle cx="180" cy="262" r="200"/></clipPath>
+        </defs>
+        <circle cx="180" cy="262" r="214" fill="url(#tnRg)"/>
+        <circle cx="180" cy="262" r="200" fill="url(#tnDg)"/>
+        <g clip-path="url(#tnCl)"><g id="tnRot"></g></g>
+        <polygon id="tnPtr" points="162,30 198,30 180,88"/>
+      </svg>
+      <button type="button" class="tnx-lock" id="tnLk" aria-pressed="false">
+        <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2" fill="currentColor"/><path class="lc" d="M8 11V8a4 4 0 0 1 8 0v3" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/><path class="lo" d="M8 11V8a4 4 0 0 1 7.6-1.7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>
+        <span class="tnsr">Ölçümü bir perdeye kilitle</span>
+      </button>
+    </div>
+    <div class="tnx-read">
+      <div id="tnNote">—</div>
+      <div id="tnSub"></div>
+      <div id="tnSub2"></div>
+    </div>
+    <div class="tnx-cards">
+      <div><small>Yazılan</small><b id="tnWrC">—</b></div>
+      <div><small>Duyulan</small><b id="tnSndC">—</b></div>
+      <div><small>Ölçülen</small><b id="tnHz">—</b></div>
+      <div><small>Hedef</small><b id="tnTg">—</b></div>
+      <div><small>Sapma</small><b id="tnCt">—</b></div>
+      <div><small>Karardan</small><b id="tnJ">—</b></div>
+    </div>
+    <div class="tnst" id="tnSt">Mikrofon kapalı</div>
+  </div>
+  <div class="tnsr" id="tnLive" role="status" aria-live="polite"></div>
+  <p class="note" id="tnMsg" style="text-align:center"></p>
+  <div class="actions" style="justify-content:center">
+    <button class="btn" type="button" id="tnHold" aria-pressed="false">Dondur</button>
+    <button class="btn" type="button" id="tnRec">Kayıt yap ve ölç</button>
+    <button class="btn" type="button" id="tnPick">Ses dosyasından ölç</button>
+  </div>
+  <input type="file" id="tnFileRec" accept="audio/*" capture hidden>
+  <input type="file" id="tnFilePick" accept="audio/*,.wav,.mp3,.m4a,.ogg" hidden>
+  <p class="note" style="text-align:center">Mikrofon bu sayfada açılmıyorsa, telefonun kayıt uygulamasıyla kısa bir ses (2–3 saniye, sabit bir nota) kaydedip buradan ölçebilirsiniz.</p>
+  <div id="tnRes" style="max-width:480px;margin:8px auto 0"></div>
+
+  <div class="panel" style="margin-top:14px">
+    <h2 class="sub">Perde tablosu</h2>
+    <p class="note" id="tnAhInfo" style="margin-top:0"></p>
+    <div class="tnt-bar">
+      <div class="tnt-seg" id="tnOctSel" role="group" aria-label="Oktav">
+        <button type="button" class="btn" data-oct="0" aria-pressed="true">Karar oktavı</button>
+        <button type="button" class="btn" data-oct="1" aria-pressed="false">2. oktav</button>
+        <button type="button" class="btn" data-oct="2" aria-pressed="false">3. oktav</button>
+      </div>
+      <label class="tnt-all"><input type="checkbox" id="tnAll"> Ara komaları da göster</label>
+    </div>
+    <div class="tnt-w" id="tnTblW" tabindex="0" role="region" aria-label="Perde tablosu">
+      <table class="tnt">
+        <thead><tr><th scope="col">Koma</th><th scope="col">Perde</th><th scope="col">Hz</th><th scope="col"><span class="tnsr">Sesi çal</span></th></tr></thead>
+        <tbody id="tnTbl"></tbody>
+      </table>
+    </div>
+    <p class="note">Koma sayısı karar sesinden (Dügâh) başlar. Frekanslar 53 komalı eşit bölünmeye göre hesaplanır. “Duyulan” sütunundaki Batı adı, perdenin 12 sesli ayara en yakın karşılığıdır. Bir satırdaki ▶ düğmesine dokunursanız o perde, siz ■ ile durdurana kadar sürekli çalar ve ölçüm o perdeye kilitlenir. Başka bir satıra dokunursanız ses o perdeye geçer.</p>
+  </div>
+
+  <div class="panel" style="margin-top:14px">
+    <h2 class="sub">Ayarlar</h2>
+    <div class="tns" id="tnSet"></div>
+    <p class="note">Ney boyları Vikipedi'nin “Türk ney” tablosuna göre alınmıştır (karar sesi, A=440 eşit ayarlı). Ustadan ustaya fark olabilir; ney ustanızla doğrulayın. Perde adları ve koma değerleri Arel–Ezgi–Uzdilek sistemine göredir. Kadran her zaman yazılan nota ve perde adlarını gösterir. Bu program sesi ölçer, ayarı sizin yapmanız gerekir.</p>
+  </div>
+
+  <div class="tnm" id="tnDlg" hidden>
+    <div class="tnm-c" role="dialog" aria-modal="true" aria-labelledby="tnDlgT">
+      <h2 id="tnDlgT"></h2>
+      <div id="tnDlgB"></div>
+      <div class="tnm-f"><button type="button" class="btn primary" id="tnDlgOk">Tamam</button><button type="button" class="btn" id="tnDlgNo">İptal</button></div>
+    </div>
+  </div>
+</section>

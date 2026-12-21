@@ -1,0 +1,1 @@
+- [2026-12-21.2] yeni taban sürüm: 2026-12-21.1 + akort: perde ve referans sesleri iptal edilene kadar sürekli çalar; satırdaki ▶ düğmesi ■ olur, tekrar dokununca durur
