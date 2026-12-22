@@ -217,6 +217,39 @@
   }
   mkAddForm();
   /* ==[/ÖZELLİK: makam ekle (form)]== */
+  /* ==[ÖZELLİK: serbest donanım · Claude]== */
+  /* Donanımı (7 perdenin arızalarını) makamdan bağımsız, elle belirler. Eser ile birlikte kaydedilir. */
+  (function(){
+    var box=document.getElementById("kdEd");if(!box)return;
+    var LN=["Do","Re","Mi","Fa","Sol","La","Si"],VAL=[[0,"yok"],[1,"koma diyez (+1)"],[4,"bakiye diyez (+4)"],[5,"küçük mücenneb diyez (+5)"],[8,"büyük mücenneb diyez (+8)"],[-1,"koma bemol (−1)"],[-4,"bakiye bemol (−4)"],[-5,"küçük mücenneb bemol (−5)"],[-8,"büyük mücenneb bemol (−8)"]],
+      d=el("details","kdd"),st=el("p","note",""),g=el("div","tools"),bk=el("button","btn","Makamın donanımına dön"),sel=[];
+    d.appendChild(el("summary","","Donanımı elle düzenle"));
+    d.appendChild(el("p","note","Her perde için arızayı seçin; donanım hemen yazılı notalara uygulanır. Makamı değiştirirseniz donanım o makamınkine döner."));
+    LN.forEach(function(n,i){
+      var l=el("label","field"),s=document.createElement("select");
+      l.appendChild(el("span","",n));
+      VAL.forEach(function(v){var o=el("option","",v[1]);o.value=v[0];s.appendChild(o);});
+      s.addEventListener("change",function(){
+        var a=sel.map(function(x){return +x.value;});
+        pushHist(true,lastMk);key=a;kSig="";commit();kdSync();
+      });
+      sel.push(s);g.appendChild(l);l.appendChild(s);
+    });
+    bk.type="button";
+    bk.addEventListener("click",function(){pushHist(true,lastMk);key=MK[+mkm.value].key.slice();kSig="";commit();kdSync();});
+    d.appendChild(g);d.appendChild(bk);d.appendChild(st);box.appendChild(d);
+    function kdSync(){
+      var m=MK[+mkm.value]||MK[0],same=true,i;
+      for(i=0;i<7;i++){sel[i].value=String(key[i]);if(key[i]!==m.key[i])same=false;}
+      st.textContent=same?("Donanım “"+m.name+"” makamınınki.") : "Özel donanım: makamdan farklı.";
+      bk.hidden=same;
+    }
+    d.addEventListener("toggle",function(){if(d.open)kdSync();});
+    mkm.addEventListener("change",kdSync);
+    window.addEventListener("hashchange",kdSync);
+    kdSync();
+  })();
+  /* ==[/ÖZELLİK: serbest donanım]== */
   function renderMk(){
     var box=document.getElementById("mkList"),LN=["Do","Re","Mi","Fa","Sol","La","Si"],ST=["Doğrulanmadı","Çeşni yapısıyla uyumlu","Doğrulandı (TDV İslâm Ansiklopedisi)"];
     if(!box)return;

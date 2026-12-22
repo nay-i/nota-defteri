@@ -1,0 +1,1 @@
+- [2026-12-22.5] yeni taban sürüm: 2026-12-22.4 + yazım: 'Donanımı elle düzenle' (7 perde için koma/bakiye/mücenneb diyez ve bemol arızalarını makamdan bağımsız serbest belirleme, makamın donanımına dönüş düğmesi; eserle birlikte kaydedilir); telefon genişliğinde yazım ayar kutusunun sağa taşması düzeltildi
