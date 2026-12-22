@@ -1,0 +1,21 @@
+<!-- ==[ÖZELLİK: giriş / üye ol (Supabase) · Claude]== -->
+<div class="sbm" id="sbDlg" hidden role="dialog" aria-modal="true" aria-labelledby="sbT">
+  <div class="sbm-c">
+    <h2 id="sbT">Giriş / Üye ol</h2>
+    <div id="sbOut" hidden>
+      <p id="sbWho"></p>
+      <p class="sbs" id="sbSt">Çalışmalarınız hesabınıza otomatik kaydedilir; başka cihazda aynı e-postayla girince görürsünüz.</p>
+      <div class="sbf"><button type="button" class="btn" id="sbExit">Çıkış yap</button><button type="button" class="btn" id="sbClose2">Kapat</button></div>
+    </div>
+    <form id="sbForm" novalidate>
+      <div class="sbtabs" role="tablist"><button type="button" class="btn tgl" id="sbTi" aria-pressed="true">Giriş</button><button type="button" class="btn tgl" id="sbTu" aria-pressed="false">Üye ol</button></div>
+      <label class="field" id="sbAdW" hidden><span>Adınız</span><input id="sbAd" type="text" autocomplete="name" maxlength="60"></label>
+      <label class="field"><span>E-posta</span><input id="sbEp" type="email" autocomplete="email" inputmode="email"></label>
+      <label class="field" id="sbPaW"><span id="sbPaL">Parola (en az 6 karakter)</span><input id="sbPa" type="password" autocomplete="current-password" minlength="6"></label>
+      <div class="sbf"><button type="submit" class="btn primary" id="sbGo">Giriş yap</button><button type="button" class="btn" id="sbClose">Kapat</button></div>
+      <p class="sbs"><button type="button" class="sblink" id="sbForgot">Parolamı unuttum</button></p>
+    </form>
+    <p class="sbs" id="sbMsg" role="status" aria-live="polite"></p>
+  </div>
+</div>
+<!-- ==[/ÖZELLİK: giriş / üye ol (Supabase)]== -->

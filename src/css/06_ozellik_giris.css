@@ -1,0 +1,17 @@
+/* ==[ÖZELLİK: giriş / üye ol (Supabase) · Claude]== */
+.sbm{position:fixed;inset:0;z-index:60;background:rgba(0,0,0,.5);display:flex;align-items:center;justify-content:center;padding:16px}
+.sbm[hidden]{display:none}
+.sbm-c{background:var(--surface);color:var(--ink);border:1px solid var(--line);border-radius:12px;padding:18px;width:100%;max-width:400px;max-height:90vh;overflow:auto}
+.sbm-c h2{margin:0 0 10px;font-size:20px}
+.sbm .field{display:flex;flex-direction:column;gap:4px;margin:10px 0}
+.sbm .field input{width:100%}
+.sbtabs{display:flex;gap:8px}
+.sbtabs .btn{flex:1}
+.sbtabs .btn[aria-pressed=true]{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+.sbf{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.sbs{font-size:13px;color:var(--muted);margin:10px 0 0}
+.sbs.err{color:#B3261E}
+.sbs.ok{color:var(--accent)}
+.sblink{background:none;border:0;padding:0;color:var(--accent);text-decoration:underline;cursor:pointer;font-size:13px}
+#sbB.on{background:rgba(255,255,255,.16)}
+/* ==[/ÖZELLİK: giriş / üye ol (Supabase)]== */

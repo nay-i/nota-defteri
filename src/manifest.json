@@ -5,6 +5,7 @@
  "src/css/03_ozellik_nota_sekli_seci.css",
  "src/css/04_ttlblkp_tp_font_size_11.css",
  "src/css/05_ozellik_akort_cihazi.css",
+ "src/css/06_ozellik_giris.css",
  "src/html/10_ust_cubuk.html",
  "src/html/20_gorunum_yazim.html",
  "src/html/21_gorunum_kutuphane.html",
@@ -14,6 +15,7 @@
  "src/html/25_gorunum_dersler.html",
  "src/html/26_gorunum_akort.html",
  "src/html/27_gorunum_egzersiz.html",
+ "src/html/28_giris_penceresi.html",
  "src/html/90_alt_ve_betik_baslangici.html",
  "src/js/01_names_NS.js",
  "src/js/02_ellP_draw.js",
@@ -33,5 +35,6 @@
  "src/js/16_lsMkGen_clSt.js",
  "src/js/17_clRecord_tnStartMic.js",
  "src/js/18_tnToneStop_tnUi.js",
+ "src/js/19_giris_supabase.js",
  "src/html/99_son.html"
 ]
