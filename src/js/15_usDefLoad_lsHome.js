@@ -251,9 +251,16 @@
   function lsKind(){return location.hash==="#notadersleri"?"nota":(location.hash==="#makamdersleri"?"makam":"usul");}
   function lsAll(kd){var a=[];LSK.forEach(function(k){if(kd&&k.kind!==kd)return;(k.L||[]).forEach(function(l){l.kind=k.kind;a.push(l);});});return a;}
   function lsAsg(l){return !!(NC.asg&&NC.asg.lessons&&NC.asg.lessons.indexOf(l.id)>=0);}
-  function lsOpen(l){if(lsDone(l.id))return true;if(NC.on&&NC.teacher)return true;if(NC.on){if(!lsAsg(l))return false;var q=lsAll(l.kind).filter(lsAsg),k=q.indexOf(l),m;for(m=0;m<k;m++)if(!lsDone(q[m].id))return false;return true;}var a=lsAll(l.kind),i=a.indexOf(l),j;for(j=0;j<i;j++)if(!lsDone(a[j].id))return false;return true;}
+  /* ==[ÖZELLİK: tüm dersleri aç · Claude]== */
+  var lsFree=false;try{lsFree=localStorage.getItem("nd-ders-acik")==="1";}catch(e){}
+  function lsFreeOn(){return lsFree&&(!NC.on||NC.teacher);}
+  /* ==[/ÖZELLİK: tüm dersleri aç]== */
+  function lsOpen(l){if(lsFreeOn())return true;if(lsDone(l.id))return true;if(NC.on&&NC.teacher)return true;if(NC.on){if(!lsAsg(l))return false;var q=lsAll(l.kind).filter(lsAsg),k=q.indexOf(l),m;for(m=0;m<k;m++)if(!lsDone(q[m].id))return false;return true;}var a=lsAll(l.kind),i=a.indexOf(l),j;for(j=0;j<i;j++)if(!lsDone(a[j].id))return false;return true;}
   function lsHome(){
     var box=$u("lsList"),kd=lsKind();box.innerHTML="";clSt();
+    /* ==[ÖZELLİK: tüm dersleri aç · Claude]== */
+    (function(){var fc=$u("lsFree"),fw=$u("lsFreeW");if(!fc)return;fw.hidden=!!(NC.on&&!NC.teacher);fc.checked=lsFree;fc.onchange=function(){lsFree=fc.checked;try{localStorage.setItem("nd-ders-acik",lsFree?"1":"0");}catch(e){}lsHome();};})();
+    /* ==[/ÖZELLİK: tüm dersleri aç]== */
     $u("h-dersler").textContent="Dersler";Array.prototype.forEach.call($u("dTabs").children,function(a){a.setAttribute("aria-selected",a.getAttribute("data-k")===kd?"true":"false");});
     $u("lsLead").textContent=(kd==="nota"?"Notayı":(kd==="makam"?"Makamı":"Usulü"))+" adım adım öğrenin. Her ders kısa bir anlatım, dinleme ve sorulardan oluşur. Bir ders, en az %70 doğru yapılınca tamamlanır ve sıradaki ders açılır.";
     LSK.forEach(function(k){

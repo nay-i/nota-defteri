@@ -271,10 +271,10 @@
 /* ==[/ÖZELLİK: Türk perde adları dersi]== */
 /* ==[ÖZELLİK: tuşlarda Türk perde adları · Claude]== */
   (function(){
-    var c=document.getElementById("kbTrC");
+    var c=document.getElementById("kbTrB");
     if(!c)return;
-    c.checked=kbTr;
-    c.addEventListener("change",function(){kbTr=c.checked;kSig="";try{localStorage.setItem("nd-trkeys",kbTr?"1":"0");}catch(e){}buildKeys();});
+    c.setAttribute("aria-pressed",kbTr?"true":"false");
+    c.addEventListener("click",function(){kbTr=!kbTr;c.setAttribute("aria-pressed",kbTr?"true":"false");kSig="";try{localStorage.setItem("nd-trkeys",kbTr?"1":"0");}catch(e){}buildKeys();});
     if(kbTr){kSig="";buildKeys();}
   })();
 /* ==[/ÖZELLİK: tuşlarda Türk perde adları]== */
