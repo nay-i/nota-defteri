@@ -178,7 +178,10 @@ details.more summary::-webkit-details-marker{display:none}
 /* ==[ÖZELLİK: serbest donanım · Claude]== */
 #kdEdW{min-width:0;grid-column:1/-1}
 #kdEd{min-width:0}
-#kdEd .kdd summary{cursor:pointer;padding:6px 0}
+#kdEd .kdd summary{cursor:pointer;list-style:none;display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:44px;padding:10px 14px;border:1.5px solid var(--accent);border-radius:8px;background:var(--soft);color:var(--ink);font-weight:600}
+#kdEd .kdd summary::-webkit-details-marker{display:none}
+#kdEd .kdd summary::after{content:"▾";color:var(--accent);font-size:16px}
+#kdEd .kdd[open] summary::after{content:"▴"}
 #kdEd .tools{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:8px 0}
 #kdEd .field{min-width:0}
 #kdEd select{min-width:0;width:100%;max-width:100%}
