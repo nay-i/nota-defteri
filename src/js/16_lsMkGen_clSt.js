@@ -58,10 +58,23 @@
     $u("lsStart").textContent=l.test?"Teste başla":"Sorulara geç";
     $u("lsHome").hidden=true;$u("lsLesson").hidden=false;window.scrollTo(0,0);
   }
+/* ==[ÖZELLİK: Türk perde adları dersi · Claude]== */
+  var TRT=null;
+  function trTab(){
+    if(TRT)return TRT;
+    var u={0:"Dügâh",4:"Kürdî",5:"Dik Kürdî",8:"Segâh",9:"Bûselik",13:"Çargâh",17:"Nim Hicaz",18:"Hicaz",21:"Dik Hicaz",22:"Nevâ",26:"Nim Hisar",27:"Hisar",30:"Dik Hisar",31:"Hüseynî",35:"Acem",36:"Dik Acem",39:"Eviç",40:"Mahur",44:"Gerdâniye",48:"Nim Şehnaz",49:"Şehnaz",52:"Dik Şehnaz",53:"Muhayyer"},
+        l={"-9":"Rast","-13":"Geveşt","-14":"Irak","-18":"Acem Aşîrân","-22":"Hüseynî Aşîrân","-31":"Yegâh","-40":"Kaba Çargâh","-44":"Kaba Bûselik","-45":"Kaba Segâh","-48":"Kaba Dik Kürdî","-49":"Kaba Kürdî"},k;
+    TRT={};
+    for(k in u){TRT[k]=u[k];if(+k>0&&+k<53)TRT[+k+53]="Tiz "+u[k];}
+    for(k in l)TRT[k]=l[k];
+    return TRT;
+  }
+  function trNameP(p){return trTab()[p]||null;}
   var LNN=["Do","Re","Mi","Fa","Sol","La","Si"],LNAT=[0,9,18,22,31,40,49],LNS="http://www.w3.org/2000/svg";
+  function lsP(n,k){var j=((n%7)+7)%7;return LNAT[j]+53*Math.floor(n/7)+(k||0)-40;}
   function lsNm(n){return LNN[((n%7)+7)%7];}
-  function lsFreq(n){var j=((n%7)+7)%7;return 440*Math.pow(2,(LNAT[j]+53*Math.floor(n/7)-40)/53);}
-  function lsPlay(n,d){try{var c=usAx();plNote(lsFreq(n),c.currentTime+.03,d||.7);}catch(e){}}
+  function lsFreq(n,k){return 440*Math.pow(2,lsP(n,k)/53);}
+  function lsPlay(n,d,k){try{var c=usAx();plNote(lsFreq(n,k),c.currentTime+.03,d||.7);}catch(e){}}
   function lsPos(n){
     if(n%2===0&&n>=2&&n<=10)return "alttan "+((n-2)/2+1)+". çizgide";
     if(n%2!==0&&n>=3&&n<=9)return "alttan "+((n-3)/2+1)+". aralıkta";
@@ -82,7 +95,7 @@
     return lsLedger(n,cx)+'<ellipse cx="'+cx+'" cy="'+yy(n,0)+'" rx="8" ry="5.8" transform="rotate(-18 '+cx+' '+yy(n,0)+')" '+(hollow?'fill="none" stroke="'+col+'" stroke-width="1.6" stroke-dasharray="3 2"':'fill="'+col+'" stroke="none"')+'/>';
   }
   function lsLines(x1,x2){var h='<g stroke="currentColor" stroke-width="1.2">',i;for(i=0;i<5;i++)h+=ln(x1,yy(2+2*i,0),x2,yy(2+2*i,0));return h+'</g>'+clef(0);}
-  function lsCard(n){return '<svg viewBox="0 14 130 138" width="100%" style="display:block;color:var(--ink)" aria-hidden="true">'+lsLines(4,126)+lsHead(n,88,"currentColor")+'</svg>';}
+  function lsCard(n,k){return '<svg viewBox="0 14 130 138" width="100%" style="display:block;color:var(--ink)" aria-hidden="true">'+lsLines(4,126)+lsHead(n,88,"currentColor")+(k?accG(k,70,yy(n,0)):"")+'</svg>';}
   function lsStaff(onTap){
     var sv=document.createElementNS(LNS,"svg"),mg=document.createElementNS(LNS,"g"),sw=el("div","staffwrap","");
     sv.setAttribute("class","staff");sv.setAttribute("viewBox","0 14 340 138");sv.style.minWidth="0";sv.style.width="100%";sv.setAttribute("role","img");sv.setAttribute("aria-label","Porte");
@@ -97,12 +110,25 @@
   function lsExplore(host,kind){
     var w=el("div","panel",""),inf2=el("p","info",""),st;
     w.style.marginBottom="10px";
-    w.appendChild(el("strong","",kind==="tap"?"Dokunarak keşfedin":"Sesleri dinleyin"));
+    w.appendChild(el("strong","",(kind==="tap"||kind==="tr")?"Dokunarak keşfedin":(kind==="kom"?"Farkı dinleyin":"Sesleri dinleyin")));
     inf2.setAttribute("aria-live","polite");
-    if(kind==="tap"){
-      st=lsStaff(function(n,a){a.clear();a.put(n,200,"var(--accent)");inf2.textContent=lsNm(n)+" · "+lsPos(n);lsPlay(n);});
+    if(kind==="tap"||kind==="tr"){
+      st=lsStaff(function(n,a){a.clear();a.put(n,200,"var(--accent)");inf2.textContent=(kind==="tr"?lsNm(n)+" → "+(trNameP(lsP(n,0))||"?")+" · ":lsNm(n)+" · ")+lsPos(n);lsPlay(n);});
       inf2.textContent="Porteye dokunun.";
       w.appendChild(st.sw);w.appendChild(inf2);
+    }else if(kind==="kom"){
+      st=lsStaff(null);w.appendChild(st.sw);w.appendChild(inf2);
+      var KM=[["Bûselik (Si)",0],["Segâh (Si♭ 1 koma)",-1],["Dik Kürdî (Si♭ 4 koma)",-4],["Kürdî (Si♭ 5 koma)",-5]],a3=el("div","actions","");
+      inf2.textContent="Bir düğmeye basın; sesi dinleyin ve işareti görün.";
+      KM.forEach(function(m){
+        var b=el("button","btn",m[0]);b.type="button";
+        b.addEventListener("click",function(){
+          st.clear();st.put(6,230,"currentColor");st.sv.lastChild.innerHTML+=(m[1]?accG(m[1],208,yy(6,0)):"");
+          inf2.textContent=m[0]+(m[1]?" · Bûselik'ten "+Math.abs(m[1])+" koma pes":"");lsPlay(6,.9,m[1]);
+        });
+        a3.appendChild(b);
+      });
+      w.appendChild(a3);
     }else{
       st=lsStaff(null);w.appendChild(st.sw);w.appendChild(inf2);
       var b=el("button","btn primary","Do'dan Do'ya dinle"),a2=el("div","actions","");b.type="button";
@@ -146,6 +172,32 @@
       return {k:"fill",t:"Sofyan ölçüsü 4 zamandır. Eksik notayı seçin.",vals:pt,hi:hi,o:opts,a:opts.indexOf(ans)};
     });
   }
+  function lsTrOpts(n,cnt){
+    var all=[1,2,3,4,5,6,7,8,9,10,11,12],pool=qzShuf(all.filter(function(x){return x!==n;})).slice(0,cnt-1).map(function(x){return trNameP(lsP(x,0));});
+    pool.push(trNameP(lsP(n,0)));pool=qzShuf(pool);return {o:pool,a:pool.indexOf(trNameP(lsP(n,0)))};
+  }
+  function lsNg71(){
+    var T=[4,5,6,7,8,9,10,11,12,1,2,3],qs=[];
+    qzShuf(T.slice()).slice(0,3).forEach(function(n){qs.push({k:"tap",t:trNameP(lsP(n,0))+" perdesini porteye işaretleyin.",ok:[n]});});
+    qzShuf(T.slice()).slice(0,3).forEach(function(n){var x=lsTrOpts(n,4);qs.push({k:"nm",t:"Gösterilen notanın Türk müziğindeki adı nedir?",n:n,o:x.o,a:x.a});});
+    qzShuf(T.slice()).slice(0,2).forEach(function(n){var x=lsTrOpts(n,4);qs.push({k:"nh",t:"Çalan perdenin adı nedir?",n:n,o:x.o,a:x.a});});
+    return qzShuf(qs);
+  }
+  function lsNg72(){
+    var qs=[],Q=[
+      ["Oktavda kaç koma vardır?",["53","24","12","9"],0],
+      ["Tam ses kaç komadır?",["4","5","9","12"],2],
+      ["Mi–Fa ve Si–Do arası yarım sestir. Kaç komadır?",["4","5","9","1"],0],
+      ["Segâh hangi sestir?",["Si'nin 1 koma pesi (Si koma bemol)","Si'nin 4 koma pesi","Do diyez","Sol"],0],
+      ["Hangisi Kürdî'dir?",["Si koma bemol","Si bakiye bemol (4 koma)","Si küçük mücenneb bemol (5 koma)","Si diyez"],2],
+      ["1 koma yaklaşık kaç sent eder?",["≈22,6 sent","≈100 sent","≈5 sent","≈50 sent"],0]];
+    Q.forEach(function(q){qs.push({k:"mc",t:q[0],o:q[1],a:q[2]});});
+    qzShuf([[0,"Si (Bûselik)"],[-1,"Segâh (Si koma bemol)"],[-4,"Dik Kürdî (Si bakiye bemol)"],[-5,"Kürdî (Si küçük mücenneb bemol)"]]).slice(0,2).forEach(function(p){
+      var c=[{n:6,k:0},{n:6,k:p[0]}].filter(function(x,i,a){return i===0||x.k!==a[0].k;});
+      c=qzShuf(c);qs.push({k:"hear",t:"Çalan ses hangisi?",n:6,kk:p[0],o:c,a:c.findIndex(function(x){return x.k===p[0];}),fb:"Çalan ses "+p[1]+"."});
+    });
+    return qzShuf(qs);
+  }
   function lsAskX(q){
     var c=lsC,box=$u("lsQo"),md=$u("lsQmedia"),done=false;
     function fin(ok,msg){
@@ -162,18 +214,34 @@
       });
       md.appendChild(st.sw);
     }else if(q.k==="hear"){
-      var sb=el("button","btn primary","▶ Dinle");sb.type="button";sb.addEventListener("click",function(){lsPlay(q.n,.9);});md.appendChild(sb);
-      setTimeout(function(){lsPlay(q.n,.9);},250);
+      var sb=el("button","btn primary","▶ Dinle");sb.type="button";sb.addEventListener("click",function(){lsPlay(q.n,.9,q.kk);});md.appendChild(sb);
+      setTimeout(function(){lsPlay(q.n,.9,q.kk);},250);
       box.style.cssText="display:grid;grid-template-columns:repeat(3,1fr);gap:8px";
-      q.o.forEach(function(n,i){
-        var b=el("button","uitem","");b.type="button";b.innerHTML=lsCard(n);b.style.padding="4px";
+      q.o.forEach(function(n0,i){
+        var n=(typeof n0==="object")?n0.n:n0,kc=(typeof n0==="object")?n0.k:0;
+        var b=el("button","uitem","");b.type="button";b.innerHTML=lsCard(n,kc);b.style.padding="4px";
         b.addEventListener("click",function(){
           if(done)return;done=true;
           var ok=i===q.a;
           Array.prototype.forEach.call(box.children,function(x,k){if(k===q.a)x.style.borderColor="var(--accent)";});
           if(!ok)b.style.opacity=".55";
-          lsPlay(q.n,.9);
-          fin(ok,ok?"Doğru! Çalan ses "+lsNm(q.n)+" ("+lsPos(q.n)+").":"Yanlış. Çalan ses "+lsNm(q.n)+" idi, "+lsPos(q.n)+".");
+          lsPlay(q.n,.9,q.kk);
+          fin(ok,q.fb?((ok?"Doğru! ":"Yanlış. ")+q.fb):ok?"Doğru! Çalan ses "+lsNm(q.n)+" ("+lsPos(q.n)+").":"Yanlış. Çalan ses "+lsNm(q.n)+" idi, "+lsPos(q.n)+".");
+        });
+        box.appendChild(b);
+      });
+    }else if(q.k==="nm"||q.k==="nh"||q.k==="mc"){
+      if(q.k==="nm"){var st2=lsStaff(null);st2.put(q.n,200,"currentColor");md.appendChild(st2.sw);}
+      if(q.k==="nh"){var sb2=el("button","btn primary","▶ Dinle");sb2.type="button";sb2.addEventListener("click",function(){lsPlay(q.n,.9);});md.appendChild(sb2);setTimeout(function(){lsPlay(q.n,.9);},250);}
+      q.o.forEach(function(txt,i){
+        var b=el("button","uitem",txt);b.type="button";
+        b.addEventListener("click",function(){
+          if(done)return;done=true;
+          var ok=i===q.a;
+          Array.prototype.forEach.call(box.children,function(x,k){if(k===q.a)x.style.borderColor="var(--accent)";});
+          if(!ok)b.style.opacity=".55";
+          if(q.k!=="mc")lsPlay(q.n,.9);
+          fin(ok,ok?"Doğru!":"Yanlış. Doğrusu: "+q.o[q.a]+(q.k==="mc"?".":" ("+lsNm(q.n)+", "+lsPos(q.n)+")."));
         });
         box.appendChild(b);
       });
@@ -200,6 +268,16 @@
       });
     }
   }
+/* ==[/ÖZELLİK: Türk perde adları dersi]== */
+/* ==[ÖZELLİK: tuşlarda Türk perde adları · Claude]== */
+  (function(){
+    var c=document.getElementById("kbTrC");
+    if(!c)return;
+    c.checked=kbTr;
+    c.addEventListener("change",function(){kbTr=c.checked;kSig="";try{localStorage.setItem("nd-trkeys",kbTr?"1":"0");}catch(e){}buildKeys();});
+    if(kbTr){kSig="";buildKeys();}
+  })();
+/* ==[/ÖZELLİK: tuşlarda Türk perde adları]== */
   function lsAsk(){
     var c=lsC,q=c.qs[c.i],box=$u("lsQo"),md=$u("lsQmedia"),u;
     $u("lsQn").textContent="Soru "+(c.i+1)+" / "+c.qs.length;

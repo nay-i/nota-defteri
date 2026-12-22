@@ -95,7 +95,9 @@
   var plTm=[],plNodes=[],plRun=false,plTL=[],plRaf=0,plHead=null,plK=-1;
   /* ==[ÖZELLİK: ahenk (çalma perdesi) · Claude]== */
   /* Ahenk, yazılı Dügâh (La) perdesinin kaç koma kaydığını belirler. Mansur = yazıldığı gibi (La=440). Koma aralıkları Bolâhenk'e göre: Davud +9, Şah +13, Mansur +22, Kız +31, Yıldız +35, Müstahsen ≈+40, Süpürde +44. */
-  var AHL=[["Bolâhenk",-22,"Mi"],["Dâvud",-13,"Fa♯"],["Şâh",-9,"Sol"],["Mansûr",0,"La · yazıldığı gibi"],["Kız",9,"Si"],["Yıldız",13,"Do"],["Müstahsen",18,"Do♯ (yaklaşık)"],["Süpürde",22,"Re"]],AHK=0;
+  /* ==[ÖZELLİK: mabeyin ahenkleri · Claude]== */
+  var AHL=[["Bolâhenk",-22,"Mi"],["Dâvud–Bolâhenk mabeyni",-18,"Fa (yaklaşık)"],["Dâvud",-13,"Fa♯"],["Şâh",-9,"Sol"],["Mansûr–Şâh mabeyni",-4,"Sol♯ (yaklaşık)"],["Mansûr",0,"La · yazıldığı gibi"],["Kız–Mansûr mabeyni",4,"Si♭ (yaklaşık)"],["Kız",9,"Si"],["Yıldız",13,"Do"],["Müstahsen",18,"Do♯ (yaklaşık)"],["Süpürde",22,"Re"],["Bolâhenk–Süpürde mabeyni",26,"Re♯ (yaklaşık)"],["Bolâhenk nısfiye",31,"Mi"]],AHK=0;
+  /* ==[/ÖZELLİK: mabeyin ahenkleri]== */
   try{var ah0=parseInt(localStorage.getItem("nd-ahenk-v1"),10);if(!isNaN(ah0)&&AHL.some(function(z){return z[1]===ah0;}))AHK=ah0;}catch(e){}
   function plFreq(o){return 440*Math.pow(2,(ak(o)-40+AHK)/53);}
   /* ==[/ÖZELLİK: ahenk (çalma perdesi)]== */

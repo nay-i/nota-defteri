@@ -54,12 +54,27 @@
     return {ad:TN_PD[best[0]][0]+" "+(best[1]>0?"+":"−")+Math.abs(best[1])+" koma",alt:"",ex:false,un:false};
   }
   function tnOctOf(f){return Math.floor((Math.round(12*Math.log(f/tnRefHz())/Math.LN2)+9)/12)+4;}
+  /* ==[ÖZELLİK: akort · icrada perde toleransı · Claude]== */
+  /* Perde ölçümünde aralık perdeye göre kendiliğinden belirlenir (icrada perdeler oynar):
+     sabit perdeler ±10, değişken perdeler ±20, Segâh bölgesi ±35 sent. Karar ve 12 ses ölçümünde Ayarlar'daki aralık geçerlidir. */
+  function tnTolFor(pc){
+    var t;
+    if(tnS.mode!=="perde")return tnS.tol;
+    t=pc===48?35:([0,9,18,22,31,40].indexOf(pc)>=0?10:20);
+    /* Kilitsiz ölçümde ses en yakın koma perdesine yuvarlanır (en çok ±11 sent sapma görünür); geniş aralık, perde kilitlenince (hedef perde seçilince) anlam kazanır. */
+    return tnLock===null?Math.min(t,11):t;
+  }
+  function tnTolTxt(pc){
+    if(pc===48)return "Segâh bölgesi";
+    return [0,9,18,22,31,40].indexOf(pc)>=0?"sabit perde":"değişken perde";
+  }
+  /* ==[/ÖZELLİK: akort · icrada perde toleransı]== */
   function tnAnalyse(f){
     var rf=tnRefHz(),kr=tnKr(),r={f:f},x,j,pc,tf,n,pd,k;
     if(tnS.mode==="serbest"){
       r.u=12*Math.log(f/rf)/Math.LN2;n=Math.round(r.u);tf=rf*Math.pow(2,n/12);
       r.tf=tf;r.c=1200*Math.log(f/tf)/Math.LN2;r.per=12;r.j=null;
-      r.snd0=tnNameOf(n);r.snd=r.snd0;r.wr=r.snd0.replace(/\d+$/,"");r.pd="";r.alt="";r.ex=true;r.un=false;r.sub="";
+      r.snd0=tnNameOf(n);r.snd=r.snd0;r.wr=r.snd0.replace(/\d+$/,"");r.pd="";r.alt="";r.ex=true;r.un=false;r.sub="";r.tol=tnS.tol;
       r.oct=Math.floor((n+9)/12)+4;
       return r;
     }
@@ -67,7 +82,7 @@
     if(tnLock!==null)j=tnLock;else if(tnS.mode==="karar")j=53*Math.round(x/53);else j=Math.round(x);
     tf=kr*Math.pow(2,j/53);pc=tnPcOf(j);pd=tnPd(pc);
     r.j=j;r.pc=pc;r.tf=tf;r.c=1200*Math.log(f/tf)/Math.LN2;r.per=53;
-    r.wr=tnWr(pc);r.pd=pd.ad;r.alt=pd.alt;r.ex=pd.ex;r.un=pd.un;
+    r.tol=tnTolFor(pc);r.wr=tnWr(pc);r.pd=pd.ad;r.alt=pd.alt;r.ex=pd.ex;r.un=pd.un;
     n=Math.round(12*Math.log(tf/rf)/Math.LN2);r.snd0=tnNameOf(n);r.snd=tnSnd(tf);
     r.oct=tnOctOf(f);
     k=Math.round(j/53);
@@ -108,6 +123,10 @@
     tnCur.per=per;
     $u("tnRot").setAttribute("transform","rotate("+(-tnCur.u*al).toFixed(3)+" 180 "+cy+")");
   }
+  function tnZoneSet(t){
+    var z=document.querySelector("#tnScale .z"),R=tnR(),zl;
+    if(!z)return;zl=Math.min(R,t)/R*50;z.style.left=(50-zl)+"%";z.style.width=(zl*2)+"%";
+  }
   function tnBuildScale(){
     var R=tnR(),st=R/25,h="",i,pct,zl;
     zl=Math.min(R,tnS.tol)/R*50;
@@ -146,13 +165,14 @@
     return {m:m,s:s,t:t,cap:(tnS.view==="duy"?r.snd0:r.wr)};
   }
   function tnStat(r){
-    var c=r.c,ok=Math.abs(c)<=tnS.tol,k;
+    var c=r.c,ok=Math.abs(c)<=(r.tol||tnS.tol),k;
     if(ok)return {cls:"ok",t:"Akortlu"};
     if(Math.abs(c)>50){k=Math.round(Math.abs(c)/(1200/53));return {cls:c<0?"lo":"hi",t:(c<0?"Pes":"Tiz")+" — hedefe uzak ("+(r.j===null?tnFmt(Math.abs(c),0)+" sent":k+" koma")+")"};}
     return {cls:c<0?"lo":"hi",t:c<0?"Pes — sesi yükseltin":"Tiz — sesi alçaltın"};
   }
   function tnRender(r){
-    var T=tnTexts(r),S=tnStat(r),c=r.c,near=Math.abs(c)<=10,j;
+    var T=tnTexts(r),S=tnStat(r),c=r.c,near=Math.abs(c)<=Math.max(10,r.tol||0),j;
+    tnZoneSet(r.tol||tnS.tol);
     tnTgt.u=r.u;tnTgt.c=Math.max(-100,Math.min(100,c));tnTgt.on=true;
     if(tnCur.per!==r.per){tnCur.per=r.per;tnCur.u=r.u;tnBuildWheel();}
     $u("tnNote").textContent=T.m;$u("tnSub").textContent=T.s;$u("tnSub2").textContent=T.t;
@@ -172,7 +192,7 @@
   }
   function tnTargetLineOf(r){
     if(r.j===null)return "Hedef: "+r.snd0+" · "+tnFmt(r.tf,2)+" Hz";
-    return "Hedef: "+r.pd+" ("+r.wr+") · "+tnFmt(r.tf,2)+" Hz"+(tnLock!==null?" · kilitli":"");
+    return "Hedef: "+r.pd+" ("+r.wr+") · "+tnFmt(r.tf,2)+" Hz"+(tnS.mode==="perde"?" · ±"+r.tol+" sent ("+tnTolTxt(r.pc)+")":"")+(tnLock!==null?" · kilitli":"");
   }
   function tnIdle(){
     var i,ids=["tnHz","tnCt","tnJ","tnWrC","tnSndC"];
@@ -371,7 +391,7 @@
       {t:"İnce ayar",get:(tnS.ince>0?"+":(tnS.ince<0?"−":""))+tnFmt(Math.abs(tnS.ince),1)+" sent",type:"num",cur:tnS.ince,min:-50,max:50,step:0.5,unit:"sent",quick:[0],set:function(v){tnS.ince=Math.round(v*2)/2;}},
       {t:"İbre yumuşatma",get:["Kapalı","Orta","Yüksek"][tnS.damp],type:"pick",cur:tnS.damp,opts:[{v:0,l:"Kapalı"},{v:1,l:"Orta"},{v:2,l:"Yüksek"}],set:function(v){tnS.damp=+v;}},
       {t:"Referans ses dalgası",get:{sine:"Sinüs",triangle:"Üçgen",square:"Kare",sawtooth:"Testere"}[tnS.wave],type:"pick",cur:tnS.wave,opts:[{v:"sine",l:"Sinüs"},{v:"triangle",l:"Üçgen"},{v:"square",l:"Kare"},{v:"sawtooth",l:"Testere"}],set:function(v){tnS.wave=v;}},
-      {t:"Akortlu sayılma aralığı",get:"±"+tnS.tol+" sent",type:"pick",cur:tnS.tol,opts:[{v:1,l:"±1 sent"},{v:2,l:"±2 sent"},{v:3,l:"±3 sent"},{v:5,l:"±5 sent"}],set:function(v){tnS.tol=+v;}}
+      {t:"Akortlu aralığı (karar ve 12 ses ölçümü)",get:"±"+tnS.tol+" sent",type:"pick",cur:tnS.tol,opts:[{v:1,l:"±1 sent"},{v:2,l:"±2 sent"},{v:3,l:"±3 sent"},{v:5,l:"±5 sent"}],set:function(v){tnS.tol=+v;}}
     ];
   }
   function tnSetBuild(){

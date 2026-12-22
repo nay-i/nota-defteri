@@ -194,6 +194,14 @@
         {t:"Noktalı dörtlük + sekizlik kaç zamandır?",o:["1","1½","2","3"],a:2}]},
     {id:"5-T",t:"Nota kademe 1 testi",test:true,txt:["Bu test nota kademe 1’in tüm konularından 8 soru sorar. Geçmek için en az %70 gerekir."],pool:["5-1","5-2","5-3","5-4","5-5"],n:8}
    ]},
+   /* ==[ÖZELLİK: Türk perde adları dersi · Claude]== */
+   {t:"Kademe 2 · Türk perde adları",kind:"nota",L:[
+    {id:"7-1",t:"Perdelerin adları",ex:"tr",ng:function(){return lsNg71();},
+     txt:["Türk müziğinde her perdenin kendi adı vardır. Bu derste Arel-Ezgi-Uzdilek sistemi ve Mansur ahengi kullanılır: Dügâh = La, 440 Hz. Sol perdesine Rast denir.","Sol anahtarlı porteyi okurken sesler alttan yukarı şöyle adlanır: Re (Yegâh), Mi (Hüseynî Aşîrân), Fa (Acem Aşîrân), Sol (Rast), La (Dügâh), Si (Bûselik), Do (Çargâh), Re (Nevâ), Mi (Hüseynî), Fa (Acem), Sol (Gerdâniye), La (Muhayyer).","Alt oktavdaki Hüseynî ve Acem'e Aşîrân eki gelir. Kaba bir oktav pes, tiz bir oktav tiz demektir. Portenin altındaki ek çizgideki Do'ya Kaba Çargâh denir.","Ahenk değişirse perdelerin yüksekliği değişir, ama adlar Dügâh'a göre aynı kalır. Adlar ve Hz değerleri, Can Akkoç'un “Geleneksel Türk Musikîsinde Bölgesel Iskalalar” makalesindeki Arel-Ezgi-Uzdilek tablosuna dayanır.","Aşağıdaki porteye dokunun: notanın Do-Si adı, Türk adı ve yeri görünür; sesi çalar."]},
+    {id:"7-2",t:"Koma işaretleri ve ses",ex:"kom",ng:function(){return lsNg72();},
+     txt:["Türk müziğinde oktav 53 koma sayılır. Tam ses 9 komadır; Mi–Fa ve Si–Do yarım sestir ve 4 komadır. 1 koma yaklaşık 22,6 sent eder.","Koma işaretleri bir notayı küçük adımlarla değiştirir: 1 koma, bakiye 4 koma, küçük mücenneb 5 koma. Bakiye diyez ve küçük mücenneb bemol, Batı müziğindeki ♯ ve ♭ gibi yazılır; AEU'da ♯ 4, ♭ 5 komadır.","Segâh, Si'nin 1 koma pesidir (Si koma bemol). Dik Kürdî Si bakiye bemoldür (4 koma pes). Kürdî Si küçük mücenneb bemoldür (5 koma pes).","Düğmelere basarak bu seslerin farkını dinleyin."]}
+   ]},
+   /* ==[/ÖZELLİK: Türk perde adları dersi]== */
    {t:"Kademe 1 · Makam, durak ve donanım",kind:"makam",L:[
     {id:"m1-1",t:"Makam nedir",txt:["Makam, Türk müziğinde bir ezginin hangi seslerle ve hangi yoldan ilerleyeceğini belirleyen düzendir.","Her makamın bir dizisi, bir durağı (ezginin bittiği ana ses) ve bir seyri (ezginin ilerleyiş yolu) vardır.","Bu kademede durağı ve donanımı öğreneceksiniz. Dizi ve seyir sonraki kademelerde gelecek."],
      q:[{t:"Ezginin bittiği ana sese ne denir?",o:["Durak (karar)","Usul","Velvele","Zaman"],a:0},
