@@ -115,3 +115,36 @@
 .tnsh{margin:16px 0 6px;font-size:15px}
 /* ==[/ÖZELLİK: akort · ses verme kipi ve ayar sayfası]== */
 /* ==[/ÖZELLİK: akort cihazı]== */
+
+/* ==[ÖZELLİK: akort · tek ekrana sığan yerleşim · Claude]== */
+#v-akort{--tw:clamp(115px,23dvh,300px)}
+#v-akort>h1{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+#v-akort .tnx-lead{display:none}
+#v-akort .tnx{padding:10px 12px 10px}
+#v-akort .tnx-title{min-height:40px;padding:5px 12px;font-size:18px}
+#v-akort .tnx-meter{margin-top:8px;padding:0 10px 4px}
+#v-akort .tnx-oct{margin-top:6px}
+#v-akort .tnx-hzl{margin-top:4px;min-height:16px}
+#v-akort .tnx-scale{height:50px;margin-top:2px}
+#v-akort .tnx-scale .mk{height:36px}
+#v-akort .tnx-ico{margin-top:6px}
+#v-akort .tnx-b{min-height:56px}
+#v-akort .tnx-wh{width:min(100%,calc(var(--tw)*1.525));margin:2px auto 0}
+#v-akort .tnx-read{margin-top:6px;min-height:0}
+#v-akort #tnNote{font-size:clamp(34px,6dvh,52px)}
+#v-akort #tnSub{font-size:18px;min-height:22px}
+#v-akort #tnSub2{min-height:16px}
+#v-akort .tnx .tnst{margin-top:4px;font-size:15px}
+#tnSheet .tnx-cards{margin:6px 0 4px}
+#tnSheet .tnx-cards div{background:rgba(127,127,127,.14)}
+#tnSheet .tnx-cards small{color:var(--muted)}
+#v-akort .tnx-cap{padding:2px 18px 4px;font-size:16px}
+#v-akort .tnx-cap b{font-size:18px}
+#v-akort .tnx-b{min-height:50px}
+#v-akort .tnx-pw .pw{width:44px;height:44px}
+#v-akort .tnx-lv{height:32px}
+#v-akort .tnx-scale{height:44px}
+#v-akort .tnx-scale .mk{height:32px}
+@media (max-height:720px){#v-akort .tnx{padding-top:6px;padding-bottom:6px}#v-akort .tnx-title{min-height:36px}#v-akort .tnx-oct{margin-top:4px}#v-akort .tnx-hzl{display:none}#v-akort #tnNote{font-size:32px}}
+@media (min-height:820px){#v-akort{--tw:clamp(115px,29dvh,300px)}}
+/* ==[/ÖZELLİK: akort · tek ekrana sığan yerleşim]== */

@@ -1,0 +1,1 @@
+- [2026-12-23.6] yeni taban sürüm: 2026-12-23.5 + Akort: cihaz tek ekrana sığar (bilgisayar ve telefon); ölçüm ayrıntıları kartları ayar sayfasına taşındı.
