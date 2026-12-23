@@ -61,7 +61,7 @@
         w.appendChild(sp);w.appendChild(sel);p2.appendChild(w);
         var a2=el("div","actions","");p2.appendChild(a2);
         btn(a2,"Oda kur","primary",function(){create(sel.value,m2);});
-      }).catch(function(){m2.textContent="Hesap denetlenemedi; bağlantıyı kontrol edin.";});
+      }).catch(function(e){m2.textContent="Hesap denetlenemedi: "+String((e&&e.message)||e).slice(0,120)+(e&&e.status?" (HTTP "+e.status+")":"");});
     }
 
     /* ---------- hoca ---------- */

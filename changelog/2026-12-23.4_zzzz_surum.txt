@@ -1,0 +1,1 @@
+- [2026-12-23.4] yeni taban sürüm: 2026-12-23.3 + Oyun: hoca hesabı denetimi hata verirse asıl hata iletisini gösterir.
