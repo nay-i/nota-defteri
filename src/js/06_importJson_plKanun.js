@@ -8,7 +8,7 @@
     add.forEach(function(q){
       var j,k=-1;delete q.pdf;delete q.ney;q.id="u"+Date.now()+Math.random().toString(36).slice(2,6);
       for(j=0;j<own.length;j++)if(own[j].title===q.title&&own[j].mk===q.mk)k=j;
-      if(k>=0){own[k]=q;n++;}else if(own.length<20){own.push(q);n++;}
+      if(k>=0){own[k]=q;n++;}else if(own.length<LIB_MAX){own.push(q);n++;}
     });
     saveLib();renderLib();
     return n+" eser kütüphaneye eklendi"+(n<add.length?" ("+(add.length-n)+" eser, kütüphane dolu olduğu için eklenmedi)":"")+". PDF bağlantıları dosyayla taşınmaz.";

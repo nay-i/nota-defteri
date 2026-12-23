@@ -6,6 +6,7 @@
     var B=$u("sbB"),D=$u("sbDlg"),MSG=$u("sbMsg");
     if(!B||!D)return;
     B.hidden=false;
+    window.__ndSb={req:req,rest:rest,ses:function(){return ses;}};/* oyun modülü için */
     function lg(k){try{return localStorage.getItem(k);}catch(e){return null;}}
     function ls(k,v){try{if(v===null)localStorage.removeItem(k);else localStorage.setItem(k,v);}catch(e){}}
     function msg(t,c){MSG.textContent=t||"";MSG.className="sbs"+(c?" "+c:"");}

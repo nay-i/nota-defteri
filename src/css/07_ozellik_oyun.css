@@ -1,0 +1,13 @@
+/* ==[ÖZELLİK: nota oyunu · Claude]== */
+#oyRoot .panel{margin-bottom:14px}
+#oyRoot .field{display:flex;flex-direction:column;gap:4px;margin:10px 0}
+#oyRoot .field input,#oyRoot .field select{width:100%}
+.oykod{font:700 44px/1.1 var(--sans);letter-spacing:.18em;color:var(--accent);margin:4px 0}
+.oyq{font:600 26px/1.25 var(--serif);margin:8px 0}
+.oyh{font-size:13px;color:var(--muted);margin:0}
+.oyb{width:100%;border-collapse:collapse;font-size:15px}
+.oyb td,.oyb th{padding:5px 6px;border-bottom:1px solid var(--line);text-align:left}
+.oyb td:last-child,.oyb th:last-child{text-align:right;font-variant-numeric:tabular-nums}
+.oyb tr.me td{background:var(--soft);font-weight:600}
+.oyok{color:var(--accent);font-weight:700}.oyno{color:#B3261E;font-weight:700}
+/* ==[/ÖZELLİK: nota oyunu]== */

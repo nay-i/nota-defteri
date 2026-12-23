@@ -95,4 +95,23 @@
 .tnm-f{flex:none;display:flex;gap:8px;justify-content:flex-end;padding:10px 16px 14px}
 .tnm-f .btn[hidden]{display:none}
 @media (max-width:380px){#tnNote{font-size:44px}.tnx-cards b{font-size:14px}}
+
+/* ==[ÖZELLİK: akort · ses verme kipi ve ayar sayfası · Claude]== */
+.tnx-top{display:flex;gap:8px;align-items:stretch}
+.tnx-top .tnx-title{flex:1 1 auto;min-width:0}
+.tnx-i{flex:0 0 48px;display:grid;place-items:center;border:1px solid #4d5a49;border-radius:8px;background:#3b4538;color:var(--tx-gold)}
+.tnx-oct button{flex:1 1 0;min-width:0;max-width:30px;aspect-ratio:1;padding:0;border:1px solid #5b5238;border-radius:50%;display:grid;place-items:center;background:transparent;font:normal 11px/1 system-ui,sans-serif;color:#5b5238;cursor:pointer}
+.tnx-oct button.on{background:#6b6f74;border-color:#6b6f74;color:#fff}
+.tnx[data-out="1"] .tnx-oct button{box-shadow:0 0 0 1px rgba(91,82,56,.35)}
+.tnx-ico{grid-template-columns:1fr 1fr;max-width:340px;margin-left:auto;margin-right:auto}
+.tnx-lvw{border:0;background:none;color:#aaa592;font-size:12px}
+.tnx[data-out="1"] .tnx-lvw{color:#78e262}
+.tnx[data-out="1"] .tnx-lv,.tnx:not([data-out="1"]) .sp{display:none}
+.tnx-lvw .sp{height:38px}
+#tnWh{touch-action:none;cursor:grab;-webkit-user-select:none;user-select:none}
+#tnWh:active{cursor:grabbing}
+.tnx[data-out="1"] .tnx-lock{display:none}
+#tnShB{flex:1 1 auto;min-height:0;overflow:auto;padding:0 16px 8px}
+.tnsh{margin:16px 0 6px;font-size:15px}
+/* ==[/ÖZELLİK: akort · ses verme kipi ve ayar sayfası]== */
 /* ==[/ÖZELLİK: akort cihazı]== */

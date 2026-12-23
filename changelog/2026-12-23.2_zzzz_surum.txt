@@ -1,0 +1,1 @@
+- [2026-12-23.2] yeni taban sürüm: 2026-12-23.1 + Akort: kadranı çevirerek perde seçme, dinleme/ses verme kipi düğmesi, oktav seçimi, ⓘ ayar sayfası

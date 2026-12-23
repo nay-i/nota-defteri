@@ -1,0 +1,1 @@
+- [2026-12-23.3] yeni taban sürüm: 2026-12-23.2 + Kütüphane: arama kutusu, usul/form süzgeci, sıralama, eser sınırı 20→100 (diğer geliştiriciden birleştirildi)

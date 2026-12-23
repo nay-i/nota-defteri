@@ -138,11 +138,11 @@
         t3=[E(4,8),E(4,8),E(4,8),E(4,16),E(5,16)];
     return JSON.parse(JSON.stringify([].concat(a,b,a,c,a2,b,a2,c,t1,t2,t3,c)));
   }
-  var LIBK="nd-lib-v1",own=[],libT=0,libRef=null,saveLT=null,armed=null;
+  var LIBK="nd-lib-v1",LIB_MAX=100,own=[],libT=0,libRef=null,saveLT=null,armed=null;
   function builtin(){return [{id:"b-ilim",title:"İlim İlim Bilmektir",by:"Tahir Karagöz · Yunus Emre",form:"İlahi",mk:"Rast",us:"Nim Sofyan",notes:eserNotes()}];}
   function allLib(){return builtin().concat(own);}
   function cleanLib(a){
-    return a.filter(function(q){return q&&typeof q.title==="string"&&typeof q.mk==="string"&&valid(q.notes);}).slice(0,20)
+    return a.filter(function(q){return q&&typeof q.title==="string"&&typeof q.mk==="string"&&valid(q.notes);}).slice(0,LIB_MAX)
       .map(function(q){q.own=true;q.id=String(q.id||("u"+Math.random()));return q;});
   }
   function loadLib(){
@@ -281,11 +281,12 @@
   function renderLib(){
     libSum();fillWork();
     var box=document.getElementById("libList"),sel=document.getElementById("libMk"),f=sel.value;
-    var L=allLib().filter(function(q){return !f||q.mk===f;});
+    var L=allLib().filter(function(q){return !f||q.mk===f;}),LN0=L.length;
+    /* ==[ÖZELLİK: kütüphane arama · Claude]== */L=typeof libFilter==="function"?libFilter(L):L;/* ==[/ÖZELLİK: kütüphane arama]== */
     box.innerHTML="";
     if(!L.length){
-      var em=el("div","empty");em.appendChild(el("h2","","Bu makamda henüz eser yok"));
-      em.appendChild(el("p","","Yazım sayfasında bir eser yazıp “Kütüphaneye kaydet”e basarak ekleyebilirsiniz."));
+      var em=el("div","empty");em.appendChild(el("h2","",LN0?"Aramanıza uyan eser yok":"Bu makamda henüz eser yok"));
+      em.appendChild(el("p","",LN0?"Arama sözcüğünü ya da süzgeçleri değiştirin.":"Yazım sayfasında bir eser yazıp “Kütüphaneye kaydet”e basarak ekleyebilirsiniz."));
       box.appendChild(em);return;
     }
     L.forEach(function(q){

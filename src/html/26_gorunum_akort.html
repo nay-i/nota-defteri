@@ -1,9 +1,12 @@
 
 <section class="view" id="v-akort" aria-labelledby="h-akort">
   <h1 id="h-akort">Akort</h1>
-  <p class="lead">Ney ahenginizi seçin; ölçülen sesin yazılan notasını, perde adını ve sapmasını görün. Altta, seçtiğiniz ahengin bütün perdeleri adlarıyla ve frekanslarıyla listelenir.</p>
+  <p class="lead">Ney ahenginizi seçin; sesi dinleyin ya da kadranı çevirerek istediğiniz perdeyi çaldırın.</p>
   <div class="tnx" id="tnDev" data-st="idle">
+    <div class="tnx-top">
     <button type="button" class="tnx-title" id="tnTitle" aria-haspopup="dialog"><span aria-hidden="true">↕</span><span id="tnTitleT">Mansûr</span></button>
+      <button type="button" class="tnx-i" id="tnInfoB" aria-haspopup="dialog" aria-label="Akort ayarları ve araçları"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><path d="M12 11v6M12 7.6v.2"/></svg></button>
+    </div>
     <div class="tnx-meter">
       <div class="tnx-cap" id="tnCap" aria-hidden="true"><b id="tnCapN">—</b><span id="tnCapH"></span></div>
       <div class="tnx-oct" id="tnOcts" aria-hidden="true"></div>
@@ -11,15 +14,15 @@
       <div class="tnx-scale" id="tnScale" aria-hidden="true"></div>
     </div>
     <div class="tnx-ico">
-      <button type="button" class="tnx-b" id="tnTone" aria-pressed="false">
-        <svg viewBox="0 0 24 40" width="22" height="36" fill="currentColor" aria-hidden="true"><path d="M5 2h3v14a4 4 0 0 0 8 0V2h3v14a7 7 0 0 1-5.5 6.8V38h-3V22.8A7 7 0 0 1 5 16z"/></svg>
-        <span id="tnToneL">Referans ses</span>
-      </button>
       <button type="button" class="tnx-b tnx-pw" id="tnMic" aria-pressed="false">
         <span class="pw"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M12 3v8"/><path d="M6.5 6.5a8 8 0 1 0 11 0"/></svg></span>
         <span id="tnMicL">Mikrofonu aç</span>
       </button>
-      <div class="tnx-b tnx-lvw" aria-hidden="true"><div class="tnx-lv" id="tnLv"><i></i><i></i><i></i><i></i></div><span>Ses düzeyi</span></div>
+      <button type="button" class="tnx-b tnx-lvw" id="tnMode" aria-pressed="false">
+        <span class="tnx-lv" id="tnLv"><i></i><i></i><i></i><i></i></span>
+        <svg class="sp" viewBox="0 0 24 24" width="38" height="38" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9.5v5h4l5 4v-13l-5 4z" fill="currentColor"/><path d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/></svg>
+        <span id="tnModeL">Dinleme · ses vermek için dokunun</span>
+      </button>
     </div>
     <div class="tnx-wh">
       <svg id="tnWh" viewBox="0 0 360 236" aria-hidden="true" focusable="false">
@@ -55,40 +58,47 @@
   </div>
   <div class="tnsr" id="tnLive" role="status" aria-live="polite"></div>
   <p class="note" id="tnMsg" style="text-align:center"></p>
-  <div class="actions" style="justify-content:center">
-    <button class="btn" type="button" id="tnHold" aria-pressed="false">Dondur</button>
-    <button class="btn" type="button" id="tnRec">Kayıt yap ve ölç</button>
-    <button class="btn" type="button" id="tnPick">Ses dosyasından ölç</button>
-  </div>
   <input type="file" id="tnFileRec" accept="audio/*" capture hidden>
   <input type="file" id="tnFilePick" accept="audio/*,.wav,.mp3,.m4a,.ogg" hidden>
-  <p class="note" style="text-align:center">Mikrofon bu sayfada açılmıyorsa, telefonun kayıt uygulamasıyla kısa bir ses (2–3 saniye, sabit bir nota) kaydedip buradan ölçebilirsiniz.</p>
   <div id="tnRes" style="max-width:480px;margin:8px auto 0"></div>
 
-  <div class="panel" style="margin-top:14px">
-    <h2 class="sub">Perde tablosu</h2>
-    <p class="note" id="tnAhInfo" style="margin-top:0"></p>
-    <div class="tnt-bar">
-      <div class="tnt-seg" id="tnOctSel" role="group" aria-label="Oktav">
-        <button type="button" class="btn" data-oct="0" aria-pressed="true">Karar oktavı</button>
-        <button type="button" class="btn" data-oct="1" aria-pressed="false">2. oktav</button>
-        <button type="button" class="btn" data-oct="2" aria-pressed="false">3. oktav</button>
+  <details class="nx-d" style="margin-top:14px"><summary>Perde tablosu <small>(adlar, koma ve frekanslar)</small></summary>
+  <div class="panel">
+      <p class="note" id="tnAhInfo" style="margin-top:0"></p>
+      <div class="tnt-bar">
+        <div class="tnt-seg" id="tnOctSel" role="group" aria-label="Oktav">
+          <button type="button" class="btn" data-oct="0" aria-pressed="true">Karar oktavı</button>
+          <button type="button" class="btn" data-oct="1" aria-pressed="false">2. oktav</button>
+          <button type="button" class="btn" data-oct="2" aria-pressed="false">3. oktav</button>
+        </div>
+        <label class="tnt-all"><input type="checkbox" id="tnAll"> Ara komaları da göster</label>
       </div>
-      <label class="tnt-all"><input type="checkbox" id="tnAll"> Ara komaları da göster</label>
-    </div>
-    <div class="tnt-w" id="tnTblW" tabindex="0" role="region" aria-label="Perde tablosu">
-      <table class="tnt">
-        <thead><tr><th scope="col">Koma</th><th scope="col">Perde</th><th scope="col">Hz</th><th scope="col"><span class="tnsr">Sesi çal</span></th></tr></thead>
-        <tbody id="tnTbl"></tbody>
-      </table>
-    </div>
-    <p class="note">Koma sayısı karar sesinden (Dügâh) başlar. Frekanslar 53 komalı eşit bölünmeye göre hesaplanır. “Duyulan” sütunundaki Batı adı, perdenin 12 sesli ayara en yakın karşılığıdır. Bir satırdaki ▶ düğmesine dokunursanız o perde, siz ■ ile durdurana kadar sürekli çalar ve ölçüm o perdeye kilitlenir. Başka bir satıra dokunursanız ses o perdeye geçer.</p>
+      <div class="tnt-w" id="tnTblW" tabindex="0" role="region" aria-label="Perde tablosu">
+        <table class="tnt">
+          <thead><tr><th scope="col">Koma</th><th scope="col">Perde</th><th scope="col">Hz</th><th scope="col"><span class="tnsr">Sesi çal</span></th></tr></thead>
+          <tbody id="tnTbl"></tbody>
+        </table>
+      </div>
+      <p class="note">Koma sayısı karar sesinden (Dügâh) başlar. Frekanslar 53 komalı eşit bölünmeye göre hesaplanır. “Duyulan” sütunundaki Batı adı, perdenin 12 sesli ayara en yakın karşılığıdır. Bir satırdaki ▶ düğmesine dokunursanız o perde, siz ■ ile durdurana kadar sürekli çalar ve ölçüm o perdeye kilitlenir. Başka bir satıra dokunursanız ses o perdeye geçer.</p>
   </div>
+  </details>
 
-  <div class="panel" style="margin-top:14px">
-    <h2 class="sub">Ayarlar</h2>
-    <div class="tns" id="tnSet"></div>
-    <p class="note">Ney boyları Vikipedi'nin “Türk ney” tablosuna göre alınmıştır (karar sesi, A=440 eşit ayarlı). Ustadan ustaya fark olabilir; ney ustanızla doğrulayın. Perde adları ve koma değerleri Arel–Ezgi–Uzdilek sistemine göredir. Kadran her zaman yazılan nota ve perde adlarını gösterir. Bu program sesi ölçer, ayarı sizin yapmanız gerekir.</p>
+  <div class="tnm" id="tnSheet" hidden>
+    <div class="tnm-c" role="dialog" aria-modal="true" aria-labelledby="tnShT">
+      <h2 id="tnShT">Akort ayarları</h2>
+      <div id="tnShB">
+        <div class="tns" id="tnSet"></div>
+        <h3 class="tnsh">Ölçüm araçları</h3>
+        <div class="actions">
+          <button class="btn" type="button" id="tnHold" aria-pressed="false">Dondur</button>
+          <button class="btn" type="button" id="tnRec">Kayıt yap ve ölç</button>
+          <button class="btn" type="button" id="tnPick">Ses dosyasından ölç</button>
+        </div>
+        <p class="note">Mikrofon bu sayfada açılmıyorsa, telefonun kayıt uygulamasıyla kısa bir ses (2–3 saniye, sabit bir nota) kaydedip buradan ölçebilirsiniz.</p>
+        <p class="note">Ney boyları Vikipedi'nin “Türk ney” tablosuna göre alınmıştır (karar sesi, A=440 eşit ayarlı). Ustadan ustaya fark olabilir; ney ustanızla doğrulayın. Perde adları ve koma değerleri Arel–Ezgi–Uzdilek sistemine göredir. Kadran her zaman yazılan nota ve perde adlarını gösterir. Bu program sesi ölçer, ayarı sizin yapmanız gerekir.</p>
+      </div>
+      <div class="tnm-f"><button type="button" class="btn primary" id="tnShOk">Kapat</button></div>
+    </div>
   </div>
 
   <div class="tnm" id="tnDlg" hidden>
