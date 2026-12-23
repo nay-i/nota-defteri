@@ -146,5 +146,23 @@
 #v-akort .tnx-scale{height:44px}
 #v-akort .tnx-scale .mk{height:32px}
 @media (max-height:720px){#v-akort .tnx{padding-top:6px;padding-bottom:6px}#v-akort .tnx-title{min-height:36px}#v-akort .tnx-oct{margin-top:4px}#v-akort .tnx-hzl{display:none}#v-akort #tnNote{font-size:32px}}
-@media (min-height:820px){#v-akort{--tw:clamp(115px,29dvh,300px)}}
+@media (min-height:820px){#v-akort{--tw:clamp(115px,32dvh,330px)}}
 /* ==[/ÖZELLİK: akort · tek ekrana sığan yerleşim]== */
+
+/* ==[ÖZELLİK: akort · tam ekran kipi · Claude]== */
+#tnFs{display:grid;place-items:center;width:44px;min-width:44px;border:1px solid #4d5a49;border-radius:8px;background:#3b4538;color:var(--tx-gold)}
+#tnFs .fc{display:none}
+#tnFs[aria-pressed=true] .fo{display:none}
+#tnFs[aria-pressed=true] .fc{display:inline}
+html.tn-fs,html.tn-fs body{overflow:hidden}
+#v-akort .tnx.fs{position:fixed;inset:0;z-index:60;display:flex;flex-direction:column;max-width:none;margin:0;border-radius:0;overflow:auto;
+  padding:max(10px,env(safe-area-inset-top)) max(12px,env(safe-area-inset-right)) max(10px,env(safe-area-inset-bottom)) max(12px,env(safe-area-inset-left))}
+#v-akort .tnx.fs>*{flex:0 0 auto;width:100%;max-width:760px;margin-left:auto;margin-right:auto}
+#v-akort .tnx.fs .tnx-wh{flex:1 1 0;min-height:120px;display:flex;align-items:flex-end;justify-content:center;position:relative;margin-top:4px}
+#v-akort .tnx.fs .tnx-wh #tnWh{width:100%;height:100%;max-height:100%}
+#v-akort .tnx.fs .tnx-scale{height:clamp(44px,8dvh,72px)}
+#v-akort .tnx.fs .tnx-scale .mk{height:calc(clamp(44px,8dvh,72px) - 12px)}
+#v-akort .tnx.fs #tnNote{font-size:clamp(34px,7dvh,64px)}
+#v-akort .tnx.fs .tnx-lock{width:84px;height:42px}
+@media (max-width:480px){#v-akort .tnx-title{font-size:16px;gap:6px}#v-akort #tnTitleT{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}}
+/* ==[/ÖZELLİK: akort · tam ekran kipi]== */

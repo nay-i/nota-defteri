@@ -574,5 +574,23 @@
     window.addEventListener("hashchange",function(){if(location.hash!=="#akort"){if(tnMs)tnStopMic();tnToneStop();if(!$u("tnDlg").hidden)tnDlgClose();window.__tnSheetClose();}});
     window.__tnTest={detect:tnDetect,analyse:tnAnalyse,state:tnS,kr:tnKr,feed:tnFeed,pd:tnPd,spell:tnSpell,wr:tnWr,freq:tnFreqJ,pc:tnPcOf,ui:tnUi,lock:function(j){tnLockSet(j);}};
   })();
+  /* ==[ÖZELLİK: akort · tam ekran kipi · Claude]== */
+  (function(){
+    var d=document.getElementById("tnDev"),b=document.getElementById("tnFs"),K="nd-akort-tam";
+    if(!d||!b)return;
+    function lg(){try{return localStorage.getItem(K);}catch(e){return null;}}
+    function ls(v){try{localStorage.setItem(K,v);}catch(e){}}
+    function set(on,keep){
+      d.classList.toggle("fs",on);b.setAttribute("aria-pressed",on?"true":"false");
+      b.setAttribute("aria-label",on?"Tam ekrandan çık":"Tam ekran");
+      document.documentElement.classList.toggle("tn-fs",on);
+      if(!keep)ls(on?"1":"0");
+    }
+    b.addEventListener("click",function(){set(!d.classList.contains("fs"));});
+    document.addEventListener("keydown",function(e){if(e.key==="Escape"&&d.classList.contains("fs")&&document.getElementById("tnSheet").hidden)set(false);});
+    window.addEventListener("hashchange",function(){document.documentElement.classList.toggle("tn-fs",location.hash==="#akort"&&d.classList.contains("fs"));});
+    var v=lg();set(v===null?(window.innerWidth<=700):v==="1",true);
+    document.documentElement.classList.toggle("tn-fs",location.hash==="#akort"&&d.classList.contains("fs"));
+  })();
   /* ==[/ÖZELLİK: akort (ney)]== */
   usNote();usRender();
