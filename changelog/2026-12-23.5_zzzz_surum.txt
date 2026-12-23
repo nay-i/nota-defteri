@@ -1,0 +1,1 @@
+- [2026-12-23.5] yeni taban sürüm: 2026-12-23.4 + Oyun: 1. ve 2. turda iki Sol sesi 'Alttaki Sol' / 'Üstteki Sol' diye ayrıldı.

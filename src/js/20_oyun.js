@@ -7,8 +7,8 @@
     var timer=0,P=null,H=null,sig="";
     function rng(s){return function(){s|=0;s=s+0x6D2B79F5|0;var t=Math.imul(s^s>>>15,1|s);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296;};}
     function shuf(a,seed){a=a.slice();var r=rng(seed),i,j,t;for(i=a.length-1;i>0;i--){j=Math.floor(r()*(i+1));t=a[i];a[i]=a[j];a[j]=t;}return a;}
-    function getQ(seed,tur,i){var o=tur===0?NS:shuf(NS,seed+tur*101),n=o[i];return {n:n,tur:tur,i:i,tx:tur===2?(trNameP(lsP(n,0))||"?"):lsNm(n)};}
-    function qText(q){return q.tur===2?q.tx+" perdesini porteye işaretleyin":q.tx+" notasını porteye işaretleyin";}
+    function getQ(seed,tur,i){var o=tur===0?NS:shuf(NS,seed+tur*101),n=o[i];return {n:n,tur:tur,i:i,tx:tur===2?(trNameP(lsP(n,0))||"?"):(n===4?"Alttaki Sol":n===11?"Üstteki Sol":lsNm(n))};}
+    function qText(q){return q.tur===2?q.tx+" perdesini porteye işaretleyin":q.tx+" notasını porteye işaretleyin"+(q.n===4||q.n===11?" (portede iki Sol var)":"");}
     function pts(ok,ms){return ok?500+Math.round(500*Math.max(0,1-ms/LIM)):0;}
     function anon(path,o){return S.req("/rest/v1"+path,o);}
     function enc(x){return encodeURIComponent(x);}
