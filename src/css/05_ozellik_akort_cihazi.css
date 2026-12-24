@@ -175,10 +175,10 @@ html.tn-fs,html.tn-fs body{overflow:hidden}
 #tnWh .dtE{stroke-width:1.8}
 #tnWh .dtN{stroke-width:3}
 #tnWh text{dominant-baseline:central;text-anchor:middle;font-family:system-ui,sans-serif;fill:#1b170c;pointer-events:none}
-#tnWh .dn{font-size:21px;font-weight:700}
+#tnWh .dn{font-size:18px;font-weight:700}
 #tnWh .da{font-size:13px;font-weight:600;fill:#4d4426}
-#tnWh .dw{font-size:34px;font-weight:700}
-#tnWh .dx{font-size:15px;font-weight:600}
+#tnWh .dw{font-size:23px;font-weight:700}
+#tnWh .dx{font-size:13px;font-weight:600}
 #tnWh .dl{fill:#b43a20;opacity:.85;pointer-events:none}
 #tnWh{cursor:ns-resize}
 .tnx-wh{display:flex;flex-direction:column;align-items:center}
@@ -191,4 +191,8 @@ html.tn-fs,html.tn-fs body{overflow:hidden}
 #v-akort .tnx-read{margin-top:6px;min-height:0}
 #v-akort #tnNote,#v-akort #tnSub{display:none}
 #v-akort #tnSub2,#v-akort .tnx.fs #tnSub2{display:block;font-size:15px;color:var(--tx-gold);min-height:20px}
+#tnWh .d3n{font-size:26px;font-weight:700}
+#tnWh .d3a{font-size:19px;font-weight:700}
+.tnx[data-st=ok] #tnWh .dl{fill:#1f9a10;opacity:1}
+.tnx[data-st=mid] #tnWh .dl{fill:#a3a010;opacity:1}
 /* ==[/ÖZELLİK: akort · dikey iki tambur görünümü]== */

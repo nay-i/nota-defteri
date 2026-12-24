@@ -10,7 +10,7 @@
     var nm=MK[+mkm.value].name,k=-1,i;
     for(i=0;i<own.length;i++)if(own[i].title===t&&own[i].mk===nm)k=i;
     if(k<0&&own.length>=LIB_MAX){libMsg.textContent="Kütüphane dolu ("+LIB_MAX+" eser). Önce bir eseri silin.";return;}
-    var rec={id:k>=0?own[k].id:"u"+Date.now(),title:t,mk:nm,us:usl.value,tp:tmp.value,key:key.slice(),kn:kn,pu:pu,src:curSrc,by:curBy,form:curForm,sub:curSub,gt:curGt,sec:curSec,pub:curPub,up:usPre?1:0,pdf:(k>=0&&own[k].pdf)||curPdf||undefined,ney:(k>=0&&own[k].ney)||undefined,fav:(k>=0&&own[k].fav)||undefined,note:(k>=0&&own[k].note)||undefined,notes:JSON.parse(JSON.stringify(notes)),own:true};
+    var rec={id:k>=0?own[k].id:"u"+Date.now(),title:t,mk:nm,us:usl.value,tp:tmp.value,key:key.slice(),kn:kn,pu:pu,src:curSrc,by:curBy,form:curForm,sub:curSub,gt:curGt,sec:curSec,pub:curPub,up:usPre?1:0,pdf:(k>=0&&own[k].pdf)||curPdf||undefined,ney:(k>=0&&own[k].ney)||undefined,notes:JSON.parse(JSON.stringify(notes)),own:true};
     if(k>=0)own[k]=rec;else own.push(rec);
     saveLib();renderLib();
     libMsg.textContent=(k>=0?"Kütüphanede güncellendi: ":"Kütüphaneye kaydedildi: ")+t+" ("+nm+").";
