@@ -1,0 +1,1 @@
+- [2026-12-23.9] yeni taban sürüm: 2026-12-23.8 + Akort: kadran yerine dikey iki tambur (Türk perdeleri ve ara perdeler / Batı notaları), pirinç çerçeve; üstte koma ölçeği korunur.

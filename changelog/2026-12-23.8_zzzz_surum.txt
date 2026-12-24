@@ -1,0 +1,1 @@
+- [2026-12-23.8] yeni taban sürüm: 2026-12-23.7 + Akort tam ekran: kadran kalan alanı doldurup büyür (Cleartune benzeri).

@@ -100,29 +100,60 @@
   function tnR(){return tnS.mode==="perde"?25:50;}
 
   /* ---- çizim: kadran, ölçek, oktav sırası ---- */
-  function tnBuildWheel(){
-    var per=tnS.mode==="serbest"?12:53,key=per+"|"+tnS.lang,cy=262,R=200,al=360/per,h="",m,pc,e,nat,tr,len,ring,s;
+  /* ==[ÖZELLİK: akort · dikey iki tambur (perde / Batı notası) · Claude]== */
+  var TNW={H:300,cy:150,R:146,rows:[],per:0};
+  function tnDrumBuild(){
+    var per=tnS.mode==="serbest"?12:53,H=TNW.H,cy=H/2,key=per+"|"+tnS.lang+"|"+H,m,pc,e,nat,len,h1="",h2="",two=per!==12,x1,x2,nm,u;
     if(tnWhFor===key)return;tnWhFor=key;
+    x1=two?[8,226]:[8,352];x2=[236,352];
+    function face(id,x0,x1_){
+      var w=x1_-x0;
+      return '<rect x="'+x0+'" y="2" width="'+w+'" height="'+(H-4)+'" rx="10" fill="url(#tdB)"/><rect x="'+(x0+4)+'" y="6" width="'+(w-8)+'" height="'+(H-12)+'" rx="7" fill="#0c0d0e"/>'+
+        '<rect x="'+(x0+6)+'" y="8" width="'+(w-12)+'" height="'+(H-16)+'" rx="6" fill="url(#tdF)"/>';
+    }
+    TNW.rows=[];
     for(m=0;m<per;m++){
-      tr=' transform="rotate('+(m*al).toFixed(3)+' 180 '+cy+')"';
       if(per===12){
-        h+='<line class="tk tkN" x1="180" y1="'+(cy-R+4)+'" x2="180" y2="'+(cy-R+26)+'"'+tr+'/><text class="wl" x="180" y="'+(cy-R+58)+'"'+tr+'>'+tnLetterize(TN_NM[m])+'</text>';
+        nm=TN_NM[m];nat=nm.indexOf("♭")<0&&nm.indexOf("♯")<0;
+        h1+='<g class="dr" data-m="'+m+'" data-d="1"><line class="dt dtN" x1="18" x2="'+(nat?46:34)+'" y1="0" y2="0"/><text class="'+(nat?"dn":"da")+'" x="'+((x1[0]+x1[1])/2+8)+'" y="0">'+tnLetterize(nm)+'</text></g>';
         continue;
       }
-      pc=(40+m)%53;e=TN_PD[pc];nat=TN_NAT.indexOf(pc)>=0;
-      len=nat?26:(e?16:8);
-      h+='<line class="tk'+(nat?' tkN':(e?' tkE':''))+'" x1="180" y1="'+(cy-R+4)+'" x2="180" y2="'+(cy-R+4+len)+'"'+tr+'/>';
-      if(nat){
-        h+='<text class="wl" x="180" y="'+(cy-R+56)+'"'+tr+'>'+tnWr(pc)+'</text><text class="wp" x="180" y="'+(cy-R+72)+'"'+tr+'>'+e[0]+'</text>';
-      }else if(e&&!TN_UN[pc]){
-        s=tnSpell(pc);ring=(s.a.charAt(0)==="♯")?100:122;
-        h+='<text class="wa" x="180" y="'+(cy-R+ring)+'"'+tr+'>'+tnWr(pc)+'</text>';
-      }
+      pc=(40+m)%53;e=TN_PD[pc];nat=TN_NAT.indexOf(pc)>=0;len=nat?30:(e?18:9);
+      h1+='<g class="dr" data-m="'+m+'" data-d="1"><line class="dt'+(nat?" dtN":(e?" dtE":""))+'" x1="18" x2="'+(18+len)+'" y1="0" y2="0"/>'+(e?'<text class="'+(nat?"dn":"da")+'" x="'+(nat?130:128)+'" y="0">'+e[0]+'</text>':'')+'</g>';
+      h2+='<g class="dr" data-m="'+m+'" data-d="2"><line class="dt'+(nat?" dtN":(e?" dtE":""))+'" x1="246" x2="'+(246+len)+'" y1="0" y2="0"/>'+
+        ((nat||(e&&!TN_UN[pc]))?'<text class="'+(nat?"dw":"dx")+'" x="306" y="0">'+tnWr(pc)+'</text>':'')+'</g>';
     }
-    $u("tnRot").innerHTML=h;
-    tnCur.per=per;
-    $u("tnRot").setAttribute("transform","rotate("+(-tnCur.u*al).toFixed(3)+" 180 "+cy+")");
+    $u("tnRot").innerHTML='<defs>'+
+      '<linearGradient id="tdB" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f0d98a"/><stop offset=".5" stop-color="#9c7a2c"/><stop offset="1" stop-color="#e3c76f"/></linearGradient>'+
+      '<linearGradient id="tdF" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7a6a38"/><stop offset=".22" stop-color="#e6d79c"/><stop offset=".5" stop-color="#fbf1c8"/><stop offset=".78" stop-color="#e6d79c"/><stop offset="1" stop-color="#7a6a38"/></linearGradient>'+
+      '<linearGradient id="tdS" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#000" stop-opacity=".6"/><stop offset=".25" stop-color="#000" stop-opacity=".08"/><stop offset=".5" stop-color="#000" stop-opacity="0"/><stop offset=".75" stop-color="#000" stop-opacity=".08"/><stop offset="1" stop-color="#000" stop-opacity=".6"/></linearGradient>'+
+      '<clipPath id="tdC1"><rect x="'+(x1[0]+6)+'" y="8" width="'+(x1[1]-x1[0]-12)+'" height="'+(H-16)+'" rx="6"/></clipPath><clipPath id="tdC2"><rect x="242" y="8" width="104" height="'+(H-16)+'" rx="6"/></clipPath></defs>'+
+      face(1,x1[0],x1[1])+'<g clip-path="url(#tdC1)"><g id="tnD1">'+h1+'</g><rect x="'+x1[0]+'" y="8" width="'+(x1[1]-x1[0])+'" height="'+(H-16)+'" fill="url(#tdS)" pointer-events="none"/><rect class="dl" x="'+(x1[0]+6)+'" y="'+(cy-1)+'" width="'+(x1[1]-x1[0]-12)+'" height="2"/></g>'+
+      (two?face(2,x2[0],x2[1])+'<g clip-path="url(#tdC2)"><g id="tnD2">'+h2+'</g><rect x="236" y="8" width="116" height="'+(H-16)+'" fill="url(#tdS)" pointer-events="none"/><rect class="dl" x="242" y="'+(cy-1)+'" width="104" height="2"/></g>':'');
+    TNW.rows=Array.prototype.slice.call($u("tnRot").querySelectorAll(".dr")).map(function(g){return {g:g,m:+g.getAttribute("data-m")};});
+    $u("tnPtr").setAttribute("d","M0 "+cy+"l10-8v16zM360 "+cy+"l-10-8v16z");
+    TNW.per=per;tnCur.per=per;
+    tnDrumDraw();
   }
+  function tnBuildWheel(){tnDrumBuild();}
+  function tnDrumDraw(){
+    var per=TNW.per||53,u=tnCur.u,s=per===12?33:7.5,i,r,d,a,c,rad=Math.PI/180;
+    for(i=0;i<TNW.rows.length;i++){
+      r=TNW.rows[i];d=r.m-u;d-=per*Math.round(d/per);a=d*s;
+      if(a>82||a<-82){r.g.setAttribute("visibility","hidden");continue;}
+      c=Math.cos(a*rad);
+      r.g.setAttribute("transform","translate(0 "+(TNW.H/2-TNW.R*Math.sin(a*rad)).toFixed(1)+") scale(1 "+c.toFixed(3)+")");
+      r.g.setAttribute("opacity",(0.2+0.8*c*c).toFixed(2));r.g.removeAttribute("visibility");
+    }
+  }
+  function tnDrumFit(){
+    var sv=$u("tnWh"),dv=$u("tnDev"),H=300,r;
+    if(dv.classList.contains("fs")){r=sv.getBoundingClientRect();if(r.width>0&&r.height>0)H=Math.max(300,Math.min(640,Math.round(360*r.height/r.width)));}
+    if(H!==TNW.H){TNW.H=H;TNW.R=(H/2-8)/Math.sin(82*Math.PI/180);sv.setAttribute("viewBox","0 0 360 "+H);tnDrumBuild();}
+  }
+  window.__tnDrumFit=tnDrumFit;
+  function tnDrumPk(){return TNW.R*(TNW.per===12?33:7.5)*Math.PI/180;}/* merkezde bir komanın (12 sesliyse bir yarım sesin) görünür yüksekliği */
+  /* ==[/ÖZELLİK: akort · dikey iki tambur (perde / Batı notası)]== */
   function tnZoneSet(t){
     var z=document.querySelector("#tnScale .z"),R=tnR(),zl;
     if(!z)return;zl=Math.min(R,t)/R*50;z.style.left=(50-zl)+"%";z.style.width=(zl*2)+"%";
@@ -151,7 +182,7 @@
     d=tnTgt.u-tnCur.u;d-=per*Math.round(d/per);
     dc=tnTgt.c-tnCur.c;
     if(tnTgt.on&&!tnDragging){tnCur.u+=d*kk;tnCur.c+=dc*kk;}
-    $u("tnRot").setAttribute("transform","rotate("+(-tnCur.u*360/per).toFixed(3)+" 180 262)");
+    tnDrumDraw();
     if(mk){mk.style.left=(50+Math.max(-1,Math.min(1,tnCur.c/R))*50)+"%";mk.style.opacity=tnTgt.on?"1":"0";}
     if(tnTgt.on&&(Math.abs(d)>0.002||Math.abs(dc)>0.05))tnKick();
   }
@@ -465,7 +496,7 @@
     else if(tnShown>0&&(tnMs||tnHold||tnStatic))tnFeed(tnShown);else tnIdle();
     tnKick();
   }
-  /* ==[ÖZELLİK: akort · ses verme kipi, kadranı çevirme, oktav seçimi, ayar sayfası · Claude]== */
+  /* ==[ÖZELLİK: akort · ses verme kipi, tambur çevirme, oktav seçimi, ayar sayfası · Claude]== */
   function tnPer(){return tnS.mode==="serbest"?12:53;}
   function tnPlayFreq(){return tnS.mode==="serbest"?tnRefHz()*Math.pow(2,tnS.pu/12):tnKr()*Math.pow(2,tnS.pu/53);}
   function tnFitPu(){tnS.pu=Math.round(tnS.pu);tnCur.u=tnS.pu;tnTgt.u=tnS.pu;tnTgt.c=0;tnTgt.on=false;}
@@ -476,7 +507,7 @@
     else{pc=tnPcOf(tnS.pu);pd=tnPd(pc);nm=(tnS.view==="duy")?tnNameOf(Math.round(12*Math.log(f/tnRefHz())/Math.LN2)):tnWr(pc);sub=pd.ad;sub2="Duyulan: "+tnSnd(f);}
     $u("tnNote").textContent=nm;$u("tnSub").textContent=sub;$u("tnSub2").textContent=sub2;
     $u("tnCapN").textContent=nm;$u("tnCapH").textContent=tnFmt(f,1)+" Hz";
-    $u("tnHzLine").textContent="Çalınan: "+tnFmt(f,2)+" Hz · kadranı çevirin, üstteki sayıdan oktav seçin";
+    $u("tnHzLine").textContent="Çalınan: "+tnFmt(f,2)+" Hz · tamburları çevirin, üstteki sayıdan oktav seçin";
     $u("tnWrC").textContent=en?nm:tnWr(pc);$u("tnSndC").textContent=en?nm:tnSnd(f);
     $u("tnHz").textContent="—";$u("tnTg").textContent=tnFmt(f,2)+" Hz";$u("tnCt").textContent="—";
     $u("tnJ").textContent=en?"—":(tnS.pu===0?"0":(tnS.pu>0?"+":"−")+Math.abs(tnS.pu))+" koma";
@@ -511,23 +542,33 @@
   }
   (function(){
     var w=$u("tnWh"),d=null;
-    function ang(e){var r=w.getBoundingClientRect(),k=360/r.width;return Math.atan2((e.clientX-r.left)*k-180,262-(e.clientY-r.top)*k)*180/Math.PI;}
+    function sc(){var r=w.getBoundingClientRect();return Math.min(r.width/360,r.height/TNW.H)||1;}
+    function serbestHint(){if(!tnS.out&&tnS.mode==="serbest"){$u("tnMsg").textContent="Tamburla hedef perde seçmek için perde veya karar kipini kullanın; serbest (12 ses) kipinde ses verme kipine geçerek tamburu çevirebilirsiniz.";return true;}return false;}
     w.addEventListener("pointerdown",function(e){
-      if(!tnS.out&&tnS.mode==="serbest"){$u("tnMsg").textContent="Kadranla hedef perde seçmek için perde veya karar kipini kullanın; serbest (12 ses) kipinde ses verme kipine geçerek kadranı çevirebilirsiniz.";return;}
-      d={a:ang(e),p:ang(e),acc:0,u0:tnS.out?tnS.pu:(tnTgt.on?tnTgt.u:tnCur.u)};
+      if(serbestHint())return;
+      d={y:e.clientY,u0:tnS.out?tnS.pu:(tnTgt.on?tnTgt.u:tnCur.u),uf:null};
       tnDragging=true;try{w.setPointerCapture(e.pointerId);}catch(x){}e.preventDefault();
     });
     w.addEventListener("pointermove",function(e){
-      if(!d)return;var a=ang(e),dd=a-d.p;if(dd>180)dd-=360;if(dd<-180)dd+=360;d.p=a;d.acc+=dd;
-      var u=Math.round(d.u0-d.acc/(360/tnPer()));
-      if(tnS.out)tnSetPu(u);else{tnCur.u=u;d.u=u;tnKick();}
+      if(!d)return;
+      var uf=d.u0+(e.clientY-d.y)/sc()/tnDrumPk();d.uf=uf;
+      if(tnS.out){tnSetPu(Math.round(uf));tnCur.u=uf;tnDrumDraw();}
+      else{tnCur.u=uf;tnDrumDraw();}
       e.preventDefault();
     });
     function end(e){
       if(!d)return;var q=d;d=null;tnDragging=false;try{w.releasePointerCapture(e.pointerId);}catch(x){}
-      if(!tnS.out&&q.u!==undefined){tnLockSet(q.u);$u("tnMsg").textContent="Hedef perde seçildi ve kilitlendi: "+tnPd(tnPcOf(q.u)).ad+". Kilidi kaldırmak için kadranın altındaki düğmeye basın.";}
+      if(q.uf===null){tnKick();return;}
+      if(tnS.out){tnSetPu(Math.round(q.uf));tnCur.u=tnS.pu;tnDrumDraw();}
+      else{var u=Math.round(q.uf);tnLockSet(u);$u("tnMsg").textContent="Hedef perde seçildi ve kilitlendi: "+tnPd(tnPcOf(u)).ad+". Kilidi kaldırmak için tamburun altındaki düğmeye basın.";}
       tnKick();
     }
+    w.addEventListener("wheel",function(e){
+      if(serbestHint())return;
+      var k=e.deltaY<0?1:-1;/* yukarı kaydırma: daha tiz */
+      if(tnS.out)tnSetPu(tnS.pu+k);else{var u=Math.round(tnTgt.on?tnTgt.u:tnCur.u)+k;tnLockSet(u);}
+      tnKick();e.preventDefault();
+    },{passive:false});
     w.addEventListener("pointerup",end);w.addEventListener("pointercancel",end);
     $u("tnOcts").addEventListener("click",function(e){
       var b=e.target.closest&&e.target.closest("button");if(!b)return;
@@ -544,7 +585,7 @@
     window.__tnSheetClose=function(){if(!sh.hidden)shClose();};
     tnModeUi();
   })();
-  /* ==[/ÖZELLİK: akort · ses verme kipi, kadranı çevirme, oktav seçimi, ayar sayfası]== */
+  /* ==[/ÖZELLİK: akort · ses verme kipi, tambur çevirme, oktav seçimi, ayar sayfası]== */
   (function(){
     tnLoad();tnBuildOcts();tnUi();tnMicUi();tnLevel(0);
     $u("tnTitle").addEventListener("click",function(){tnDlgOpen(tnSetDefs()[0],this);});
@@ -586,11 +627,19 @@
       document.documentElement.classList.toggle("tn-fs",on);
       if(!keep)ls(on?"1":"0");
     }
-    b.addEventListener("click",function(){set(!d.classList.contains("fs"));});
+    function fit(){/* tam ekranda kadran, kalan alanı yanlardan taşacak kadar büyüyerek doldurur */
+      var w=d.querySelector(".tnx-wh"),sv=document.getElementById("tnWh");if(!w||!sv)return;
+      var r=w.getBoundingClientRect(),q=r.height>0?r.width/r.height:9,sl=false;
+      sv.setAttribute("preserveAspectRatio","xMidYMid meet");if(window.__tnDrumFit)window.__tnDrumFit();
+    }
+    window.addEventListener("resize",fit);
+    if(window.ResizeObserver){try{new ResizeObserver(fit).observe(d.querySelector(".tnx-wh"));}catch(e){}}
+    b.addEventListener("click",function(){set(!d.classList.contains("fs"));setTimeout(fit,30);});
     document.addEventListener("keydown",function(e){if(e.key==="Escape"&&d.classList.contains("fs")&&document.getElementById("tnSheet").hidden)set(false);});
     window.addEventListener("hashchange",function(){document.documentElement.classList.toggle("tn-fs",location.hash==="#akort"&&d.classList.contains("fs"));});
     var v=lg();set(v===null?(window.innerWidth<=700):v==="1",true);
     document.documentElement.classList.toggle("tn-fs",location.hash==="#akort"&&d.classList.contains("fs"));
+    setTimeout(fit,50);
   })();
   /* ==[/ÖZELLİK: akort (ney)]== */
   usNote();usRender();
