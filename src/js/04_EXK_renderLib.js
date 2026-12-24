@@ -191,7 +191,7 @@
   function mkAddForm(){
     var box=document.getElementById("mkAdd");if(!box)return;
     var LN=["Do","Re","Mi","Fa","Sol","La","Si"],VAL=[[0,"yok"],[1,"koma diyez (+1)"],[4,"bakiye diyez (+4)"],[5,"küçük mücenneb diyez (+5)"],[8,"büyük mücenneb diyez (+8)"],[-1,"koma bemol (−1)"],[-4,"bakiye bemol (−4)"],[-5,"küçük mücenneb bemol (−5)"],[-8,"büyük mücenneb bemol (−8)"]];
-    var d=el("details","panel"),nm=document.createElement("input"),ka=document.createElement("select"),g=el("div","tools"),btn=el("button","btn primary","Makamı ekle"),ms=el("p","note","");
+    var d=el("details","panel"),nm=document.createElement("input"),ka=document.createElement("select"),g=el("div","tools"),btn=el("button","btn primary","Makamı ekle"),ms=el("div","note","");
     function lab(t,x){var l=el("label","field");l.appendChild(el("span","",t));l.appendChild(x);return l;}
     d.appendChild(el("summary","","Yeni makam ekle"));
     d.appendChild(el("p","note","Eklenen makam “Doğrulanmadı” olarak işaretlenir. Durak ve donanımı kendi kaynağınızdan girin. Aynı adı tekrar girerseniz makam güncellenir. Eklenen makamlar silinemez."));
@@ -306,6 +306,7 @@
         });
         bt.appendChild(dl);
       }
+      /* ==[ÖZELLİK: kütüphane düzenle · Claude]== */if(typeof libItemExtra==="function")libItemExtra(q,it,tx,bt);/* ==[/ÖZELLİK: kütüphane düzenle]== */
       it.appendChild(tx);it.appendChild(bt);box.appendChild(it);
     });
   }

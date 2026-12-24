@@ -1,0 +1,1 @@
+- [2026-12-24.1] yeni taban sürüm: 2026-12-23.9 + Kütüphane: kendi eserlerinde Düzenle (ad, besteci, form, not), sık kullanılanlara yıldız (★), "Yalnız sık kullanılanlar" süzgeci ve "Sık kullanılanlar önce" sıralaması; arama notları da arar. Yeni eser alanları: note, fav
