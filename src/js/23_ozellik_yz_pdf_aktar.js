@@ -1,0 +1,198 @@
+  /* ==[ÖZELLİK: yapay zekâ ile PDF/resimden nota + güfte aktarma (Gemini) · Claude]== */
+  /* Sayfalar tarayıcıda resme çevrilir (pdf.js), kullanıcının kendi Google AI Studio anahtarıyla Gemini’ye gönderilir;
+     gelen JSON (nota, süre, arıza, hece) uygulamanın nota yapısına çevrilir. Anahtar yalnızca bu tarayıcıda saklanır. */
+  (function(){
+    var $=function(i){return document.getElementById(i);},KEY="nd-gemini-key",MODK="nd-gemini-model",
+        PDFJS="https://cdn.jsdelivr.net/npm/pdfjs-dist@3.11.174/build/pdf.min.js",PDFW="https://cdn.jsdelivr.net/npm/pdfjs-dist@3.11.174/build/pdf.worker.min.js",
+        API="https://generativelanguage.googleapis.com/v1beta/",pdfDoc=null,imgFile=null,running=false,cancel=false;
+    if(!$("aiBox"))return;
+    function ls(k,v){try{if(v===undefined)return localStorage.getItem(k)||"";if(v)localStorage.setItem(k,v);else localStorage.removeItem(k);}catch(e){}return "";}
+    function say(t){$("aiMsg").textContent=t;}
+    function logl(t){var l=$("aiLog");l.textContent+=(l.textContent?"\n":"")+t;l.scrollTop=l.scrollHeight;}
+    $("aiKey").value=ls(KEY);$("aiMod").value=ls(MODK);
+    $("aiKey").addEventListener("change",function(){ls(KEY,$("aiKey").value.trim());});
+    $("aiMod").addEventListener("change",function(){ls(MODK,$("aiMod").value.trim());});
+
+    function loadScript(src){return new Promise(function(ok,no){var s=document.createElement("script");s.src=src;s.onload=ok;s.onerror=function(){no(new Error("Kütüphane yüklenemedi: "+src));};document.head.appendChild(s);});}
+    function pdfLib(){
+      if(window.pdfjsLib)return Promise.resolve(window.pdfjsLib);
+      return loadScript(PDFJS).then(function(){window.pdfjsLib.GlobalWorkerOptions.workerSrc=PDFW;return window.pdfjsLib;});
+    }
+    $("aiFile").addEventListener("change",function(){
+      var f=$("aiFile").files&&$("aiFile").files[0];pdfDoc=null;imgFile=null;$("aiGo").disabled=true;if(!f)return;
+      if(/\.pdf$/i.test(f.name)||f.type==="application/pdf"){
+        say("PDF açılıyor…");
+        pdfLib().then(function(L){return f.arrayBuffer().then(function(b){return L.getDocument({data:b}).promise;});}).then(function(d){
+          pdfDoc=d;$("aiTo").value=Math.min(d.numPages,+$("aiTo").value||d.numPages);$("aiFrom").value=1;$("aiTo").value=d.numPages;
+          $("aiGo").disabled=false;say(f.name+": "+d.numPages+" sayfa. Sayfa aralığını ayarlayıp “Aktar”a basın.");
+        }).catch(function(e){say("PDF açılamadı: "+(e&&e.message||e));});
+      }else if(/^image\//.test(f.type)){imgFile=f;$("aiFrom").value=1;$("aiTo").value=1;$("aiGo").disabled=false;say("Resim hazır: "+f.name);}
+      else say("PDF ya da resim (JPG/PNG) seçin.");
+    });
+
+    function pageData(n){
+      if(imgFile){return new Promise(function(ok,no){var r=new FileReader();r.onload=function(){var s=String(r.result);ok({b64:s.split(",")[1],mime:imgFile.type,text:""});};r.onerror=no;r.readAsDataURL(imgFile);});}
+      return pdfDoc.getPage(n).then(function(pg){
+        var v0=pg.getViewport({scale:1}),sc=Math.min(3,2300/Math.max(v0.width,v0.height)),v=pg.getViewport({scale:sc}),cv=document.createElement("canvas");
+        cv.width=Math.round(v.width);cv.height=Math.round(v.height);
+        var cx=cv.getContext("2d");cx.fillStyle="#fff";cx.fillRect(0,0,cv.width,cv.height);
+        return pg.render({canvasContext:cx,viewport:v}).promise.then(function(){
+          return pg.getTextContent().then(function(tc){
+            var rows={},ks;tc.items.forEach(function(it){var y=Math.round(it.transform[5]/4)*4;(rows[y]=rows[y]||[]).push(it);});
+            ks=Object.keys(rows).map(Number).sort(function(a,b){return b-a;});
+            var tx=ks.map(function(y){return rows[y].sort(function(a,b){return a.transform[4]-b.transform[4];}).map(function(i){return i.str;}).join(" ").replace(/\s+/g," ").trim();}).filter(Boolean).join("\n");
+            return {b64:cv.toDataURL("image/jpeg",0.85).split(",")[1],mime:"image/jpeg",text:tx.slice(0,4000)};
+          });
+        });
+      });
+    }
+
+    var SCHEMA={type:"OBJECT",properties:{
+      title:{type:"STRING",nullable:true},composer:{type:"STRING",nullable:true},lyricist:{type:"STRING",nullable:true},form:{type:"STRING",nullable:true},
+      makam:{type:"STRING",nullable:true},usul:{type:"STRING",nullable:true},timeNum:{type:"INTEGER",nullable:true},timeDen:{type:"INTEGER",nullable:true},
+      keySig:{type:"ARRAY",items:{type:"OBJECT",properties:{s:{type:"STRING"},a:{type:"INTEGER"}},required:["s","a"]}},
+      notes:{type:"ARRAY",items:{type:"OBJECT",properties:{
+        s:{type:"STRING"},o:{type:"INTEGER"},a:{type:"INTEGER",nullable:true},d:{type:"STRING"},dot:{type:"INTEGER"},
+        tie:{type:"BOOLEAN"},w:{type:"STRING",nullable:true},bar:{type:"BOOLEAN"},q:{type:"BOOLEAN"}},required:["s","d"]}}
+    },required:["notes"]};
+
+    function prompt(page,total,ctx,hint){
+      return "Bu görüntü bir Türk müziği (makam) notası sayfasıdır ("+page+"/"+total+"). Sayfadaki ANA MELODİ portesini (en üstteki/şarkı ya da ney partisi; tek ses) soldan sağa, satır satır, her notayı atlamadan oku ve JSON olarak ver.\n"+
+      "KURALLAR:\n"+
+      "- Her nota/es için bir öğe: s = harf adı C D E F G A B (Do=C, Re=D, Mi=E, Fa=F, Sol=G, La=A, Si=B); es için s=\"R\". o = oktav (sol anahtarı yazıldığı gibi; orta Do = C4, ikinci çizgi Sol = G4). \n"+
+      "- a = bu notanın YANINDA YAZILI arıza işareti, KOMA cinsinden tamsayı: koma diyez +1, bakiye diyez +4, küçük mücenneb diyez +5, büyük mücenneb diyez +8, tam diyez +9; bemoller için aynı değerler eksi (−1, −4, −5, −8, −9); natürel (bekar) işareti 0. Notanın yanında işaret YOKSA a=null. Donanımdaki (porte başındaki) arızaları buraya yazma, onları keySig alanına yaz.\n"+
+      "- keySig = sayfadaki/eserin başındaki donanım arızaları: [{s:\"B\",a:-4}, {s:\"F\",a:4}] gibi (koma cinsinden).\n"+
+      "- d = süre, bütünün kesri olarak: \"1\", \"1/2\", \"1/4\", \"1/8\", \"1/16\", \"1/32\". dot = noktalı ise 1 (çift nokta 2), yoksa 0. Ölçü toplamları usule uymalı; uymuyorsa süreleri yeniden kontrol et.\n"+
+      "- tie = bu nota bir sonrakine bağ (ligatür) ile bağlıysa true.\n"+
+      "- bar = bu notadan SONRA ölçü çizgisi varsa true.\n"+
+      "- w = notanın ALTINDA yazılı güfte hecesi, tam o notaya hizalı. Sözcük sonraki notada devam ediyorsa hecenin sonuna \"-\" koy. Altında hece yoksa (uzatma/bağ) w=null. SADECE birinci kıta/dize altındaki sözü al. Türkçe harfleri (ç ğ ı ö ş ü â î û) doğru yaz.\n"+
+      "- q = o notadan emin değilsen true.\n"+
+      "- Üst bilgi (sadece ilk sayfada varsa): title, composer (beste), lyricist (güfte), form, makam, usul (adı), timeNum/timeDen (ölçü sayısı, ör. 9/8).\n"+
+      "- Süslemeleri, tempo/dinamik yazılarını, akor işaretlerini, ikinci ses ve alt portelerini yok say. Tekrar işaretlerini açma, yazıldığı gibi oku.\n"+
+      "- Sadece JSON döndür."+(ctx?"\nÖNCEKİ SAYFALARDAN BİLGİ (aynı eser): "+ctx:"")+(hint?"\nSayfanın metin katmanı (güfte yazımı için yardımcı, sıra güvenilir olmayabilir):\n"+hint:"");
+    }
+
+    function api(path,opt){return fetch(API+path,opt).then(function(r){return r.text().then(function(t){var j=null;try{j=JSON.parse(t);}catch(e){}if(!r.ok){var m=(j&&j.error&&j.error.message)||t.slice(0,200);var er=new Error(m);er.status=r.status;throw er;}return j;});});}
+    function pickModel(key){
+      var m=ls(MODK);if(m)return Promise.resolve(m);
+      return api("models?pageSize=200&key="+encodeURIComponent(key)).then(function(j){
+        var best="",bv=-1;
+        (j.models||[]).forEach(function(x){
+          var n=(x.name||"").replace("models/",""),mm=/^gemini-(\d+(?:\.\d+)?)-flash$/.exec(n);
+          if(mm&&(x.supportedGenerationMethods||[]).indexOf("generateContent")>=0&&+mm[1]>bv){bv=+mm[1];best=n;}
+        });
+        return best||"gemini-2.5-flash";
+      });
+    }
+    function wait(ms){return new Promise(function(r){setTimeout(r,ms);});}
+    function gen(key,model,parts,tries){
+      return api("models/"+model+":generateContent?key="+encodeURIComponent(key),{method:"POST",headers:{"Content-Type":"application/json"},
+        body:JSON.stringify({contents:[{role:"user",parts:parts}],generationConfig:{temperature:0.1,responseMimeType:"application/json",responseSchema:SCHEMA,maxOutputTokens:30000}})})
+      .then(function(j){
+        var c=j.candidates&&j.candidates[0],t=c&&c.content&&c.content.parts&&c.content.parts.map(function(p){return p.text||"";}).join("");
+        if(!t)throw new Error("Boş yanıt"+(c&&c.finishReason?" ("+c.finishReason+")":""));
+        try{return JSON.parse(t);}catch(e){
+          /* yarım kalan JSON: son tam notaya kadar kurtar */
+          var k=t.lastIndexOf("},");if(k>0){try{return JSON.parse(t.slice(0,k+1)+"]}");}catch(e2){}}
+          throw new Error("Yanıt okunamadı");
+        }
+      }).catch(function(e){
+        if((e.status===429||e.status===503)&&tries>0){logl("Yoğunluk/kota sınırı; 25 sn bekleniyor…");return wait(25000).then(function(){return gen(key,model,parts,tries-1);});}
+        throw e;
+      });
+    }
+
+    function ksOf(a){var key=[0,0,0,0,0,0,0];(a||[]).forEach(function(x){var i=LET[(x.s||"").toUpperCase()];if(i!==undefined)key[i]=+x.a||0;});return key;}
+    function convert(pages,ri){
+      var res=[],rep={flag:0,skip:0,pu:0,us:null,usul:"",key:null,title:"",by:"",gt:"",form:"",mk:"",bars:0},ky=null,mem={},acc0=0,firstBar=-1,M=16,i,all=[];
+      pages.forEach(function(p){
+        if(!rep.title&&p.title)rep.title=p.title;if(!rep.by&&p.composer)rep.by=p.composer;if(!rep.gt&&p.lyricist)rep.gt=p.lyricist;if(!rep.form&&p.form)rep.form=p.form;if(!rep.mk&&p.makam)rep.mk=p.makam;
+        if(!rep.usul&&(p.usul||p.timeNum))rep.usul=p.usul||"";
+        if(!rep.tn&&p.timeNum&&p.timeDen){rep.tn=+p.timeNum;rep.td=+p.timeDen;}
+        if(!ky&&p.keySig&&p.keySig.length)ky=ksOf(p.keySig);
+        (p.notes||[]).forEach(function(n){all.push(n);});
+      });
+      if(ky)rep.key=ky;else ky=MK[ri].key.slice();
+      var us=null,q,lo=(rep.usul||"").toLocaleLowerCase("tr");
+      for(q in US)if(lo&&q.toLocaleLowerCase("tr")===lo)us=q;
+      if(!us&&rep.tn)for(q in US)if(US[q][0]===rep.tn&&US[q][1]===rep.td&&!us)us=q;
+      rep.us=us;if(us)M=US[us][0]*16/US[us][1];else if(rep.tn)M=rep.tn*16/rep.td;
+      for(i=0;i<all.length;i++){
+        var x=all[i],u,den,dc,fl=!!x.q,st=(x.s||"").toUpperCase(),n,a,k,ac;
+        den=x.d==="1"?1:(+(String(x.d).split("/")[1])||0);
+        if(!den){rep.skip++;continue;}
+        u=32/den;if(x.dot===1)u*=1.5;else if(x.dot===2)u*=1.75;
+        dc=decomp(u);if(!dc.l.length){rep.skip++;continue;}if(!dc.ok)fl=true;
+        if(st==="R"){
+          dc.l.forEach(function(z){var o={r:1,d:z.d};if(z.p)o.p=1;if(fl)o.s=1;res.push(o);});
+        }else{
+          if(!(st in LET)||typeof x.o!=="number"){rep.skip++;continue;}
+          var j=LET[st],ky2=ky;n=(x.o-4)*7+j;
+          if(x.a!==null&&x.a!==undefined){ac=+x.a;mem[st+x.o]=ac;}
+          else ac=(mem[st+x.o]!==undefined)?mem[st+x.o]:ky2[j];
+          if(n<NMIN){n+=7;fl=true;}else if(n>NMAX){n-=7;fl=true;}
+          k=ac===ky2[j]?0:(ac===0?"n":ac);
+          dc.l.forEach(function(z,zi){
+            var o={n:n,k:k,d:z.d};if(z.p)o.p=1;if(fl)o.s=1;
+            if(zi<dc.l.length-1||x.tie)o.t=1;
+            if(zi===0&&x.w){o.w=String(x.w).replace(/-+$/,"").slice(0,24);if(/-$/.test(String(x.w)))o.wh=1;}
+            res.push(o);
+          });
+        }
+        if(fl)rep.flag++;
+        acc0+=u/2;/* 32'lik → 16'lık (tam nota=16) */
+        if(x.bar){rep.bars++;if(firstBar<0){firstBar=acc0;}mem={};acc0=0;}
+      }
+      if(firstBar>0&&firstBar<M-0.01&&rep.bars>1)rep.pu=Math.round(firstBar*100)/100;
+      rep.notes=res;return rep;
+    }
+
+    $("aiStop").addEventListener("click",function(){cancel=true;say("Durduruluyor…");});
+    $("aiGo").addEventListener("click",function(){
+      if(running)return;
+      var ak=$("aiKey").value.trim(),from=Math.max(1,+$("aiFrom").value||1),to=+$("aiTo").value||1,total,out=[],ctx="",model;
+      if(!ak){say("Önce Google AI Studio anahtarınızı yazın (aşağıdaki adımlara bakın).");return;}
+      ls(KEY,ak);
+      if(!pdfDoc&&!imgFile){say("Önce PDF ya da resim seçin.");return;}
+      total=imgFile?1:pdfDoc.numPages;to=Math.min(to,total);if(from>to){say("Sayfa aralığı geçersiz.");return;}
+      if(notes.length&&!confirm("Yazım sayfasındaki mevcut notaların yerine aktarılan eser konacak. Devam edilsin mi? (Geri al ile döner)"))return;
+      running=true;cancel=false;$("aiGo").disabled=true;$("aiStop").hidden=false;$("aiLog").textContent="";
+      pickModel(ak).then(function(m){
+        model=m;logl("Model: "+model);
+        var seq=Promise.resolve(),pg;
+        for(pg=from;pg<=to;pg++)(function(pn){
+          seq=seq.then(function(){
+            if(cancel)throw new Error("İptal edildi");
+            say("Sayfa "+pn+"/"+to+" hazırlanıyor…");
+            return pageData(pn).then(function(d){
+              say("Sayfa "+pn+"/"+to+" yapay zekâya gönderildi (birkaç on saniye sürebilir)…");
+              var parts=[{text:prompt(pn,total,ctx,d.text)},{inlineData:{mimeType:d.mime,data:d.b64}}];
+              return gen(ak,model,parts,3);
+            }).then(function(j){
+              var c=(j.notes||[]).length;logl("Sayfa "+pn+": "+c+" nota/es okundu.");
+              out.push(j);
+              if(!ctx&&(j.makam||j.usul||j.timeNum||(j.keySig&&j.keySig.length)))
+                ctx="makam="+(j.makam||"?")+"; usul="+(j.usul||"?")+" "+(j.timeNum?j.timeNum+"/"+j.timeDen:"")+"; donanım="+JSON.stringify(j.keySig||[])+". Aynı donanım sürüyorsa tekrar yazma.";
+            });
+          });
+        })(pg);
+        return seq;
+      }).then(function(){
+        var mk=out.find(function(p){return p.makam;}),ri=pickMk("-1",mk?mk.makam:""),rp=convert(out,ri);
+        if(!rp.notes.length)throw new Error("Hiç nota okunamadı");
+        if(rp.notes.length>NOTE_MAX)throw new Error("Eser "+rp.notes.length+" nota; sınır "+NOTE_MAX);
+        var msg=applyImport(rp,ri,rp.title,rp.by,rp.form);
+        if(rp.key){key=rp.key.slice();syncKar();commit();}
+        curSrc="PDF/resimden yapay zekâ ile aktarıldı (kontrol edin)";curGt=rp.gt||"";save();
+        var ln=rp.notes.filter(function(o){return o.w;}).length;
+        say("Bitti: "+msg+" · "+ln+" hece · "+rp.flag+" yer sarı işaretli (emin olunamayan). Yazım sayfasında kırmızı ölçü çizgileri süre hatası gösterir; ▶/◀ ile sözü kaydırabilir, notaları düzeltebilirsiniz.");
+      }).catch(function(e){
+        var m=e&&e.message||String(e);
+        if(e&&e.status===400&&/API key/i.test(m))m="Anahtar geçersiz görünüyor (AI Studio’dan yeniden alın).";
+        else if(e&&e.status===404)m="Model bulunamadı: “Model” kutusunu boşaltıp yeniden deneyin.";
+        else if(e&&e.status===429)m="Ücretsiz kota doldu; biraz bekleyin ya da yarın deneyin.";
+        say("Aktarılamadı: "+m);
+      }).then(function(){running=false;$("aiGo").disabled=false;$("aiStop").hidden=true;});
+    });
+  })();
+  /* ==[/ÖZELLİK: yapay zekâ ile PDF aktarma]== */

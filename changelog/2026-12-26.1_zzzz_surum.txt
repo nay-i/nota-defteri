@@ -1,0 +1,1 @@
+- [2026-12-26.1] yeni taban sürüm: 2026-12-25.7 + Yazım: söz düzenleyici (Türkçe otomatik hece, imleçten dağıtma, nota başına hece kutusu, sözü kaydırma); yapay zekâ (Gemini, ücretsiz anahtar) ile PDF/resimden nota+güfte aktarma

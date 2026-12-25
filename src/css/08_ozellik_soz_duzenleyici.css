@@ -1,0 +1,17 @@
+/* ==[ÖZELLİK: söz düzenleyici · Claude]== */
+.lyropt{display:grid;gap:8px;margin:10px 0}
+.lyred{margin-top:12px;border-top:1px solid var(--line,#8884);padding-top:10px}
+.lyrchips{display:flex;flex-wrap:wrap;gap:6px;max-height:240px;overflow:auto;padding:4px 2px}
+.lchip{display:flex;flex-direction:column;gap:3px;width:74px;padding:5px;border:1px solid var(--line,#8886);border-radius:8px;background:var(--card,transparent)}
+.lchip.empty{opacity:.75}
+.lchip.cur{outline:2px solid var(--accent,#2a7)}
+.lchip .lcn{font-size:11px;color:var(--muted,#888);white-space:nowrap}
+.lchip input{width:100%;min-width:0;box-sizing:border-box;font-size:14px;padding:4px 5px}
+.lbb{display:flex;gap:4px}
+.lbb .lsh{flex:1;padding:3px 0;font-size:12px;border:1px solid var(--line,#8886);border-radius:6px;background:transparent;color:inherit;cursor:pointer}
+/* ==[/ÖZELLİK: söz düzenleyici]== */
+/* ==[ÖZELLİK: YZ PDF aktar · Claude]== */
+.ailog{max-height:140px;overflow:auto;font-size:12px;white-space:pre-wrap;margin:6px 0 0;padding:6px 8px;border:1px solid var(--line,#8884);border-radius:8px}
+.ailog:empty{display:none}
+.aihow{margin:8px 0 8px 18px;padding:0;font-size:13px}
+/* ==[/ÖZELLİK: YZ PDF aktar]== */

@@ -2,22 +2,23 @@
     var T=document.getElementById("lyrT"),M=document.getElementById("lyrM");
     function targets(){var a=[],i;for(i=0;i<notes.length;i++)if(notes[i].r!==1&&!(i>0&&tied(i-1)))a.push(i);return a;}
     document.getElementById("lyrGo").addEventListener("click",function(){
-      var toks=T.value.split(/\s+/).filter(Boolean),syl=[],tg=targets(),k=0,i,parts,j,extra;
+      var toks=T.value.split(/\s+/).filter(Boolean),syl=[],tg=targets(),k=0,i,parts,j,extra,auto=lyrAutoOn(),from=lyrFromIdx();
       if(!notes.length){M.textContent="Önce nota yazın.";return;}
       toks.forEach(function(t){
         if(t==="_"){syl.push(null);return;}
-        parts=t.split("-").filter(function(x){return x!=="";});
+        parts=(auto&&t.indexOf("-")<0)?lyrSyllabify(t):t.split("-").filter(function(x){return x!=="";});
         if(!parts.length)return;
         parts.forEach(function(x,ix){syl.push({w:x.slice(0,24),wh:(ix<parts.length-1||/-$/.test(t))?1:0});});
       });
+      if(from>0)tg=tg.filter(function(q){return q>=from;});
       pushHist();
-      notes.forEach(function(o){delete o.w;delete o.wh;});
+      notes.forEach(function(o,q){if(q>=from){delete o.w;delete o.wh;}});
       for(i=0;i<syl.length&&k<tg.length;i++,k++){
         if(syl[i]){notes[tg[k]].w=syl[i].w;if(syl[i].wh)notes[tg[k]].wh=1;}
       }
       extra=Math.max(0,syl.length-tg.length);
-      commit();
-      M.textContent=(syl.length-extra)+" hece dağıtıldı."+(extra?" "+extra+" hece sığmadı, daha fazla nota yazın.":"")+(k<tg.length?" "+(tg.length-k)+" nota sözsüz kaldı.":"");
+      commit();lyrRender();
+      M.textContent=(syl.length-extra)+" hece dağıtıldı."+(extra?" "+extra+" hece sığmadı, daha fazla nota yazın.":"")+(k<tg.length?" "+(tg.length-k)+" nota sözsüz kaldı.":"")+" Yanlış yere düşen heceyi aşağıdaki düzenleyiciden kaydırabilirsiniz.";
     });
     document.getElementById("lyrGet").addEventListener("click",function(){
       var out=[],tg=targets(),last=-1;

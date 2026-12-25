@@ -7,6 +7,7 @@
  "src/css/05_ozellik_akort_cihazi.css",
  "src/css/06_ozellik_giris.css",
  "src/css/07_ozellik_oyun.css",
+ "src/css/08_ozellik_soz_duzenleyici.css",
  "src/html/10_ust_cubuk.html",
  "src/html/20_gorunum_yazim.html",
  "src/html/21_gorunum_kutuphane.html",
@@ -40,6 +41,8 @@
  "src/js/19_giris_supabase.js",
  "src/js/20_ozellik_kutuphane_arama.js",
   "src/js/21_ozellik_kutuphane_duzenle.js",
+ "src/js/22_ozellik_soz_duzenleyici.js",
+ "src/js/23_ozellik_yz_pdf_aktar.js",
  "src/js/20_oyun.js",
  "src/html/99_son.html"
 ]

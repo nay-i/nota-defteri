@@ -164,6 +164,7 @@
   }
   function draw(){
     var ks=[],j,r,i;
+    if(typeof lyrRefresh==="function")setTimeout(lyrRefresh,0);
     cleanTies();
     for(j=0;j<7;j++)if(key[j])ks.push(j);
     LAY=layout(ks.length);

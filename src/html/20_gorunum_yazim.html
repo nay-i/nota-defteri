@@ -57,10 +57,33 @@
     </div>
     <p class="info" id="inf" aria-live="polite"></p>
     <p class="info"><a id="pdfA" class="btn" href="#" target="_blank" rel="noopener" hidden>PDF nota’yı aç</a></p>
+    <details class="adv" id="aiBox"><summary>PDF / resimden nota ve güfte aktar (yapay zekâ)</summary>
+      <p class="info" style="margin-top:10px">Notanın PDF’ini ya da fotoğrafını seçin; yapay zekâ notaları, süreleri, koma arızalarını ve her notanın altındaki güfteyi okuyup Yazım’a aktarır. Sonucu <b>mutlaka kontrol edin</b>: emin olunamayan notalar sarı, süresi tutmayan ölçüler kırmızı çizgiyle görünür.</p>
+      <div class="sg">
+        <label class="field">PDF veya resim<input type="file" id="aiFile" accept="application/pdf,image/*"></label>
+        <label class="field">Başlangıç sayfası<input type="number" id="aiFrom" min="1" value="1" inputmode="numeric"></label>
+        <label class="field">Bitiş sayfası<input type="number" id="aiTo" min="1" value="1" inputmode="numeric"></label>
+        <label class="field">Google AI Studio anahtarı<input type="password" id="aiKey" autocomplete="off" spellcheck="false" placeholder="AIza…"></label>
+        <label class="field">Model (boş bırakın: en yeni “flash” otomatik)<input type="text" id="aiMod" autocomplete="off" spellcheck="false" placeholder="otomatik"></label>
+      </div>
+      <div class="actions"><button class="btn primary" type="button" id="aiGo" disabled>Aktar</button><button class="btn" type="button" id="aiStop" hidden>Durdur</button></div>
+      <p class="info" id="aiMsg" aria-live="polite"></p>
+      <pre class="ailog" id="aiLog"></pre>
+      <details class="adv"><summary>Ücretsiz anahtar nasıl alınır? Gizlilik</summary>
+        <ol class="aihow"><li>aistudio.google.com/apikey adresine Google hesabınızla girin.</li><li>“Create API key” (Anahtar oluştur) düğmesine basın, çıkan AIza… ile başlayan anahtarı kopyalayıp yukarı yapıştırın.</li><li>Ücretsiz katmanın dakikalık ve günlük sınırı vardır; uzun PDF’lerde sayfalar sırayla işlenir, kota dolarsa program bekler.</li></ol>
+        <p class="info">Anahtar yalnızca bu tarayıcıda saklanır ve sadece Google’a gönderilir. Ücretsiz katmanda gönderilen sayfalar Google tarafından ürün geliştirmede kullanılabilir; telif hakkı size ait olmayan ya da paylaşmak istemediğiniz notaları göndermeyin. Okuma doğruluğu notanın kalitesine bağlıdır; Türk müziği arızaları ve çok sesli sayfalarda hata olabilir.</p>
+      </details>
+    </details>
     <details class="adv" id="lyrBox"><summary>Söz (güfte)</summary>
       <label class="field" style="margin-top:10px">Sözler<span class="hlp">Heceleri tire ile ayırın: “İ-lim i-lim bil-mek-tir”. Bir notayı sözsüz geçmek için _ yazın. Bağ ile bağlı notaların ikincisine hece verilmez.</span><textarea class="data" id="lyrT" spellcheck="false"></textarea></label>
+      <div class="lyropt"><label class="chk"><input type="checkbox" id="lyrAuto" checked> Heceleri otomatik ayır (tire yazmayan sözcükler Türkçe hece kurallarıyla bölünür)</label>
+        <label class="field">Dağıtmaya başla<select id="lyrFrom"><option value="0">İlk notadan</option><option value="1">İmleç notasından (porteye dokunduğunuz yerden)</option></select></label></div>
       <div class="actions"><button class="btn primary" type="button" id="lyrGo">Notalara dağıt</button><button class="btn" type="button" id="lyrGet">Notalardan al</button><button class="btn" type="button" id="lyrClr">Sözleri sil</button></div>
       <p class="info" id="lyrM" aria-live="polite"></p>
+      <div class="lyred" id="lyrEd">
+        <div class="lyrhd"><b>Söz düzenleyici</b> <span class="zhint">Her kutu bir notanın altındaki hecedir. Kutuya yazarak değiştirin; hece devam ediyorsa sonuna “-” koyun. Okla tüm sözü bu notadan itibaren kaydırın.</span></div>
+        <div class="lyrchips" id="lyrChips"></div>
+      </div>
     </details>
     <details class="adv"><summary>Veri (JSON)</summary>
       <label class="field" style="margin-top:10px">Nota verisi<span class="hlp">n: porte basamağı (Do4 = 0) · k: yazılı işaret (0 donanıma uyar, "n" doğal) · d: süre · p: 1 noktalı · w: hece · wh: 1 hece tireyle sürer · t: 1 sonraki notaya bağlı · rs: 1 tekrar başı (ölçünün ilk notası) · re: 1 tekrar sonu (ölçünün son notası) · v: 1 veya 2 kapı (ölçünün ilk notası) · sg: segno (ölçünün ilk notası) · fn: Fine, dc: D.C., ds: D.S., bl: 1 çift çizgi / 2 bitiş çizgisi (ölçünün son notası) · fe: 1 fermata · s: 1 sarı alan</span><textarea class="data" id="dat" spellcheck="false"></textarea></label>
