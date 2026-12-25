@@ -1,0 +1,1 @@
+- [2026-12-25.5] yeni taban sürüm: 2026-12-25.4 + Akort: kilit düğmesine uzun basınca (ya da çift dokununca) tüm kilitler kaldırılır

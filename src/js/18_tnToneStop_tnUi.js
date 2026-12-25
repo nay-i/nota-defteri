@@ -632,6 +632,20 @@
       if(tnLastR&&tnLastR.j!==null){tnLockSet(tnLastR.j);m.textContent="";}
       else m.textContent="Kilitlemek için önce bir ses çalın ya da perde tablosundan bir perde seçin.";
     });
+    (function(){
+      var b=$u("tnLk"),t=0,lp=false;
+      function all(){
+        var k;lp=true;
+        if(tnLock!==null)tnLockSet(null);
+        for(k in tnRowEl)tnRowEl[k].classList.remove("lk");
+        if(tnOsc&&!tnS.out){tnToneStop();}
+        $u("tnMsg").textContent="Tüm kilitler kaldırıldı.";
+      }
+      b.addEventListener("pointerdown",function(){lp=false;clearTimeout(t);t=setTimeout(all,600);});
+      ["pointerup","pointerleave","pointercancel"].forEach(function(n){b.addEventListener(n,function(){clearTimeout(t);});});
+      b.addEventListener("click",function(e){if(lp){lp=false;e.stopImmediatePropagation();}},true);
+      b.addEventListener("dblclick",all);
+    })();
     $u("tnHold").addEventListener("click",function(){tnHold=!tnHold;$u("tnHold").textContent=tnHold?"Devam":"Dondur";$u("tnHold").setAttribute("aria-pressed",tnHold?"true":"false");});
     $u("tnRec").addEventListener("click",function(){window.__tnSheetClose();if(tnS.out)tnModeSet(0);$u("tnFileRec").value="";$u("tnFileRec").click();});
     $u("tnPick").addEventListener("click",function(){window.__tnSheetClose();if(tnS.out)tnModeSet(0);$u("tnFilePick").value="";$u("tnFilePick").click();});
