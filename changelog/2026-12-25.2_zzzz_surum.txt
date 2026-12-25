@@ -1,0 +1,1 @@
+- [2026-12-25.2] yeni taban sürüm: 2026-12-25.1 + Kütüphane düzenle/yıldız özelliği (diğer geliştirici) manifeste eklendi — Actions derleme hatasının nedeni buydu; telefondan zip yükleme (yukle/)

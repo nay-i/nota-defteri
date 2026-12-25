@@ -39,6 +39,7 @@
  "src/js/18_tnToneStop_tnUi.js",
  "src/js/19_giris_supabase.js",
  "src/js/20_ozellik_kutuphane_arama.js",
+  "src/js/21_ozellik_kutuphane_duzenle.js",
  "src/js/20_oyun.js",
  "src/html/99_son.html"
 ]

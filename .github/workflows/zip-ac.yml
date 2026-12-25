@@ -1,0 +1,33 @@
+# yukle/ klasörüne bir .zip yüklenince içindekini projeye açar, zip'i siler ve siteyi yeniden yayınlar.
+# Telefondan: github.com → depo → yukle klasörü → Add file → Upload files → zip'i seç → Commit changes.
+name: Zip aç
+on:
+  push:
+    branches: [main]
+    paths: ['yukle/*.zip']
+permissions:
+  contents: write
+  actions: write
+jobs:
+  ac:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Zip'leri aç
+        run: |
+          set -e
+          for z in yukle/*.zip; do
+            [ -f "$z" ] || continue
+            unzip -o -q "$z" -x '.github/*' 'dist/*' '__MACOSX/*' -d .
+            git rm -q -f "$z"
+          done
+      - name: Kaydet ve yayınla
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git config user.name "zip-ac"
+          git config user.email "zip-ac@users.noreply.github.com"
+          git add -A
+          git commit -m "Telefondan güncelleme (zip açıldı)" || exit 0
+          git push
+          gh workflow run "Siteyi yayınla" --ref main
