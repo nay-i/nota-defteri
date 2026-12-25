@@ -20,7 +20,7 @@
   }catch(e){}}
   function tnSave(){try{localStorage.setItem("nd-akort-v1",JSON.stringify(tnS));}catch(e){}}
   function tnRefHz(){return tnS.ref*Math.pow(2,tnS.ince/1200);}
-  function tnKr(){return tnRefHz()*Math.pow(2,TN_AH[tnS.ah][0]/12);}
+  function tnKr(){return tnRefHz()*Math.pow(2,(TN_AH[tnS.ah][0]+12)/12);}/* ney yazılandan bir oktav tiz öter: Mansur Dügâh'ı La3 yazılır, La4 (440 Hz) duyulur */
   function tnFreqJ(j){return tnKr()*Math.pow(2,j/53);}
   function tnFmt(x,d){return x.toFixed(d).replace(".",",");}
   function tnSg(c){return (Math.abs(c)<0.05)?"0,0":(c>=0?"+":"−")+tnFmt(Math.abs(c),1);}
@@ -128,7 +128,7 @@
     function drum(id,cp,x0,x1_,rows){
       return face(x0,x1_)+'<g clip-path="url(#'+cp+')"><g id="'+id+'">'+rows+'</g><rect x="'+x0+'" y="8" width="'+(x1_-x0)+'" height="'+(H-16)+'" fill="url(#tdS)" pointer-events="none"/><rect class="dl" x="'+(x0+6)+'" y="'+(cy-1)+'" width="'+(x1_-x0-12)+'" height="2"/></g>';
     }
-    ah0=TN_AH[tnS.ah][0];
+    ah0=TN_AH[tnS.ah][0]+12;
     for(m=0;m<per;m++){
       if(per===12){
         nm=TN_NM[m];nat=nm.indexOf("♭")<0&&nm.indexOf("♯")<0;
@@ -536,7 +536,7 @@
   function tnUi(){
     var a=TN_AH[tnS.ah],pd=tnPd(40),wasOn=!!tnOsc;
     tnToneStop();tnBuildWheel();tnBuildScale();tnTitleSet();tnSetBuild();tnTblBuild();
-    $u("tnAhInfo").textContent=a[1]+" neyin karar sesi (Dügâh): "+a[2]+" · "+tnFmt(tnKr(),2)+" Hz · boy "+a[3];
+    $u("tnAhInfo").textContent=a[1]+" neyin karar sesi (Dügâh): yazılan "+a[2]+" · çalınan "+tnFmt(tnKr(),2)+" Hz · boy "+a[3];
     $u("tnLk").setAttribute("aria-pressed",tnLock!==null?"true":"false");
     if(tnS.out){tnFitPu();tnPlayUi();if(wasOn)tnPlayF(tnPlayFreq(),null);}
     else if(tnShown>0&&(tnMs||tnHold||tnStatic))tnFeed(tnShown);else tnIdle();

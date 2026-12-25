@@ -1,0 +1,1 @@
+- [2026-12-25.7] yeni taban sürüm: 2026-12-25.6 + Akort: ney karar sesi bir oktav tiz (Mansur Dügâh = 440 Hz; yazılan La3, çalınan La4) — tüm ahenkler düzeltildi
