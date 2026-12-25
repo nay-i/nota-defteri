@@ -17,7 +17,7 @@
 .tnx-oct{display:flex;justify-content:space-between;gap:3px;margin-top:9px}
 .tnx-oct i{flex:1 1 0;min-width:0;max-width:30px;aspect-ratio:1;border:1px solid #5b5238;border-radius:50%;display:grid;place-items:center;font:normal 10px/1 system-ui,sans-serif;color:#5b5238}
 .tnx-oct i.on{background:#6b6f74;border-color:#6b6f74;color:#fff}
-.tnx-hzl{margin-top:7px;min-height:18px;font-size:13px;color:#5b5238;font-variant-numeric:tabular-nums}
+.tnx-hzl{margin-top:7px;height:18px;line-height:18px;font-size:13px;color:#5b5238;font-variant-numeric:tabular-nums;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .tnx-scale{position:relative;height:62px;margin-top:6px}
 .tnx-scale .t{position:absolute;bottom:0;width:1px;height:9px;margin-left:-.5px;background:#3a331f}
 .tnx-scale .t.m{height:15px}
@@ -124,7 +124,7 @@
 #v-akort .tnx-title{min-height:40px;padding:5px 12px;font-size:18px}
 #v-akort .tnx-meter{margin-top:8px;padding:0 10px 4px}
 #v-akort .tnx-oct{margin-top:6px}
-#v-akort .tnx-hzl{margin-top:4px;min-height:16px}
+#v-akort .tnx-hzl{margin-top:4px;height:16px;line-height:16px}
 #v-akort .tnx-scale{height:50px;margin-top:2px}
 #v-akort .tnx-scale .mk{height:36px}
 #v-akort .tnx-ico{margin-top:6px}
@@ -196,3 +196,12 @@ html.tn-fs,html.tn-fs body{overflow:hidden}
 .tnx[data-st=ok] #tnWh .dl{fill:#1f9a10;opacity:1}
 .tnx[data-st=mid] #tnWh .dl{fill:#a3a010;opacity:1}
 /* ==[/ÖZELLİK: akort · dikey iki tambur görünümü]== */
+
+/* ==[ÖZELLİK: akort · sabit yerleşim (uzun metin düzeni oynatmasın) · Claude]== */
+#v-akort #tnMsg{position:fixed;left:50%;bottom:max(12px,env(safe-area-inset-bottom,0px));transform:translateX(-50%);width:max-content;max-width:min(92vw,560px);margin:0;padding:8px 14px;border-radius:10px;background:rgba(20,22,26,.94);color:#f2e7c0;border:1px solid #9c7a2c;font-size:14px;line-height:1.35;z-index:60;pointer-events:none;box-shadow:0 4px 18px rgba(0,0,0,.45)}
+#v-akort #tnMsg:empty{display:none}
+#v-akort #tnSub2{height:20px;line-height:20px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-height:0}
+#v-akort .tnx .tnst{height:20px;line-height:20px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#v-akort .tnx-top .tnx-title{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#v-akort .tnx-lock{white-space:nowrap}
+/* ==[/ÖZELLİK: akort · sabit yerleşim]== */
