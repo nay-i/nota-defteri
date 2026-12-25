@@ -1,1 +1,0 @@
-- [2026-12-21.1] yeni taban sürüm: 2026-12-18.5 + yeni akort aygıtı: ahenge göre yazılan nota ve perde adı (Dügâh, Segâh, Çargâh…), 53 koma perde tablosu ve frekanslar, dönen kadran, ölçek, kilit, ayarlar listesi
