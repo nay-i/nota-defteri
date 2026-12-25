@@ -1,0 +1,1 @@
+- [2026-12-25.6] yeni taban sürüm: 2026-12-25.5 + Akort: 3. tambur ney ahengine bağlı değil; Batı (12 eşit aralık, La referans) sistemine göre sabit ölçer
