@@ -135,7 +135,7 @@
   /* ==[ÖZELLİK: akort (ney) · Claude]== */
 /*TN-DSP*/
 function tnDetect(buf,sr){
-  var N=2048,tmax=Math.min(Math.floor(sr/120),buf.length-N-2),tmin=Math.max(6,Math.floor(sr/2400)),i,t,mean=0,rms=0,off,x;
+  var N=2560,tmax=Math.min(Math.floor(sr/55),buf.length-N-2),tmin=Math.max(6,Math.floor(sr/2400)),i,t,mean=0,rms=0,off,x;
   if(tmax<tmin+4)return null;
   off=buf.length-N-tmax-1;
   x=new Float32Array(N+tmax+1);

@@ -1,0 +1,1 @@
+- [2026-12-25.1] yeni taban sürüm: 2026-12-24.2 + Akort: 55 Hz'e kadar düşük ses ölçümü (Mansur/Bolâhenk kaba sesleri); perde adları AEU yazımı (Râst, Nîm, Mâhûr, Tîz…); tam proje paketi

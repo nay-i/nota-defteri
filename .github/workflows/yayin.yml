@@ -1,4 +1,6 @@
-name: Siteyi yayinla
+# Ana dala (main) her değişiklik gönderildiğinde siteyi derler ve GitHub Pages'e yayınlar.
+# Gerekli ayar: depo → Settings → Pages → Source: "GitHub Actions"
+name: Siteyi yayınla
 on:
   push:
     branches: [main]
@@ -15,7 +17,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Parcalar tamam mi
+      - name: Parçalar tamam mı
         run: python3 build.py --check
       - name: Derle
         run: python3 build.py

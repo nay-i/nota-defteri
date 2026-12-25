@@ -63,10 +63,10 @@
   var TRT=null;
   function trTab(){
     if(TRT)return TRT;
-    var u={0:"Dügâh",4:"Kürdî",5:"Dik Kürdî",8:"Segâh",9:"Bûselik",12:"Dik Bûselik",13:"Çargâh",17:"Nim Hicaz",18:"Hicaz",21:"Dik Hicaz",22:"Nevâ",26:"Nim Hisar",27:"Hisar",30:"Dik Hisar",31:"Hüseynî",35:"Acem",36:"Dik Acem",39:"Eviç",40:"Mahur",43:"Dik Mahur",44:"Gerdâniye",48:"Nim Şehnaz",49:"Şehnaz",52:"Dik Şehnaz",53:"Muhayyer"},
-        l={"-1":"Dik Zirgûle","-4":"Zirgûle","-5":"Nim Zirgûle","-9":"Rast","-10":"Dik Geveşt","-17":"Dik Acem Aşîrân","-23":"Kaba Dik Hisâr","-26":"Kaba Hisâr","-27":"Kaba Nim Hisâr","-32":"Kaba Dik Hicâz","-35":"Kaba Hicâz","-36":"Kaba Nim Hicâz","57":"Sünbüle","58":"Dik Sünbüle","-13":"Geveşt","-14":"Irak","-18":"Acem Aşîrân","-22":"Hüseynî Aşîrân","-31":"Yegâh","-40":"Kaba Çargâh","-44":"Kaba Bûselik","-45":"Kaba Segâh","-48":"Kaba Dik Kürdî","-49":"Kaba Kürdî","-53":"Kaba Dügâh","-62":"Kaba Rast"},k;
+    var u={0:"Dügâh",4:"Kürdî",5:"Dik Kürdî",8:"Segâh",9:"Bûselik",12:"Dik Bûselik",13:"Çargâh",17:"Nîm Hicâz",18:"Hicâz",21:"Dik Hicâz",22:"Nevâ",26:"Nîm Hisâr",27:"Hisâr",30:"Dik Hisâr",31:"Hüseynî",35:"Acem",36:"Dik Acem",39:"Eviç",40:"Mâhûr",43:"Dik Mâhûr",44:"Gerdâniye",48:"Nîm Şehnâz",49:"Şehnâz",52:"Dik Şehnâz",53:"Muhayyer"},
+        l={"-1":"Dik Zirgûle","-4":"Zirgûle","-5":"Nîm Zirgûle","-9":"Râst","-10":"Dik Geveşt","-17":"Dik Acem Aşîrân","-23":"Kaba Dik Hisâr","-26":"Kaba Hisâr","-27":"Kaba Nîm Hisâr","-32":"Kaba Dik Hicâz","-35":"Kaba Hicâz","-36":"Kaba Nîm Hicâz","57":"Sünbüle","58":"Dik Sünbüle","-13":"Geveşt","-14":"Irak","-18":"Acem Aşîrân","-22":"Hüseynî Aşîrân","-31":"Yegâh","-40":"Kaba Çargâh","-44":"Kaba Bûselik","-45":"Kaba Segâh","-48":"Kaba Dik Kürdî","-49":"Kaba Kürdî","-53":"Kaba Dügâh","-62":"Kaba Râst"},k;
     TRT={};
-    for(k in u){TRT[k]=u[k];if(+k>0&&+k<53)TRT[+k+53]="Tiz "+u[k];}
+    for(k in u){TRT[k]=u[k];if(+k>0&&+k<53)TRT[+k+53]="Tîz "+u[k];}
     for(k in l)TRT[k]=l[k];
     return TRT;
   }
