@@ -63,7 +63,12 @@
         <label class="field">PDF veya resim<input type="file" id="aiFile" accept="application/pdf,image/*"></label>
         <label class="field">Başlangıç sayfası<input type="number" id="aiFrom" min="1" value="1" inputmode="numeric"></label>
         <label class="field">Bitiş sayfası<input type="number" id="aiTo" min="1" value="1" inputmode="numeric"></label>
-        <label class="field">Google AI Studio anahtarı <small>(birden fazlaysa virgülle ayırın; biri dolunca diğerine geçer)</small><input type="password" id="aiKey" autocomplete="off" spellcheck="false" placeholder="AIza…"></label>
+        <div class="field" id="aiKeys"><span>Google AI Studio anahtarları <small>(isteğe bağlı yedekler: biri dolunca sıradakine geçer)</small></span>
+          <input type="password" id="aiKey" class="aiK" autocomplete="off" spellcheck="false" placeholder="1. anahtar (AIza…)">
+          <input type="password" class="aiK" autocomplete="off" spellcheck="false" placeholder="2. anahtar (isteğe bağlı)" hidden>
+          <input type="password" class="aiK" autocomplete="off" spellcheck="false" placeholder="3. anahtar (isteğe bağlı)" hidden>
+          <input type="password" class="aiK" autocomplete="off" spellcheck="false" placeholder="4. anahtar (isteğe bağlı)" hidden>
+          <button class="btn" type="button" id="aiKeyAdd" style="align-self:flex-start">+ Yedek anahtar ekle</button></div>
         <label class="field">Model (boş bırakın: en yeni “flash” otomatik)<input type="text" id="aiMod" autocomplete="off" spellcheck="false" placeholder="otomatik"></label>
       </div>
       <div class="actions"><button class="btn primary" type="button" id="aiGo" disabled>Aktar</button><button class="btn" type="button" id="aiStop" hidden>Durdur</button></div>

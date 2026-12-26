@@ -1,0 +1,1 @@
+- [2026-12-26.9] yeni taban sürüm: 2026-12-26.8 + Yapay zeka anahtarları ayrı kutularda

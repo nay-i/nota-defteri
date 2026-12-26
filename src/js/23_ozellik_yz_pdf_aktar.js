@@ -9,8 +9,14 @@
     function ls(k,v){try{if(v===undefined)return localStorage.getItem(k)||"";if(v)localStorage.setItem(k,v);else localStorage.removeItem(k);}catch(e){}return "";}
     function say(t){$("aiMsg").textContent=t;}
     function logl(t){var l=$("aiLog");l.textContent+=(l.textContent?"\n":"")+t;l.scrollTop=l.scrollHeight;}
-    $("aiKey").value=ls(KEY);$("aiMod").value=ls(MODK);
-    $("aiKey").addEventListener("change",function(){ls(KEY,$("aiKey").value.trim());});
+    var KI=[].slice.call(document.querySelectorAll("#aiKeys .aiK"));
+    function keyVals(){return KI.map(function(i){return i.value.trim();}).filter(Boolean);}
+    function keyShow(){var n=0;KI.forEach(function(i,k){if(i.value.trim())n=k;});KI.forEach(function(i,k){i.hidden=k>0&&k>n+(KI[n].value.trim()?0:0)&&!i._open&&k>n;});
+      $("aiKeyAdd").hidden=KI.every(function(i){return !i.hidden;});}
+    (ls(KEY)||"").split(/[\s,;]+/).filter(Boolean).slice(0,KI.length).forEach(function(v,k){KI[k].value=v;});
+    $("aiMod").value=ls(MODK);keyShow();
+    KI.forEach(function(i){i.addEventListener("change",function(){ls(KEY,keyVals().join(","));keyShow();});});
+    $("aiKeyAdd").addEventListener("click",function(){var h=KI.filter(function(i){return i.hidden;})[0];if(h){h.hidden=false;h._open=1;h.focus();}$("aiKeyAdd").hidden=KI.every(function(i){return !i.hidden;});});
     $("aiMod").addEventListener("change",function(){ls(MODK,$("aiMod").value.trim());});
 
     function loadScript(src){return new Promise(function(ok,no){var s=document.createElement("script");s.src=src;s.onload=ok;s.onerror=function(){no(new Error("Kütüphane yüklenemedi: "+src));};document.head.appendChild(s);});}
@@ -180,7 +186,7 @@
     $("aiStop").addEventListener("click",function(){cancel=true;say("Durduruluyor…");});
     $("aiGo").addEventListener("click",function(){
       if(running)return;
-      var ak=$("aiKey").value.trim(),from=Math.max(1,+$("aiFrom").value||1),to=+$("aiTo").value||1,total,out=[],ctx="",model;
+      var ak=keyVals().join(","),from=Math.max(1,+$("aiFrom").value||1),to=+$("aiTo").value||1,total,out=[],ctx="",model;
       KEYS=ak.split(/[\s,;]+/).filter(function(x){return x.length>20;});if(ki>=KEYS.length)ki=0;
       if(!KEYS.length){say("Önce Google AI Studio anahtarınızı yazın (aşağıdaki adımlara bakın).");return;}
       ls(KEY,ak);
