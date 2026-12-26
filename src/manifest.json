@@ -8,6 +8,7 @@
  "src/css/06_ozellik_giris.css",
  "src/css/07_ozellik_oyun.css",
  "src/css/08_ozellik_soz_duzenleyici.css",
+ "src/css/09_ozellik_sinif.css",
  "src/html/10_ust_cubuk.html",
  "src/html/20_gorunum_yazim.html",
  "src/html/21_gorunum_kutuphane.html",
@@ -19,6 +20,7 @@
  "src/html/27_gorunum_egzersiz.html",
  "src/html/28_giris_penceresi.html",
  "src/html/29_gorunum_oyun.html",
+ "src/html/30_gorunum_sinif.html",
  "src/html/90_alt_ve_betik_baslangici.html",
  "src/js/01_names_NS.js",
  "src/js/02_ellP_draw.js",
@@ -45,5 +47,6 @@
  "src/js/23_ozellik_yz_pdf_aktar.js",
  "src/js/24_ozellik_pwa.js",
  "src/js/20_oyun.js",
+ "src/js/25_ozellik_sinif_odev.js",
  "src/html/99_son.html"
 ]

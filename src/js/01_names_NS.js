@@ -1,5 +1,5 @@
   window.ND_SURUM="{{SURUM}}";
-  var names=["yazim","kutuphane","makam","usul","dersler","notadersleri","makamdersleri","hoca","akort","egzersiz","oyun"];
+  var names=["yazim","kutuphane","makam","usul","dersler","notadersleri","makamdersleri","hoca","akort","egzersiz","oyun","sinif"];
   function navKey(h){return (h==="notadersleri"||h==="makamdersleri")?"dersler":h;}
   function show(){
     var h=(location.hash||"").replace("#","");

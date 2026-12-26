@@ -1,0 +1,1 @@
+- [2026-12-26.5] yeni taban sürüm: 2026-12-26.4 + Sınıf, ödev, teslim ve bağlantıyla paylaşım (Supabase); sql/03_sinif_odev_paylasim.sql

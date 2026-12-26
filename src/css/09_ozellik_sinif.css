@@ -1,0 +1,18 @@
+/* ==[ÖZELLİK: sınıf · ödev · paylaşım]== */
+#snRoot .panel{margin-bottom:14px}
+#snRoot .field{display:flex;flex-direction:column;gap:4px;margin:10px 0}
+#snRoot .field input,#snRoot .field select,#snRoot .field textarea{width:100%;font:inherit}
+#snRoot .field textarea{min-height:64px;resize:vertical}
+.snr{display:flex;gap:10px;align-items:center;justify-content:space-between;padding:9px 0;border-bottom:1px solid var(--line)}
+.snr:last-child{border-bottom:0}
+.snt{min-width:0;flex:1}.snt b{display:block;overflow-wrap:anywhere}
+.snt small{display:block;color:var(--muted);font-size:13px;overflow-wrap:anywhere}
+.sna{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
+.snk{font:700 34px/1.1 var(--sans);letter-spacing:.16em;color:var(--accent);margin:2px 0 6px}
+.snc{display:inline-block;font-size:12px;font-weight:600;padding:2px 8px;border-radius:99px;background:var(--soft);color:var(--ink)}
+.snc.tamam{background:var(--accent);color:#fff}.snc.duzeltme{background:#B3261E;color:#fff}
+.snb{background:var(--soft);border-radius:10px;padding:10px 12px;margin:8px 0}
+.sng{margin:6px 0 0;padding:8px 10px;border-left:3px solid var(--accent);background:var(--soft);border-radius:4px;white-space:pre-wrap;overflow-wrap:anywhere}
+.snlink{width:100%;font:13px var(--mono,monospace)}
+#snRoot .back{margin-bottom:10px}
+/* ==[/ÖZELLİK: sınıf · ödev · paylaşım]== */
