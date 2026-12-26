@@ -9,6 +9,7 @@
  "src/css/07_ozellik_oyun.css",
  "src/css/08_ozellik_soz_duzenleyici.css",
  "src/css/09_ozellik_sinif.css",
+ "src/css/10_ozellik_sag_tik.css",
  "src/html/10_ust_cubuk.html",
  "src/html/20_gorunum_yazim.html",
  "src/html/21_gorunum_kutuphane.html",
@@ -48,5 +49,6 @@
  "src/js/24_ozellik_pwa.js",
  "src/js/20_oyun.js",
  "src/js/25_ozellik_sinif_odev.js",
+ "src/js/26_ozellik_sag_tik.js",
  "src/html/99_son.html"
 ]

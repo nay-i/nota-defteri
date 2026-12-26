@@ -1,0 +1,9 @@
+/* ==[ÖZELLİK: sağ tık menüsü]== */
+.ctxm{position:fixed;z-index:60;min-width:230px;max-width:90vw;background:var(--bg,#fff);color:var(--ink,#222);border:1px solid var(--line,#ccc);border-radius:10px;box-shadow:0 8px 28px rgba(0,0,0,.22);padding:5px}
+.ctxi{display:flex;width:100%;justify-content:space-between;gap:18px;align-items:center;text-align:left;background:none;border:0;border-radius:6px;padding:7px 10px;font:inherit;color:inherit;cursor:pointer}
+.ctxi:hover,.ctxi:focus{background:var(--soft,#eee);outline:0}
+.ctxi.off{opacity:.4;cursor:default}
+.ctxi kbd{font:12px var(--sans);color:var(--muted,#777)}
+.ctxs{height:1px;background:var(--line,#ddd);margin:4px 2px}
+.ctxh{font-size:12px;color:var(--muted,#777);padding:4px 10px}
+/* ==[/ÖZELLİK: sağ tık menüsü]== */
