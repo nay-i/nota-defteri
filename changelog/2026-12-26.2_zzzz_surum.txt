@@ -1,0 +1,1 @@
+- [2026-12-26.2] yeni taban sürüm: 2026-12-26.1 + Yazım: alt tuş paneli küçüldü (perde adı düğmesi süre satırına 'Ad' olarak taşındı); çalarken çalan satırın altındaki yeni satır da görünür kalır

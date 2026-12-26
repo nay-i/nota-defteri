@@ -100,7 +100,12 @@
     try{
       var r=ed.getBoundingClientRect(),k=r.height/ed.viewBox.baseVal.height,y=r.top+(p.r*ROW+Y0)*k,
           top=(tbar?tbar.getBoundingClientRect().bottom:60)+12,bot=window.innerHeight-(kbdEl?kbdEl.offsetHeight:0)-12,dy=0,wrap=ed.parentNode,cx=p.x*(r.width/720);
-      if(y>bot-ROW*k*0.3)dy=y-(bot-ROW*k*0.3);else if(y-70*k<top)dy=y-70*k-top;
+      /* çalan satırın bir altındaki satır da (varsa) dock’un üstünde görünsün; ama çalan satır da ekrandan çıkmasın */
+      var nx=Math.min(p.r+1,(LAY&&LAY.rows?LAY.rows:p.r+1)-1),yn=r.top+(nx*ROW+Y0+34)*k;
+      if(yn>bot)dy=yn-bot;
+      if(dy>0&&y-70*k-dy<top)dy=Math.max(0,y-70*k-top);
+      if(y>bot-ROW*k*0.3&&!dy)dy=y-(bot-ROW*k*0.3);
+      if(!dy&&y-70*k<top)dy=y-70*k-top;
       if(dy)window.scrollBy({top:dy,behavior:"smooth"});
       if(wrap&&wrap.scrollWidth>wrap.clientWidth){
         if(cx>wrap.scrollLeft+wrap.clientWidth-60)wrap.scrollLeft=cx-wrap.clientWidth*0.4;
