@@ -97,8 +97,8 @@
       var tw=el("label","field",""),tsel=document.createElement("select");tw.appendChild(el("span","","Ödev türü"));
       Object.keys(TUR).forEach(function(k){var op=document.createElement("option");op.value=k;op.textContent=TUR[k];tsel.appendChild(op);});tw.appendChild(tsel);host.appendChild(tw);
       tsel.value=draft.tur||"eser";
-      var uw=el("label","field",""),us=document.createElement("select");uw.appendChild(el("span","","Usul"));optNames(usl).forEach(function(n){var op=document.createElement("option");op.value=n;op.textContent=n;us.appendChild(op);});uw.appendChild(us);host.appendChild(uw);us.value=usl.value;
-      var mw=el("label","field",""),ms=document.createElement("select");mw.appendChild(el("span","","Makam"));optNames(mkm).forEach(function(n){var op=document.createElement("option");op.value=n;op.textContent=n;ms.appendChild(op);});mw.appendChild(ms);host.appendChild(mw);
+      var uw=el("label","field",""),us=document.createElement("select");uw.appendChild(el("span","","Usul"));optNames(usl).forEach(function(n){var op=document.createElement("option");op.value=n;op.textContent=n;us.appendChild(op);});uw.appendChild(us);host.appendChild(uw);us.value=usl.value;if(draft.tur==="usul"&&draft.ayar&&optNames(us).indexOf(draft.ayar)>=0)us.value=draft.ayar;
+      var mw=el("label","field",""),ms=document.createElement("select");mw.appendChild(el("span","","Makam"));optNames(mkm).forEach(function(n){var op=document.createElement("option");op.value=n;op.textContent=n;ms.appendChild(op);});mw.appendChild(ms);host.appendChild(mw);if(draft.tur==="makam"&&draft.ayar&&optNames(ms).indexOf(draft.ayar)>=0)ms.value=draft.ayar;
       var ib=field(host,"Başlık","text",{maxlength:"100",autocomplete:"off"},draft.baslik||""),ic=field(host,"Açıklama (isteğe bağlı)","area",{maxlength:"2000"}),d2=field(host,"Son tarih (isteğe bağlı)","date");
       var cw2=el("label","field",""),cb=document.createElement("input"),cl=el("span","","");cb.type="checkbox";cb.style.width="auto";cw2.appendChild(cb);cw2.appendChild(cl);host.appendChild(cw2);
       function sync(){var t=tsel.value;uw.hidden=t!=="usul";mw.hidden=t!=="makam";cw2.hidden=t==="egzersiz";
@@ -124,7 +124,7 @@
       }).catch(function(e){say(err(e));});
     }
     var draftOdev=null;
-    window.__ndOdevVer=function(s,baslik,tur){draftOdev={eser:s,baslik:baslik,tur:tur||"eser"};view={t:"yeni"};if(location.hash==="#sinif")render();else location.hash="#sinif";};
+    window.__ndOdevVer=function(s,baslik,tur,ayar){draftOdev={eser:s,baslik:baslik,tur:tur||"eser",ayar:ayar};view={t:"yeni"};if(location.hash==="#sinif")render();else location.hash="#sinif";};
 
     /* ---------- ana ekran ---------- */
     function render(){
@@ -290,6 +290,9 @@
       });
     }
 
+    function hocaBtn(){var u=uid();if(!u)return;getRol(u).then(function(r){if(r!=="hoca")return;window.__ndHocaOk=true;
+      document.querySelectorAll(".odevB").forEach(function(b){b.hidden=false;});}).catch(function(){});}
+    window.addEventListener("hashchange",hocaBtn);setTimeout(hocaBtn,1500);
     window.addEventListener("hashchange",function(){if(location.hash==="#sinif")render();});
     if(location.hash==="#sinif")setTimeout(render,0);
   })();

@@ -275,7 +275,10 @@
       tx.appendChild(el("p","",ST[m.st]));
       var b=el("button","btn primary","Yazımda kullan");b.type="button";
       b.addEventListener("click",function(){mkm.value=i;mkm.dispatchEvent(new Event("change"));location.hash="yazim";});
-      bt.appendChild(b);it.appendChild(tx);it.appendChild(bt);box.appendChild(it);
+      bt.appendChild(b);
+      var ob=el("button","btn odevB","Ödev olarak ver");ob.type="button";ob.hidden=!window.__ndHocaOk;
+      ob.addEventListener("click",function(){if(window.__ndOdevVer)window.__ndOdevVer(null,"Makam: "+m.name,"makam",m.name);});
+      bt.appendChild(ob);it.appendChild(tx);it.appendChild(bt);box.appendChild(it);
     });
   }
   function renderLib(){

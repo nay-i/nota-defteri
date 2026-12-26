@@ -104,6 +104,7 @@
   });
   $u("usVdel").addEventListener("click",function(){var l=USV[UL[usI].name];if(!l||usK<=usVdN())return;l.splice(usK-1-usVdN(),1);usVSave();usK=0;usDetail();});
   function usShow(i){usStop();usI=i;usK=0;usM=UL[i].m;edReset();$u("usListView").hidden=true;$u("usDetail").hidden=false;usDetail();window.scrollTo(0,0);}
+  $u("usOdevB").addEventListener("click",function(){var n=UL[usI]&&UL[usI].name;if(n&&window.__ndOdevVer)window.__ndOdevVer(null,"Usul: "+n,"usul",n);});
   function usBack(){if(usEd){usCancel();return;}usStop();$u("usDetail").hidden=true;$u("usListView").hidden=false;}
   var usEd=null;
   function usSelSync(){

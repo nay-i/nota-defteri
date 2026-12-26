@@ -1,0 +1,1 @@
+- [2026-12-26.7] yeni taban sürüm: 2026-12-26.6 + Kütüphane sadeleştirildi; Usul ve Makam sekmelerinden Ödev olarak ver
