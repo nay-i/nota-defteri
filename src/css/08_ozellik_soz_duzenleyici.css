@@ -15,3 +15,8 @@
 .ailog:empty{display:none}
 .aihow{margin:8px 0 8px 18px;padding:0;font-size:13px}
 /* ==[/ÖZELLİK: YZ PDF aktar]== */
+
+.aibar{height:6px;background:var(--soft);border-radius:99px;overflow:hidden;margin:8px 0 2px}
+.aibar i{display:block;height:100%;width:30%;background:var(--accent);border-radius:99px;animation:aibar 1.3s ease-in-out infinite}
+@keyframes aibar{0%{transform:translateX(-100%)}100%{transform:translateX(340%)}}
+@media (prefers-reduced-motion:reduce){.aibar i{animation:none;width:100%;opacity:.5}}

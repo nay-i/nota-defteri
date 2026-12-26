@@ -92,19 +92,41 @@
       });
     }
     function wait(ms){return new Promise(function(r){setTimeout(r,ms);});}
+    var noThink=false,PR={base:"",t0:0,n:0,tm:0};
+    function prShow(){var e=Math.floor((Date.now()-PR.t0)/1000),m=Math.floor(e/60),sec=e%60;
+      $("aiMsg").textContent=PR.base+(PR.n?" · "+PR.n+" nota alındı":"")+" · "+m+":"+(sec<10?"0":"")+sec;}
+    function prStart(t){PR.base=t;PR.n=0;PR.t0=Date.now();prShow();$("aiBar").hidden=false;if(!PR.tm)PR.tm=setInterval(prShow,1000);}
+    function prBase(t){PR.base=t;PR.n=0;PR.t0=Date.now();prShow();}
+    function prStop(){clearInterval(PR.tm);PR.tm=0;$("aiBar").hidden=true;}
+    function stream(path,body){
+      return fetch(API+path,{method:"POST",headers:{"Content-Type":"application/json"},body:body}).then(function(r){
+        if(!r.ok)return r.text().then(function(t){var j=null;try{j=JSON.parse(t);}catch(e){}var er=new Error((j&&j.error&&j.error.message)||t.slice(0,200));er.status=r.status;throw er;});
+        var acc="",raw="",buf="",fin="";
+        function eat(ch){raw+=ch;buf+=ch;var ls=buf.split("\n");buf=ls.pop();ls.forEach(function(l){if(l.indexOf("data:")!==0)return;var d=l.slice(5).trim();if(!d)return;
+          try{var j=JSON.parse(d),c=j.candidates&&j.candidates[0];if(c&&c.content&&c.content.parts)c.content.parts.forEach(function(p){acc+=p.text||"";});if(c&&c.finishReason)fin=c.finishReason;}catch(e){}});
+          PR.n=(acc.match(/"d":/g)||[]).length;}
+        function done(){if(!acc){try{var j=JSON.parse(raw),c=j.candidates&&j.candidates[0];if(c&&c.content&&c.content.parts)acc=c.content.parts.map(function(p){return p.text||"";}).join("");if(c&&c.finishReason)fin=c.finishReason;}catch(e){}}
+          return {text:acc,fin:fin};}
+        if(!r.body||!r.body.getReader)return r.text().then(function(t){eat(t+"\n");return done();});
+        var rd=r.body.getReader(),dec=new TextDecoder();
+        return (function pump(){return rd.read().then(function(x){if(x.done){eat(dec.decode()+"\n");return done();}eat(dec.decode(x.value,{stream:true}));return pump();});})();
+      });
+    }
     function gen(key,model,parts,tries){
-      return api("models/"+model+":generateContent?key="+encodeURIComponent(key),{method:"POST",headers:{"Content-Type":"application/json"},
-        body:JSON.stringify({contents:[{role:"user",parts:parts}],generationConfig:{temperature:0.1,responseMimeType:"application/json",responseSchema:SCHEMA,maxOutputTokens:30000}})})
-      .then(function(j){
-        var c=j.candidates&&j.candidates[0],t=c&&c.content&&c.content.parts&&c.content.parts.map(function(p){return p.text||"";}).join("");
-        if(!t)throw new Error("Boş yanıt"+(c&&c.finishReason?" ("+c.finishReason+")":""));
+      var gc={temperature:0.1,responseMimeType:"application/json",responseSchema:SCHEMA,maxOutputTokens:30000};
+      if(!noThink)gc.thinkingConfig={thinkingBudget:2048};
+      return stream("models/"+model+":streamGenerateContent?alt=sse&key="+encodeURIComponent(key),JSON.stringify({contents:[{role:"user",parts:parts}],generationConfig:gc}))
+      .catch(function(e){if(e.status===400&&/think/i.test(String(e.message))&&!noThink){noThink=true;return gen(key,model,parts,tries);}throw e;})
+      .then(function(res){
+        var t=res.text;
+        if(!t)throw new Error("Boş yanıt"+(res.fin?" ("+res.fin+")":""));
         try{return JSON.parse(t);}catch(e){
           /* yarım kalan JSON: son tam notaya kadar kurtar */
           var k=t.lastIndexOf("},");if(k>0){try{return JSON.parse(t.slice(0,k+1)+"]}");}catch(e2){}}
           throw new Error("Yanıt okunamadı");
         }
       }).catch(function(e){
-        if((e.status===429||e.status===503)&&tries>0){logl("Yoğunluk/kota sınırı; 25 sn bekleniyor…");return wait(25000).then(function(){return gen(key,model,parts,tries-1);});}
+        if((e.status===429||e.status===503)&&tries>0){logl("Yoğunluk/kota sınırı; 25 sn bekleniyor…");prBase("Kota/yoğunluk nedeniyle bekleniyor");return wait(25000).then(function(){return gen(key,model,parts,tries-1);});}
         throw e;
       });
     }
@@ -193,16 +215,16 @@
       if(!pdfDoc&&!imgFile){say("Önce PDF ya da resim seçin.");return;}
       total=imgFile?1:pdfDoc.numPages;to=Math.min(to,total);if(from>to){say("Sayfa aralığı geçersiz.");return;}
       if(notes.length&&!confirm("Yazım sayfasındaki mevcut notaların yerine aktarılan eser konacak. Devam edilsin mi? (Geri al ile döner)"))return;
-      running=true;cancel=false;$("aiGo").disabled=true;$("aiStop").hidden=false;$("aiLog").textContent="";
+      running=true;cancel=false;prStart("Başlıyor");$("aiGo").disabled=true;$("aiStop").hidden=false;$("aiLog").textContent="";
       pickModel(KEYS[ki]).then(function(m){
         model=m;logl("Model: "+model);
         var seq=Promise.resolve(),pg,aiM=0;
         for(pg=from;pg<=to;pg++)(function(pn){
           seq=seq.then(function(){
             if(cancel)throw new Error("İptal edildi");
-            say("Sayfa "+pn+"/"+to+" hazırlanıyor…");
+            prBase("Sayfa "+pn+"/"+to+" hazırlanıyor");
             return pageData(pn).then(function(d){
-              say("Sayfa "+pn+"/"+to+" yapay zekâya gönderildi (birkaç on saniye sürebilir)…");
+              prBase("Sayfa "+pn+"/"+to+" · yapay zekâ okuyor (ilk notalar 10-60 sn içinde gelir)");
               var parts=[{text:prompt(pn,total,ctx,d.text)},{inlineData:{mimeType:d.mime,data:d.b64}}];
               return genK(model,parts,3).then(function(j){
                 var M=aiM||metOf(j),bad=M?badBars(j,M):[];
@@ -233,14 +255,14 @@
         if(rp.key){key=rp.key.slice();syncKar();commit();}
         curSrc="PDF/resimden yapay zekâ ile aktarıldı (kontrol edin)";curGt=rp.gt||"";save();
         var ln=rp.notes.filter(function(o){return o.w;}).length;
-        say("Bitti: "+msg+" · "+ln+" hece · "+rp.flag+" yer sarı işaretli (emin olunamayan). Yazım sayfasında kırmızı ölçü çizgileri süre hatası gösterir; ▶/◀ ile sözü kaydırabilir, notaları düzeltebilirsiniz.");
+        prStop();say("Bitti: "+msg+" · "+ln+" hece · "+rp.flag+" yer sarı işaretli (emin olunamayan). Yazım sayfasında kırmızı ölçü çizgileri süre hatası gösterir; ▶/◀ ile sözü kaydırabilir, notaları düzeltebilirsiniz.");
       }).catch(function(e){
         var m=e&&e.message||String(e);
         if(e&&e.status===400&&/API key/i.test(m))m="Anahtar geçersiz görünüyor (AI Studio’dan yeniden alın).";
         else if(e&&e.status===404)m="Model bulunamadı: “Model” kutusunu boşaltıp yeniden deneyin.";
         else if(e&&e.status===429)m=KEYS.length>1?"Tüm anahtarların ücretsiz kotası doldu; biraz bekleyin ya da yarın deneyin.":"Ücretsiz kota doldu; biraz bekleyin, yeni bir anahtar ekleyin (virgülle ayırarak) ya da yarın deneyin.";
-        say("Aktarılamadı: "+m);
-      }).then(function(){running=false;$("aiGo").disabled=false;$("aiStop").hidden=true;});
+        prStop();say("Aktarılamadı: "+m);
+      }).then(function(){running=false;prStop();$("aiGo").disabled=false;$("aiStop").hidden=true;});
     });
   })();
   /* ==[/ÖZELLİK: yapay zekâ ile PDF aktarma]== */
