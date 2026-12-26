@@ -20,7 +20,15 @@
     return out;
   }
   function lyrTargets(){var a=[],i;for(i=0;i<notes.length;i++)if(notes[i].r!==1&&!(i>0&&tied(i-1)))a.push(i);return a;}
-  function lyrText(o){return o.w?o.w+(o.wh?"-":""):"";}
+  /* Kıtalar: 1. kıta o.w/o.wh, 2. kıta o.w2/o.wh2, 3. kıta o.w3/o.wh3 */
+  function lyrV(){var s=document.getElementById("lyrVs");return s?(+s.value||1):1;}
+  function lyW(o,v){return v===1?o.w:o["w"+v];}
+  function lyH(o,v){return v===1?o.wh:o["wh"+v];}
+  function lyDel(o,v){if(v===1){delete o.w;delete o.wh;}else{delete o["w"+v];delete o["wh"+v];}}
+  function lySet(o,v,w,h){lyDel(o,v);if(!w)return;if(v===1){o.w=w;if(h)o.wh=1;}else{o["w"+v]=w;if(h)o["wh"+v]=1;}}
+  function lyCopy(a,b,v){lyDel(a,v);if(lyW(b,v))lySet(a,v,lyW(b,v),lyH(b,v));}
+  function lyMaxV(){var m=1,i,o;for(i=0;i<notes.length;i++){o=notes[i];if(o.w3){return 3;}if(o.w2)m=2;}return m;}
+  function lyrText(o){var v=lyrV(),w=lyW(o,v);return w?w+(lyH(o,v)?"-":""):"";}
   function lyrRefresh(){var b=document.getElementById("lyrBox");if(b&&b.open)lyrRender();}
   var lyrBusy=false;
   function lyrRender(){
@@ -31,14 +39,17 @@
     if(!tg.length){box.textContent="Henüz nota yok.";return;}
     tg.forEach(function(ix,q){
       var o=notes[ix],d=document.createElement("div"),inp=document.createElement("input"),l=document.createElement("button"),r=document.createElement("button"),nm=document.createElement("span");
-      d.className="lchip"+(o.w?"":" empty")+(insAt===ix?" cur":"");
+      d.className="lchip"+(lyW(o,lyrV())?"":" empty")+(insAt===ix?" cur":"");
       nm.className="lcn";nm.textContent=(q+1)+" · "+NM[((o.n%7)+7)%7];
       inp.type="text";inp.value=lyrText(o);inp.maxLength=26;inp.setAttribute("aria-label",(q+1)+". nota sözü");inp.autocomplete="off";
-      inp.addEventListener("focus",function(){insAt=ix;});
+      inp.addEventListener("focus",function(){
+        insAt=ix;
+        try{draw();if(LAY&&LAY.pos[ix])plFollow(LAY.pos[ix]);}catch(e){}
+      });
       inp.addEventListener("change",function(){
         var t=inp.value.trim(),wh=/-$/.test(t);t=t.replace(/-+$/,"").slice(0,24);
         pushHist();
-        if(t){notes[ix].w=t;if(wh)notes[ix].wh=1;else delete notes[ix].wh;}else{delete notes[ix].w;delete notes[ix].wh;}
+        lySet(notes[ix],lyrV(),t,wh);
         lyrBusy=true;commit();lyrBusy=false;lyrRender();
       });
       l.type="button";l.className="lsh";l.textContent="◀";l.title="Bu notadan itibaren sözü bir nota sola kaydır (bu notanın hecesi silinir)";l.setAttribute("aria-label","Sözü sola kaydır");
@@ -51,18 +62,19 @@
     });
   }
   function lyrShift(q,dir){
-    var tg=lyrTargets(),i,a,b,lost=false,M=document.getElementById("lyrM");
+    var tg=lyrTargets(),i,v=lyrV(),lost=false,M=document.getElementById("lyrM");
     pushHist();
     if(dir>0){
-      if(notes[tg[tg.length-1]].w)lost=true;
-      for(i=tg.length-1;i>q;i--){a=notes[tg[i]];b=notes[tg[i-1]];delete a.w;delete a.wh;if(b.w){a.w=b.w;if(b.wh)a.wh=1;}}
-      delete notes[tg[q]].w;delete notes[tg[q]].wh;
+      if(lyW(notes[tg[tg.length-1]],v))lost=true;
+      for(i=tg.length-1;i>q;i--)lyCopy(notes[tg[i]],notes[tg[i-1]],v);
+      lyDel(notes[tg[q]],v);
     }else{
-      for(i=q;i<tg.length-1;i++){a=notes[tg[i]];b=notes[tg[i+1]];delete a.w;delete a.wh;if(b.w){a.w=b.w;if(b.wh)a.wh=1;}}
-      delete notes[tg[tg.length-1]].w;delete notes[tg[tg.length-1]].wh;
+      for(i=q;i<tg.length-1;i++)lyCopy(notes[tg[i]],notes[tg[i+1]],v);
+      lyDel(notes[tg[tg.length-1]],v);
     }
     commit();lyrRender();
     if(M)M.textContent=dir>0?("Söz "+(q+1)+". notadan itibaren sağa kaydı."+(lost?" Son hece notalara sığmadığı için silindi (Geri al ile döner).":"")):("Söz "+(q+1)+". notadan itibaren sola kaydı; "+(q+1)+". notanın hecesi silindi (Geri al ile döner).");
   }
+  (function(){var s=document.getElementById("lyrVs");if(s)s.addEventListener("change",function(){var T=document.getElementById("lyrT");lyrRender();var g=document.getElementById("lyrGet");if(g)g.click();});})();
   (function(){var b=document.getElementById("lyrBox");if(b)b.addEventListener("toggle",function(){if(b.open)lyrRender();});})();
   /* ==[/ÖZELLİK: söz düzenleyici]== */

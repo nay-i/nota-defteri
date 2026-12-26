@@ -227,6 +227,7 @@
     if(o.t!==undefined&&o.t!==0&&o.t!==1)return false;
     if(o.w!==undefined&&(typeof o.w!=="string"||o.w.length>24))return false;
     if(o.wh!==undefined&&o.wh!==0&&o.wh!==1)return false;
+    if((o.w2!==undefined&&(typeof o.w2!=="string"||o.w2.length>24))||(o.w3!==undefined&&(typeof o.w3!=="string"||o.w3.length>24)))return false;
     var fk=["sg","fn","dc","ds","fe"],fi;
     for(fi=0;fi<fk.length;fi++)if(o[fk[fi]]!==undefined&&o[fk[fi]]!==0&&o[fk[fi]]!==1)return false;
     if(o.bl!==undefined&&o.bl!==0&&o.bl!==1&&o.bl!==2)return false;

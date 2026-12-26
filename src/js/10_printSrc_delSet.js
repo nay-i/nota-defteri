@@ -12,9 +12,10 @@
       });
       if(from>0)tg=tg.filter(function(q){return q>=from;});
       pushHist();
-      notes.forEach(function(o,q){if(q>=from){delete o.w;delete o.wh;}});
+      var V=lyrV();
+      notes.forEach(function(o,q){if(q>=from)lyDel(o,V);});
       for(i=0;i<syl.length&&k<tg.length;i++,k++){
-        if(syl[i]){notes[tg[k]].w=syl[i].w;if(syl[i].wh)notes[tg[k]].wh=1;}
+        if(syl[i])lySet(notes[tg[k]],V,syl[i].w,syl[i].wh);
       }
       extra=Math.max(0,syl.length-tg.length);
       commit();lyrRender();
@@ -22,14 +23,16 @@
     });
     document.getElementById("lyrGet").addEventListener("click",function(){
       var out=[],tg=targets(),last=-1;
-      tg.forEach(function(i,ix){var o=notes[i];if(o.w)last=ix;});
-      tg.forEach(function(i,ix){var o=notes[i];if(ix>last)return;out.push(o.w?o.w+(o.wh?"-":""):"_");});
+      var V=lyrV();
+      tg.forEach(function(i,ix){var o=notes[i];if(lyW(o,V))last=ix;});
+      tg.forEach(function(i,ix){var o=notes[i];if(ix>last)return;out.push(lyW(o,V)?lyW(o,V)+(lyH(o,V)?"-":""):"_");});
       T.value=out.join(" ").replace(/- /g,"-");
       M.textContent=last<0?"Notalarda söz yok.":"Sözler notalardan alındı.";
     });
     document.getElementById("lyrClr").addEventListener("click",function(){
-      if(!notes.some(function(o){return o.w;})){M.textContent="Silinecek söz yok.";return;}
-      pushHist();notes.forEach(function(o){delete o.w;delete o.wh;});commit();T.value="";M.textContent="Sözler silindi. Geri al ile geri getirebilirsiniz.";
+      var V=lyrV();
+      if(!notes.some(function(o){return lyW(o,V);})){M.textContent="Silinecek söz yok.";return;}
+      pushHist();notes.forEach(function(o){lyDel(o,V);});commit();T.value="";lyrRender();M.textContent=V+". kıtanın sözleri silindi. Geri al ile geri getirebilirsiniz.";
     });
   })();
   var printSrc=null,printPages=[];

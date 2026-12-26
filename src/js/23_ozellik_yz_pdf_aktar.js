@@ -53,7 +53,7 @@
       keySig:{type:"ARRAY",items:{type:"OBJECT",properties:{s:{type:"STRING"},a:{type:"INTEGER"}},required:["s","a"]}},
       notes:{type:"ARRAY",items:{type:"OBJECT",properties:{
         s:{type:"STRING"},o:{type:"INTEGER"},a:{type:"INTEGER",nullable:true},d:{type:"STRING"},dot:{type:"INTEGER"},
-        tie:{type:"BOOLEAN"},w:{type:"STRING",nullable:true},bar:{type:"BOOLEAN"},q:{type:"BOOLEAN"}},required:["s","d"]}}
+        tie:{type:"BOOLEAN"},w:{type:"STRING",nullable:true},w2:{type:"STRING",nullable:true},w3:{type:"STRING",nullable:true},bar:{type:"BOOLEAN"},q:{type:"BOOLEAN"}},required:["s","d"]}}
     },required:["notes"]};
 
     function prompt(page,total,ctx,hint){
@@ -65,7 +65,7 @@
       "- d = süre, bütünün kesri olarak: \"1\", \"1/2\", \"1/4\", \"1/8\", \"1/16\", \"1/32\". dot = noktalı ise 1 (çift nokta 2), yoksa 0. Ölçü toplamları usule uymalı; uymuyorsa süreleri yeniden kontrol et.\n"+
       "- tie = bu nota bir sonrakine bağ (ligatür) ile bağlıysa true.\n"+
       "- bar = bu notadan SONRA ölçü çizgisi varsa true.\n"+
-      "- w = notanın ALTINDA yazılı güfte hecesi, tam o notaya hizalı. Sözcük sonraki notada devam ediyorsa hecenin sonuna \"-\" koy. Altında hece yoksa (uzatma/bağ) w=null. SADECE birinci kıta/dize altındaki sözü al. Türkçe harfleri (ç ğ ı ö ş ü â î û) doğru yaz.\n"+
+      "- w = notanın ALTINDA yazılı güfte hecesi, tam o notaya hizalı. Sözcük sonraki notada devam ediyorsa hecenin sonuna \"-\" koy. Altında hece yoksa (uzatma/bağ) w=null. Birinci kıtanın hecesi w alanına, notanın altında ikinci satır halinde yazılı ikinci kıta varsa w2, üçüncü varsa w3 alanına (aynı hizalama ve tire kuralıyla) yazılır; kıta yoksa null. Türkçe harfleri (ç ğ ı ö ş ü â î û) doğru yaz.\n"+
       "- q = o notadan emin değilsen true.\n"+
       "- Üst bilgi (sadece ilk sayfada varsa): title, composer (beste), lyricist (güfte), form, makam, usul (adı), timeNum/timeDen (ölçü sayısı, ör. 9/8).\n"+
       "- Süslemeleri, tempo/dinamik yazılarını, akor işaretlerini, ikinci ses ve alt portelerini yok say. Tekrar işaretlerini açma, yazıldığı gibi oku.\n"+
@@ -135,7 +135,9 @@
           dc.l.forEach(function(z,zi){
             var o={n:n,k:k,d:z.d};if(z.p)o.p=1;if(fl)o.s=1;
             if(zi<dc.l.length-1||x.tie)o.t=1;
-            if(zi===0&&x.w){o.w=String(x.w).replace(/-+$/,"").slice(0,24);if(/-$/.test(String(x.w)))o.wh=1;}
+            if(zi===0)[["w","wh",x.w],["w2","wh2",x.w2],["w3","wh3",x.w3]].forEach(function(f){
+              if(f[2]){o[f[0]]=String(f[2]).replace(/-+$/,"").slice(0,24);if(/-$/.test(String(f[2])))o[f[1]]=1;}
+            });
             res.push(o);
           });
         }

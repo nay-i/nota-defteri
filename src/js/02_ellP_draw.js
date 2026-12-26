@@ -164,6 +164,7 @@
   }
   function draw(){
     var ks=[],j,r,i;
+    ROW=170+16*(lyMaxV()-1);
     if(typeof lyrRefresh==="function")setTimeout(lyrRefresh,0);
     cleanTies();
     for(j=0;j<7;j++)if(key[j])ks.push(j);
@@ -261,16 +262,28 @@
       }
     });
     (function(){
-      var ex=function(t){return String(t).replace(/[&<>]/g,function(c){return c==="&"?"&amp;":(c==="<"?"&lt;":"&gt;");});};
-      notes.forEach(function(o,i){
-        if(!o.w||o.r===1)return;
-        var p=LAY.pos[i],y=Y0+p.r*ROW+46,j=i+1,q;
-        h+='<text x="'+p.x+'" y="'+y+'" text-anchor="middle" font-size="'+(o.w.length>6?12:14)+'" '+lyAttr()+' fill="currentColor" stroke="none">'+ex(o.w)+'</text>';
-        if(o.wh){
-          while(j<notes.length&&(notes[j].r===1||!notes[j].w))j++;
+      var ex=function(t){return String(t).replace(/[&<>]/g,function(c){return c==="&"?"&amp;":(c==="<"?"&lt;":"&gt;");});},
+          T=function(x,y,fs,t){return '<text x="'+x+'" y="'+y+'" text-anchor="middle" font-size="'+fs+'" '+lyAttr()+' fill="currentColor" stroke="none">'+t+'</text>';},
+          mOf=function(i){var q,m;for(q=0;q<LAY.meas.length;q++){m=LAY.meas[q];if(i>=m.i0&&i<m.i0+m.n)return q;}return -1;},V,vl=lyMaxV();
+      if(vl>1)for(V=1;V<=vl;V++)for(j=0;j<LAY.rows;j++)h+=T(13,Y0+j*ROW+46+(V-1)*16,11,V+".").replace('fill="currentColor"','fill="currentColor" opacity=".6"');
+      for(V=1;V<=vl;V++)notes.forEach(function(o,i){
+        var w=lyW(o,V),wh=lyH(o,V);
+        if(!w||o.r===1)return;
+        var p=LAY.pos[i],y=Y0+p.r*ROW+46+(V-1)*16,j=i+1,q,fs=w.length>6?12:14,x2,jj,last=-1;
+        h+=T(p.x,y,fs,ex(w));
+        if(wh){
+          while(j<notes.length&&(notes[j].r===1||!lyW(notes[j],V)))j++;
           q=LAY.pos[j];
-          if(q&&q.r===p.r)h+='<text x="'+((p.x+q.x)/2)+'" y="'+y+'" text-anchor="middle" font-size="14" '+lyAttr()+' fill="currentColor" stroke="none">-</text>';
-          else h+='<text x="'+(p.x+14+o.w.length*3)+'" y="'+y+'" text-anchor="middle" font-size="14" '+lyAttr()+' fill="currentColor" stroke="none">-</text>';
+          if(q&&q.r===p.r)h+=T((p.x+q.x)/2,y,14,"-");
+          else h+=T(p.x+14+w.length*3,y,14,"-");
+        }else{
+          /* uzatma: bu hece bitti, aynı ölçüde hecesiz devam eden notalar varsa altına çizgi */
+          jj=i+1;
+          while(jj<notes.length&&notes[jj].r!==1&&!lyW(notes[jj],V)&&LAY.pos[jj].r===p.r&&mOf(jj)===mOf(i)){last=jj;jj++;}
+          if(last>i){
+            x2=LAY.pos[last].x+6;
+            h+='<line x1="'+(p.x+w.length*3.4+3)+'" y1="'+(y+2)+'" x2="'+x2+'" y2="'+(y+2)+'" stroke="currentColor" stroke-width="1" opacity=".8"/>';
+          }
         }
       });
     })();
