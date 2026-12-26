@@ -43,6 +43,7 @@
   "src/js/21_ozellik_kutuphane_duzenle.js",
  "src/js/22_ozellik_soz_duzenleyici.js",
  "src/js/23_ozellik_yz_pdf_aktar.js",
+ "src/js/24_ozellik_pwa.js",
  "src/js/20_oyun.js",
  "src/html/99_son.html"
 ]

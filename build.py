@@ -29,6 +29,14 @@ out = out.replace('{{DEGISIKLIK_KAYDI}}', lines.rstrip('\n')).replace('{{SURUM}}
 os.makedirs(os.path.join(R, 'dist'), exist_ok=True)
 open(os.path.join(R, 'dist', 'index.html'), 'w', encoding='utf-8', newline='').write(out)
 print('dist/index.html', len(out.encode('utf-8')), 'bayt')
+import shutil
+sd = os.path.join(R, 'static')
+if os.path.isdir(sd):
+    for f in os.listdir(sd):
+        if f.endswith(('.js', '.webmanifest')):
+            open(os.path.join(R, 'dist', f), 'w', encoding='utf-8', newline='').write(read('static/' + f).replace('{{SURUM}}', ver))
+        else:
+            shutil.copy(os.path.join(sd, f), os.path.join(R, 'dist', f))
 if '--publish' in sys.argv:
     i = out.index('<title>'); o = out[i:].replace('</head>\n<body>', '', 1).rstrip()
     assert o.endswith('</html>'); o = o[:-7].rstrip(); assert o.endswith('</body>'); o = o[:-7].rstrip() + '\n'

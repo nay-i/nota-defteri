@@ -53,7 +53,7 @@
       keySig:{type:"ARRAY",items:{type:"OBJECT",properties:{s:{type:"STRING"},a:{type:"INTEGER"}},required:["s","a"]}},
       notes:{type:"ARRAY",items:{type:"OBJECT",properties:{
         s:{type:"STRING"},o:{type:"INTEGER"},a:{type:"INTEGER",nullable:true},d:{type:"STRING"},dot:{type:"INTEGER"},
-        tie:{type:"BOOLEAN"},w:{type:"STRING",nullable:true},w2:{type:"STRING",nullable:true},w3:{type:"STRING",nullable:true},bar:{type:"BOOLEAN"},q:{type:"BOOLEAN"}},required:["s","d"]}}
+        tie:{type:"BOOLEAN"},tr:{type:"BOOLEAN"},w:{type:"STRING",nullable:true},w2:{type:"STRING",nullable:true},w3:{type:"STRING",nullable:true},bar:{type:"BOOLEAN"},q:{type:"BOOLEAN"}},required:["s","d"]}}
     },required:["notes"]};
 
     function prompt(page,total,ctx,hint){
@@ -63,6 +63,7 @@
       "- a = bu notanın YANINDA YAZILI arıza işareti, KOMA cinsinden tamsayı: koma diyez +1, bakiye diyez +4, küçük mücenneb diyez +5, büyük mücenneb diyez +8, tam diyez +9; bemoller için aynı değerler eksi (−1, −4, −5, −8, −9); natürel (bekar) işareti 0. Notanın yanında işaret YOKSA a=null. Donanımdaki (porte başındaki) arızaları buraya yazma, onları keySig alanına yaz.\n"+
       "- keySig = sayfadaki/eserin başındaki donanım arızaları: [{s:\"B\",a:-4}, {s:\"F\",a:4}] gibi (koma cinsinden).\n"+
       "- d = süre, bütünün kesri olarak: \"1\", \"1/2\", \"1/4\", \"1/8\", \"1/16\", \"1/32\". dot = noktalı ise 1 (çift nokta 2), yoksa 0. Ölçü toplamları usule uymalı; uymuyorsa süreleri yeniden kontrol et.\n"+
+      "- tr = bu nota üçleme (3 nota 2 notanın yerine) grubundaysa true; d bu durumda notanın YAZILI süresidir (üçlemedeki sekizlikler d=\"1/8\", tr=true).\n"+
       "- tie = bu nota bir sonrakine bağ (ligatür) ile bağlıysa true.\n"+
       "- bar = bu notadan SONRA ölçü çizgisi varsa true.\n"+
       "- w = notanın ALTINDA yazılı güfte hecesi, tam o notaya hizalı. Sözcük sonraki notada devam ediyorsa hecenin sonuna \"-\" koy. Altında hece yoksa (uzatma/bağ) w=null. Birinci kıtanın hecesi w alanına, notanın altında ikinci satır halinde yazılı ikinci kıta varsa w2, üçüncü varsa w3 alanına (aynı hizalama ve tire kuralıyla) yazılır; kıta yoksa null. Türkçe harfleri (ç ğ ı ö ş ü â î û) doğru yaz.\n"+
@@ -102,6 +103,20 @@
       });
     }
 
+    /* bir sayfanın ölçü toplamlarını usule göre denetler; uymayan ölçülerin açıklamasını döndürür */
+    function badBars(j,M){
+      var bad=[],acc=0,bi=1,first=true,n=j.notes||[],i,x,den,u;
+      for(i=0;i<n.length;i++){
+        x=n[i];den=x.d==="1"?1:(+(String(x.d).split("/")[1])||0);if(!den)continue;
+        u=16/den;if(x.dot===1)u*=1.5;else if(x.dot===2)u*=1.75;if(x.tr)u*=2/3;acc+=u;
+        if(x.bar){
+          if(Math.abs(acc-M)>0.06&&!(first&&acc<M))bad.push((bi)+". ölçü (sayfada)"+": "+(Math.round(acc*100)/100)+"/"+M+" birim");
+          acc=0;bi++;first=false;
+        }
+      }
+      return bad;
+    }
+    function metOf(j){var ts=j.timeNum&&j.timeDen?j.timeNum*16/j.timeDen:0,uq=(j.usul||"").toLocaleLowerCase("tr"),q2;if(!ts)for(q2 in US)if(uq&&q2.toLocaleLowerCase("tr")===uq)ts=US[q2][0]*16/US[q2][1];return ts;}
     function ksOf(a){var key=[0,0,0,0,0,0,0];(a||[]).forEach(function(x){var i=LET[(x.s||"").toUpperCase()];if(i!==undefined)key[i]=+x.a||0;});return key;}
     function convert(pages,ri){
       var res=[],rep={flag:0,skip:0,pu:0,us:null,usul:"",key:null,title:"",by:"",gt:"",form:"",mk:"",bars:0},ky=null,mem={},acc0=0,firstBar=-1,M=16,i,all=[];
@@ -124,7 +139,7 @@
         u=32/den;if(x.dot===1)u*=1.5;else if(x.dot===2)u*=1.75;
         dc=decomp(u);if(!dc.l.length){rep.skip++;continue;}if(!dc.ok)fl=true;
         if(st==="R"){
-          dc.l.forEach(function(z){var o={r:1,d:z.d};if(z.p)o.p=1;if(fl)o.s=1;res.push(o);});
+          dc.l.forEach(function(z){var o={r:1,d:z.d};if(z.p)o.p=1;if(x.tr)o.tr=1;if(fl)o.s=1;res.push(o);});
         }else{
           if(!(st in LET)||typeof x.o!=="number"){rep.skip++;continue;}
           var j=LET[st],ky2=ky;n=(x.o-4)*7+j;
@@ -133,7 +148,7 @@
           if(n<NMIN){n+=7;fl=true;}else if(n>NMAX){n-=7;fl=true;}
           k=ac===ky2[j]?0:(ac===0?"n":ac);
           dc.l.forEach(function(z,zi){
-            var o={n:n,k:k,d:z.d};if(z.p)o.p=1;if(fl)o.s=1;
+            var o={n:n,k:k,d:z.d};if(z.p)o.p=1;if(x.tr)o.tr=1;if(fl)o.s=1;
             if(zi<dc.l.length-1||x.tie)o.t=1;
             if(zi===0)[["w","wh",x.w],["w2","wh2",x.w2],["w3","wh3",x.w3]].forEach(function(f){
               if(f[2]){o[f[0]]=String(f[2]).replace(/-+$/,"").slice(0,24);if(/-$/.test(String(f[2])))o[f[1]]=1;}
@@ -161,7 +176,7 @@
       running=true;cancel=false;$("aiGo").disabled=true;$("aiStop").hidden=false;$("aiLog").textContent="";
       pickModel(ak).then(function(m){
         model=m;logl("Model: "+model);
-        var seq=Promise.resolve(),pg;
+        var seq=Promise.resolve(),pg,aiM=0;
         for(pg=from;pg<=to;pg++)(function(pn){
           seq=seq.then(function(){
             if(cancel)throw new Error("İptal edildi");
@@ -169,10 +184,21 @@
             return pageData(pn).then(function(d){
               say("Sayfa "+pn+"/"+to+" yapay zekâya gönderildi (birkaç on saniye sürebilir)…");
               var parts=[{text:prompt(pn,total,ctx,d.text)},{inlineData:{mimeType:d.mime,data:d.b64}}];
-              return gen(ak,model,parts,3);
+              return gen(ak,model,parts,3).then(function(j){
+                var M=aiM||metOf(j),bad=M?badBars(j,M):[];
+                if(!bad.length||cancel)return j;
+                logl("Sayfa "+pn+": "+bad.length+" ölçünün süresi usule uymuyor; yeniden okutuluyor…");
+                var again=parts.concat([{text:"ÖNCEKİ OKUMANIZ (hatalı):\n"+JSON.stringify(j.notes)+"\n\nŞU ÖLÇÜLERİN SÜRE TOPLAMI USULE ("+M+" birim; tam nota=16) UYMUYOR: "+bad.join("; ")+".\nSayfayı yeniden dikkatle oku; bu ölçülerdeki notaların sürelerini, noktaları, bağları, susları ve ölçü çizgilerini düzelt. Tam, düzeltilmiş JSON'u ver."}]);
+                return gen(ak,model,again,2).then(function(j2){
+                  var b2=badBars(j2,M);
+                  if(b2.length<bad.length){logl("Sayfa "+pn+": düzeltme sonrası hatalı ölçü "+bad.length+" → "+b2.length+".");return j2;}
+                  logl("Sayfa "+pn+": yeniden okuma daha iyi çıkmadı, ilk okuma kullanıldı.");return j;
+                }).catch(function(){return j;});
+              });
             }).then(function(j){
               var c=(j.notes||[]).length;logl("Sayfa "+pn+": "+c+" nota/es okundu.");
               out.push(j);
+              if(!aiM)aiM=metOf(j);
               if(!ctx&&(j.makam||j.usul||j.timeNum||(j.keySig&&j.keySig.length)))
                 ctx="makam="+(j.makam||"?")+"; usul="+(j.usul||"?")+" "+(j.timeNum?j.timeNum+"/"+j.timeDen:"")+"; donanım="+JSON.stringify(j.keySig||[])+". Aynı donanım sürüyorsa tekrar yazma.";
             });

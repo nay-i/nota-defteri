@@ -1,0 +1,1 @@
+- [2026-12-26.4] yeni taban sürüm: 2026-12-26.3 + Uygulama olarak yüklenebilir (PWA: simge, manifest, çevrimdışı kopya); YZ aktarma: süresi tutmayan ölçüleri otomatik yeniden okutur, üçleme okur
