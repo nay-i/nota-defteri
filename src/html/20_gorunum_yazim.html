@@ -63,7 +63,7 @@
         <label class="field">PDF veya resim<input type="file" id="aiFile" accept="application/pdf,image/*"></label>
         <label class="field">Başlangıç sayfası<input type="number" id="aiFrom" min="1" value="1" inputmode="numeric"></label>
         <label class="field">Bitiş sayfası<input type="number" id="aiTo" min="1" value="1" inputmode="numeric"></label>
-        <label class="field">Google AI Studio anahtarı<input type="password" id="aiKey" autocomplete="off" spellcheck="false" placeholder="AIza…"></label>
+        <label class="field">Google AI Studio anahtarı <small>(birden fazlaysa virgülle ayırın; biri dolunca diğerine geçer)</small><input type="password" id="aiKey" autocomplete="off" spellcheck="false" placeholder="AIza…"></label>
         <label class="field">Model (boş bırakın: en yeni “flash” otomatik)<input type="text" id="aiMod" autocomplete="off" spellcheck="false" placeholder="otomatik"></label>
       </div>
       <div class="actions"><button class="btn primary" type="button" id="aiGo" disabled>Aktar</button><button class="btn" type="button" id="aiStop" hidden>Durdur</button></div>

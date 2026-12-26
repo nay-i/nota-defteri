@@ -103,6 +103,19 @@
       });
     }
 
+    /* birden çok anahtar: kotası dolan/geçersiz anahtardan sonrakine geçer */
+    var KEYS=[],ki=0;
+    function genK(model,parts,tries,n){
+      n=n||0;var old=ki;
+      return gen(KEYS[ki],model,parts,0).catch(function(e){
+        var kotasi=e.status===429||e.status===503,gecersiz=(e.status===400||e.status===403)&&/api key|permission|denied/i.test(String(e.message||""));
+        if((kotasi||gecersiz)&&KEYS.length>1&&n<KEYS.length-1){
+          ki=(ki+1)%KEYS.length;logl((gecersiz?"Anahtar "+(old+1)+" geçersiz":"Anahtar "+(old+1)+" kotası doldu")+"; "+(ki+1)+". anahtara geçildi.");
+          return genK(model,parts,tries,n+1);}
+        if(kotasi&&tries>0){logl("Yoğunluk/kota sınırı; 25 sn bekleniyor…");return wait(25000).then(function(){return genK(model,parts,tries-1,0);});}
+        throw e;});
+    }
+
     /* bir sayfanın ölçü toplamlarını usule göre denetler; uymayan ölçülerin açıklamasını döndürür */
     function badBars(j,M){
       var bad=[],acc=0,bi=1,first=true,n=j.notes||[],i,x,den,u;
@@ -168,13 +181,14 @@
     $("aiGo").addEventListener("click",function(){
       if(running)return;
       var ak=$("aiKey").value.trim(),from=Math.max(1,+$("aiFrom").value||1),to=+$("aiTo").value||1,total,out=[],ctx="",model;
-      if(!ak){say("Önce Google AI Studio anahtarınızı yazın (aşağıdaki adımlara bakın).");return;}
+      KEYS=ak.split(/[\s,;]+/).filter(function(x){return x.length>20;});if(ki>=KEYS.length)ki=0;
+      if(!KEYS.length){say("Önce Google AI Studio anahtarınızı yazın (aşağıdaki adımlara bakın).");return;}
       ls(KEY,ak);
       if(!pdfDoc&&!imgFile){say("Önce PDF ya da resim seçin.");return;}
       total=imgFile?1:pdfDoc.numPages;to=Math.min(to,total);if(from>to){say("Sayfa aralığı geçersiz.");return;}
       if(notes.length&&!confirm("Yazım sayfasındaki mevcut notaların yerine aktarılan eser konacak. Devam edilsin mi? (Geri al ile döner)"))return;
       running=true;cancel=false;$("aiGo").disabled=true;$("aiStop").hidden=false;$("aiLog").textContent="";
-      pickModel(ak).then(function(m){
+      pickModel(KEYS[ki]).then(function(m){
         model=m;logl("Model: "+model);
         var seq=Promise.resolve(),pg,aiM=0;
         for(pg=from;pg<=to;pg++)(function(pn){
@@ -184,12 +198,12 @@
             return pageData(pn).then(function(d){
               say("Sayfa "+pn+"/"+to+" yapay zekâya gönderildi (birkaç on saniye sürebilir)…");
               var parts=[{text:prompt(pn,total,ctx,d.text)},{inlineData:{mimeType:d.mime,data:d.b64}}];
-              return gen(ak,model,parts,3).then(function(j){
+              return genK(model,parts,3).then(function(j){
                 var M=aiM||metOf(j),bad=M?badBars(j,M):[];
                 if(!bad.length||cancel)return j;
                 logl("Sayfa "+pn+": "+bad.length+" ölçünün süresi usule uymuyor; yeniden okutuluyor…");
                 var again=parts.concat([{text:"ÖNCEKİ OKUMANIZ (hatalı):\n"+JSON.stringify(j.notes)+"\n\nŞU ÖLÇÜLERİN SÜRE TOPLAMI USULE ("+M+" birim; tam nota=16) UYMUYOR: "+bad.join("; ")+".\nSayfayı yeniden dikkatle oku; bu ölçülerdeki notaların sürelerini, noktaları, bağları, susları ve ölçü çizgilerini düzelt. Tam, düzeltilmiş JSON'u ver."}]);
-                return gen(ak,model,again,2).then(function(j2){
+                return genK(model,again,2).then(function(j2){
                   var b2=badBars(j2,M);
                   if(b2.length<bad.length){logl("Sayfa "+pn+": düzeltme sonrası hatalı ölçü "+bad.length+" → "+b2.length+".");return j2;}
                   logl("Sayfa "+pn+": yeniden okuma daha iyi çıkmadı, ilk okuma kullanıldı.");return j;
@@ -218,7 +232,7 @@
         var m=e&&e.message||String(e);
         if(e&&e.status===400&&/API key/i.test(m))m="Anahtar geçersiz görünüyor (AI Studio’dan yeniden alın).";
         else if(e&&e.status===404)m="Model bulunamadı: “Model” kutusunu boşaltıp yeniden deneyin.";
-        else if(e&&e.status===429)m="Ücretsiz kota doldu; biraz bekleyin ya da yarın deneyin.";
+        else if(e&&e.status===429)m=KEYS.length>1?"Tüm anahtarların ücretsiz kotası doldu; biraz bekleyin ya da yarın deneyin.":"Ücretsiz kota doldu; biraz bekleyin, yeni bir anahtar ekleyin (virgülle ayırarak) ya da yarın deneyin.";
         say("Aktarılamadı: "+m);
       }).then(function(){running=false;$("aiGo").disabled=false;$("aiStop").hidden=true;});
     });
