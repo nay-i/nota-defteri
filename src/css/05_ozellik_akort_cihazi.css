@@ -215,7 +215,6 @@ html.tn-fs,html.tn-fs body{overflow:hidden}
 #v-akort .tnx-lkl{font-size:14px;font-weight:600}
 #tnDir{min-height:22px;margin-top:2px;font-size:16px;font-weight:600;text-align:center}
 #tnDir.ok{color:#7fd08a}
-#v-akort[data-tm="tel"] .tnx-oct,#v-akort[data-tm="tel"] .tnx-cap{display:none}
 .tnr-b{padding:18px 16px 6px;text-align:center}
 .tnr-i{font-size:54px;line-height:1.1}
 .tnr-b p{margin:10px 0 4px;font-size:17px;line-height:1.4}

@@ -310,7 +310,7 @@
     e.textContent=t;e.className="";
   }
   function tnAuto(r){
-    if(tnS.tm!=="tel"||tnLock!==null||!r||r.j===null){tnAutoJ=null;tnAutoN=0;return;}
+    if(!tnS.noi||tnS.tm!=="tel"||tnLock!==null||!r||r.j===null){tnAutoJ=null;tnAutoN=0;return;}
     if(r.j===tnAutoJ)tnAutoN++;else{tnAutoJ=r.j;tnAutoN=1;}
     if(tnAutoN>=12){tnAutoN=0;tnAutoJ=null;tnLockSet(r.j);$u("tnMsg").textContent="Bu perdeye kilitlendi. Başka bir tel için kilide dokunup açın.";}
   }
