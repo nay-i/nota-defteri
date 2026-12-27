@@ -106,3 +106,20 @@
     });
   })();
 /* ==[/ÖZELLİK: sağ tık menüsü]== */
+
+/* ==[ÖZELLİK: "⋯" menüsü ekran dışına taşmasın]== */
+(function(){
+  var d=document.getElementById("more");if(!d)return;
+  var p=d.querySelector(".morep"),s=d.querySelector("summary");if(!p||!s)return;
+  function yerles(){
+    var vw=window.innerWidth,vh=window.innerHeight,r=s.getBoundingClientRect(),m=10,w,l,up;
+    p.style.position="fixed";p.style.right="auto";p.style.top="auto";p.style.bottom="auto";
+    p.style.maxWidth=(vw-2*m)+"px";p.style.maxHeight=Math.max(160,vh-2*m)+"px";p.style.overflowY="auto";
+    w=p.offsetWidth;l=Math.max(m,Math.min(r.left,vw-w-m));p.style.left=l+"px";
+    up=r.top>vh/2;
+    if(up){p.style.bottom=(vh-r.top+6)+"px";p.style.maxHeight=Math.max(120,r.top-6-m)+"px";}
+    else{p.style.top=(r.bottom+6)+"px";p.style.maxHeight=Math.max(120,vh-r.bottom-6-m)+"px";}
+  }
+  d.addEventListener("toggle",function(){if(d.open)yerles();});
+  window.addEventListener("resize",function(){if(d.open)yerles();});
+})();

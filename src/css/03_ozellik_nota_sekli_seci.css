@@ -192,3 +192,9 @@ details.more summary::-webkit-details-marker{display:none}
 .sg>*{min-width:0}
 .sg select,.sg input[type=text],.sg input[type=number]{min-width:0;max-width:100%}
 /* ==[/ÖZELLİK: ayar kutusu taşma düzeltmesi]== */
+.morep{box-sizing:border-box;overflow-x:hidden}
+.morep .mk{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+.morep .mk>*{min-width:0}
+.morep .mk .btn{white-space:normal;line-height:1.15}
+.morep>.btn,.morep>input,.morep>select{min-width:0;max-width:100%;box-sizing:border-box}
+.morep{grid-template-columns:minmax(0,1fr)}.morep>*{min-width:0}

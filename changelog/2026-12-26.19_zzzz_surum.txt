@@ -1,0 +1,1 @@
+- [2026-12-26.19] yeni taban sürüm: 2026-12-26.18 + Yazım: ⋯ menüsü küçük ekranda soldan taşıyordu, ekrana sığdırıldı
