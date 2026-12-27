@@ -1,0 +1,1 @@
+- [2026-12-26.15] yeni taban sürüm: 2026-12-26.14 + Akort: 53 koma / 79 sesli sistem seçimi düğmelerin yanında

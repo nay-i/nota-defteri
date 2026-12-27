@@ -223,3 +223,8 @@ html.tn-fs,html.tn-fs body{overflow:hidden}
 .tnr-d i{width:9px;height:9px;border-radius:50%;background:var(--line)}
 .tnr-d i.on{background:var(--accent)}
 /* ==[/ÖZELLİK: akort · sade kip, tanıtım, yön ipucu]== */
+
+.tnq-s{grid-column:1/-1;display:flex;align-items:center;gap:6px;color:#c9c3a8;font-size:13px}
+.tnq-s span{margin-right:auto}
+.tnq-sb{min-height:34px;padding:4px 12px;border:2px solid #3b4538;border-radius:8px;background:#1d221c;color:#e8e4cf;font:inherit;font-size:13px;cursor:pointer}
+.tnq-sb[aria-pressed=true]{border-color:var(--accent);box-shadow:0 0 0 2px var(--accent) inset}

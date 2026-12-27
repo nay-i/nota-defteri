@@ -701,8 +701,11 @@
     var v=$u("v-akort");
     $u("tnQSer").setAttribute("aria-pressed",tnS.tm==="ser"?"true":"false");
     $u("tnQTel").setAttribute("aria-pressed",tnS.tm==="tel"?"true":"false");
+    $u("tnQ53").setAttribute("aria-pressed",tnS.sys==="53"?"true":"false");
+    $u("tnQ79").setAttribute("aria-pressed",tnS.sys==="79"?"true":"false");
     if(v)v.setAttribute("data-tm",tnS.tm);
   }
+  function tnSysSet(v){tnS.sys=v;tnLock=null;tnSave();tnUi();$u("tnMsg").textContent=v==="79"?"79 sesli sistem (Yarman 2006). Sabit tutulan sesi ⓘ ayarlarından seçebilirsiniz.":"53 koma (Arel–Ezgi–Uzdilek).";}
   function tnQSet(m){
     var first=!tnS.tm;
     tnS.tm=m;
@@ -726,6 +729,8 @@
   (function(){
     $u("tnQSer").addEventListener("click",function(){tnQSet("ser");});
     $u("tnQTel").addEventListener("click",function(){tnQSet("tel");});
+    $u("tnQ53").addEventListener("click",function(){tnSysSet("53");});
+    $u("tnQ79").addEventListener("click",function(){tnSysSet("79");});
     $u("tnTourSkip").addEventListener("click",tnTourClose);
     $u("tnTourNext").addEventListener("click",function(){if(tnTourI>=TN_TOUR.length-1)tnTourClose();else{tnTourI++;tnTourShow();}});
     $u("tnTourB").addEventListener("click",function(){window.__tnSheetClose();tnTourOpen();});
