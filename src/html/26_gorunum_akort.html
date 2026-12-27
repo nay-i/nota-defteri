@@ -9,6 +9,7 @@
       <button type="button" class="tnx-i" id="tnInfoB" aria-haspopup="dialog" aria-label="Akort ayarları ve araçları"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><path d="M12 11v6M12 7.6v.2"/></svg></button>
     </div>
     <div class="tnq" id="tnQ" role="group" aria-label="Akort kipi">
+      <button type="button" class="tnq-pl" id="tnPl"><b>Perde seç ve ölç</b><small>Listeden perdeyi seçin: kilitlenir, sesi çalar, ölçüm ona göre yapılır</small></button>
       <div class="tnq-s" role="group" aria-label="Ses sistemi"><span>Ses sistemi:</span>
         <button type="button" class="tnq-sb" id="tnQ53" aria-pressed="true">53 koma</button>
         <button type="button" class="tnq-sb" id="tnQ79" aria-pressed="false">79 sesli</button></div>
@@ -75,6 +76,15 @@
       <p class="note">Koma sayısı karar sesinden (Dügâh) başlar. Frekanslar 53 komalı eşit bölünmeye göre hesaplanır. “Duyulan” sütunundaki Batı adı, perdenin 12 sesli ayara en yakın karşılığıdır. Bir satırdaki ▶ düğmesine dokunursanız o perde, siz ■ ile durdurana kadar sürekli çalar ve ölçüm o perdeye kilitlenir. Başka bir satıra dokunursanız ses o perdeye geçer.</p>
   </div>
   </details>
+
+  <div class="tnm" id="tnPSheet" hidden>
+    <div class="tnm-c" role="dialog" aria-modal="true" aria-labelledby="tnPT">
+      <h2 id="tnPT">Perde seç ve ölç</h2>
+      <p style="margin:10px 16px 0;font-size:14px;line-height:1.4">Perdenin yanındaki ▶ düğmesine dokunun: perde kilitlenir ve sesi çalınır. Sonra mikrofonu açıp teli çalın; ibre o perdeye göre sapmayı gösterir.</p>
+      <div id="tnPBody" style="flex:1 1 auto;min-height:0;overflow:auto;padding:6px 8px"></div>
+      <div class="tnm-f"><button type="button" class="btn primary" id="tnPClose">Tamam</button></div>
+    </div>
+  </div>
 
   <div class="tnm" id="tnTour" hidden>
     <div class="tnm-c" role="dialog" aria-modal="true" aria-labelledby="tnTourT">

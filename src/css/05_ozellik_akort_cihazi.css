@@ -232,3 +232,7 @@ html.tn-fs,html.tn-fs body{overflow:hidden}
 .tnq-s[hidden]{display:none}
 #tnQMic{flex:1;min-width:0;max-width:240px;min-height:34px;border:2px solid #3b4538;border-radius:8px;background:#1d221c;color:#e8e4cf;font:inherit;font-size:13px;padding:0 6px}
 .tnq-n{padding:4px 9px}
+.tnq-pl{grid-column:1/-1;display:flex;flex-direction:column;gap:2px;align-items:center;text-align:center;min-height:44px;padding:6px 10px;border:2px solid #3b4538;border-radius:10px;background:#1d221c;color:#e8e4cf;font:inherit;cursor:pointer}
+.tnq-pl b{font-size:15px}.tnq-pl small{font-size:12px;opacity:.75;line-height:1.25}
+#tnPBody .panel{border:0;box-shadow:none;padding:4px 0;background:transparent}
+#tnPBody .tnt-w{max-height:46vh}

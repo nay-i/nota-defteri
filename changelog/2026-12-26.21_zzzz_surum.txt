@@ -1,0 +1,1 @@
+- [2026-12-26.21] yeni taban sürüm: 2026-12-26.20 + Akort: ana ekranda 'Perde seç ve ölç' düğmesi (perde tablosu pencerede açılır, telefonda da)

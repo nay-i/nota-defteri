@@ -728,6 +728,15 @@
   function tnTourClose(){$u("tnTour").hidden=true;try{localStorage.setItem("nd-akort-tur","1");}catch(e){}}
   (function(){
     $u("tnQ53").addEventListener("click",function(){tnSysSet("53");});
+    (function(){
+      var pn=document.querySelector("#v-akort details.nx-d > .panel"),home=pn&&pn.parentNode;
+      function pOpen(){if(!pn)return;$u("tnPBody").appendChild(pn);$u("tnPSheet").hidden=false;tnTblBuild();if(tnLock!==null)tnTblMark(tnLock);}
+      function pClose(){$u("tnPSheet").hidden=true;if(pn&&home)home.appendChild(pn);}
+      $u("tnPl").addEventListener("click",pOpen);
+      $u("tnPClose").addEventListener("click",pClose);
+      $u("tnPSheet").addEventListener("click",function(e){if(e.target===this)pClose();});
+      document.addEventListener("keydown",function(e){if(e.key==="Escape"&&!$u("tnPSheet").hidden)pClose();});
+    })();
     Array.prototype.forEach.call(document.querySelectorAll(".tnq-n"),function(b){b.addEventListener("click",function(){tnS.noi=+b.getAttribute("data-noi");tnSave();tnQUi();});});
 
     $u("tnQ79").addEventListener("click",function(){tnSysSet("79");});
