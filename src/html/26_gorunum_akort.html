@@ -9,11 +9,14 @@
       <button type="button" class="tnx-i" id="tnInfoB" aria-haspopup="dialog" aria-label="Akort ayarları ve araçları"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><path d="M12 11v6M12 7.6v.2"/></svg></button>
     </div>
     <div class="tnq" id="tnQ" role="group" aria-label="Akort kipi">
-      <button type="button" class="tnq-b" id="tnQSer" title="Çalınan sesin notasını göster" aria-pressed="false"><b>Serbest dinle</b></button>
-      <button type="button" class="tnq-b" id="tnQTel" title="Perdeyi seç, teli çal, ibreyi ortala" aria-pressed="false"><b>Tel akortla</b></button>
       <div class="tnq-s" role="group" aria-label="Ses sistemi"><span>Ses sistemi:</span>
         <button type="button" class="tnq-sb" id="tnQ53" aria-pressed="true">53 koma</button>
         <button type="button" class="tnq-sb" id="tnQ79" aria-pressed="false">79 sesli</button></div>
+      <div class="tnq-s" role="group" aria-label="Ortam gürültüsü"><span>Ortam:</span>
+        <button type="button" class="tnq-sb tnq-n" data-noi="0" aria-pressed="true" title="Sessiz ortam">Sessiz</button>
+        <button type="button" class="tnq-sb tnq-n" data-noi="1" aria-pressed="false" title="Yalnızca yakındaki, yeterince yüksek sesi dinler">Gürültülü</button>
+        <button type="button" class="tnq-sb tnq-n" data-noi="2" aria-pressed="false" title="Çok kalabalık ortam: yalnız çalgının sesine odaklanır">Kalabalık</button></div>
+      <div class="tnq-s" id="tnQMicW" hidden><span>Mikrofon:</span><select id="tnQMic" aria-label="Mikrofon seçimi"></select></div>
     </div>
     <div class="tnx-meter">
       <div class="tnx-cap" id="tnCap" aria-hidden="true"><b id="tnCapN">—</b><span id="tnCapH"></span></div>

@@ -1,0 +1,1 @@
+- [2026-12-26.17] yeni taban sürüm: 2026-12-26.16 + Akort: kilit düğmesi yazısı taşması düzeltildi

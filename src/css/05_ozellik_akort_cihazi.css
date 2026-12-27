@@ -228,3 +228,7 @@ html.tn-fs,html.tn-fs body{overflow:hidden}
 .tnq-s span{margin-right:auto}
 .tnq-sb{min-height:34px;padding:4px 12px;border:2px solid #3b4538;border-radius:8px;background:#1d221c;color:#e8e4cf;font:inherit;font-size:13px;cursor:pointer}
 .tnq-sb[aria-pressed=true]{border-color:var(--accent);box-shadow:0 0 0 2px var(--accent) inset}
+#v-akort .tnx .tnx-lock,#v-akort .tnx.fs .tnx-lock{width:auto;min-width:84px;justify-content:center}
+.tnq-s[hidden]{display:none}
+#tnQMic{flex:1;min-width:0;max-width:240px;min-height:34px;border:2px solid #3b4538;border-radius:8px;background:#1d221c;color:#e8e4cf;font:inherit;font-size:13px;padding:0 6px}
+.tnq-n{padding:4px 9px}
