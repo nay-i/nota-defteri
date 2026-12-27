@@ -139,7 +139,7 @@
     }
     function clip(id,x0,x1_){return '<clipPath id="'+id+'"><rect x="'+(x0+6)+'" y="8" width="'+(x1_-x0-12)+'" height="'+(H-16)+'" rx="6"/></clipPath>';}
     function drum(id,cp,x0,x1_,rows){
-      return face(x0,x1_)+'<g clip-path="url(#'+cp+')"><g id="'+id+'">'+rows+'</g><rect x="'+x0+'" y="8" width="'+(x1_-x0)+'" height="'+(H-16)+'" fill="url(#tdS)" pointer-events="none"/><rect class="dl" x="'+(x0+6)+'" y="'+(cy-1)+'" width="'+(x1_-x0-12)+'" height="2"/></g>';
+      return face(x0,x1_)+'<g clip-path="url(#'+cp+')"><g id="'+id+'">'+rows+'</g><rect x="'+x0+'" y="8" width="'+(x1_-x0)+'" height="'+(H-16)+'" fill="url(#tdS)" pointer-events="none"/><rect x="'+(x0+6)+'" y="8" width="6" height="'+(H-16)+'" fill="url(#kn'+id+')" pointer-events="none"/><rect x="'+(x1_-12)+'" y="8" width="6" height="'+(H-16)+'" fill="url(#kn'+id+')" pointer-events="none"/><rect x="'+x0+'" y="8" width="'+(x1_-x0)+'" height="'+(H-16)+'" fill="url(#tdH)" pointer-events="none"/><rect class="dl" x="'+(x0+6)+'" y="'+(cy-1)+'" width="'+(x1_-x0-12)+'" height="2"/></g>';
     }
     ah0=TN_AH[tnS.ah][0]+12;
     for(m=0;m<per;m++){
@@ -160,10 +160,12 @@
       }
     }
     $u("tnRot").innerHTML='<defs>'+
-      '<linearGradient id="tdB" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f0d98a"/><stop offset=".5" stop-color="#9c7a2c"/><stop offset="1" stop-color="#e3c76f"/></linearGradient>'+
-      '<linearGradient id="tdF" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7a6a38"/><stop offset=".22" stop-color="#e6d79c"/><stop offset=".5" stop-color="#fbf1c8"/><stop offset=".78" stop-color="#e6d79c"/><stop offset="1" stop-color="#7a6a38"/></linearGradient>'+
+      '<linearGradient id="tdB" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fffbd8"/><stop offset=".22" stop-color="#d8b44a"/><stop offset=".42" stop-color="#fff1a8"/><stop offset=".7" stop-color="#b8913a"/><stop offset="1" stop-color="#f6df8a"/></linearGradient>'+
+      '<linearGradient id="tdF" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#cdb878"/><stop offset=".2" stop-color="#f3e6b8"/><stop offset=".5" stop-color="#fff8dc"/><stop offset=".8" stop-color="#f3e6b8"/><stop offset="1" stop-color="#cdb878"/></linearGradient>'+
       '<pattern id="tdT" width="7" height="5" patternUnits="userSpaceOnUse"><rect width="7" height="5" fill="none"/><path d="M0 .5h7" stroke="#3a2c08" stroke-opacity=".10" stroke-width=".8"/><circle cx="1.6" cy="2.6" r=".55" fill="#3a2c08" fill-opacity=".14"/><circle cx="4.9" cy="4.1" r=".45" fill="#3a2c08" fill-opacity=".11"/><circle cx="5.6" cy="1.6" r=".45" fill="#fff" fill-opacity=".30"/><circle cx="3.1" cy="3.9" r=".35" fill="#fff" fill-opacity=".22"/></pattern>'+
-      '<linearGradient id="tdS" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#000" stop-opacity=".6"/><stop offset=".25" stop-color="#000" stop-opacity=".08"/><stop offset=".5" stop-color="#000" stop-opacity="0"/><stop offset=".75" stop-color="#000" stop-opacity=".08"/><stop offset="1" stop-color="#000" stop-opacity=".6"/></linearGradient>'+
+      '<linearGradient id="tdS" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3a2508" stop-opacity=".42"/><stop offset=".22" stop-color="#3a2508" stop-opacity=".05"/><stop offset=".5" stop-opacity="0"/><stop offset=".78" stop-color="#3a2508" stop-opacity=".05"/><stop offset="1" stop-color="#3a2508" stop-opacity=".42"/></linearGradient>'+
+      '<linearGradient id="tdH" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#3a2508" stop-opacity=".55"/><stop offset=".10" stop-color="#3a2508" stop-opacity=".16"/><stop offset=".22" stop-color="#fff" stop-opacity=".25"/><stop offset=".26" stop-color="#fff" stop-opacity=".85"/><stop offset=".29" stop-color="#fff" stop-opacity=".25"/><stop offset=".42" stop-color="#fff" stop-opacity=".05"/><stop offset=".72" stop-color="#3a2508" stop-opacity=".10"/><stop offset=".92" stop-color="#3a2508" stop-opacity=".38"/><stop offset="1" stop-color="#3a2508" stop-opacity=".6"/></linearGradient>'+
+      ["tnD1","tnD2","tnD3"].map(function(q){return '<pattern id="kn'+q+'" width="6" height="4" patternUnits="userSpaceOnUse"><rect width="6" height="4" fill="#b99a52"/><rect width="6" height="1.6" fill="#f4e3a8"/><rect y="2.6" width="6" height="1.4" fill="#6f5718" opacity=".7"/></pattern>';}).join("")+
       clip("tdC1",X1[0],X1[1])+(two?clip("tdC2",X2[0],X2[1])+clip("tdC3",X3[0],X3[1]):'')+'</defs>'+
       drum("tnD1","tdC1",X1[0],X1[1],h1)+(two?drum("tnD2","tdC2",X2[0],X2[1],h2)+drum("tnD3","tdC3",X3[0],X3[1],h3):'');
     TNW.rows=Array.prototype.slice.call($u("tnRot").querySelectorAll(".dr")).map(function(g){
@@ -171,6 +173,7 @@
       return {g:g,m:+g.getAttribute("data-m"),s:g.hasAttribute("data-s")?+g.getAttribute("data-s"):null,i:ii===null?-1:+ii,tx:ii===null?null:g.querySelector("text"),o:-99,nt:pp===null?null:g.querySelector("text"),pc:+pp,p:-999};
     });
     $u("tnPtr").setAttribute("d","M0 "+cy+"l10-8v16zM360 "+cy+"l-10-8v16z");
+    TNW.kn=["tnD1","tnD2","tnD3"].map(function(q){return document.getElementById("kn"+q);});
     TNW.per=per;TNW.ah=ah0;tnCur.per=per;
     tnDrumDraw();
   }
@@ -180,6 +183,12 @@
     /* 3. tambur: ney ahengine bağlı değil; Batı (12 eşit aralıklı, La = referans) sistemine göre mutlak ses yüksekliği */
     if(tnDragging||tnS.out)tnCur.s=12*u/53+TNW.ah;
     S=tnCur.s;
+    if(TNW.kn){
+      d=TNW.R*rad;
+      if(TNW.kn[0])TNW.kn[0].setAttribute("patternTransform","translate(0 "+((-u*s*d)%4).toFixed(2)+")");
+      if(TNW.kn[1])TNW.kn[1].setAttribute("patternTransform","translate(0 "+((-u*7.5*d)%4).toFixed(2)+")");
+      if(TNW.kn[2])TNW.kn[2].setAttribute("patternTransform","translate(0 "+((-S*33*d)%4).toFixed(2)+")");
+    }
     for(i=0;i<TNW.rows.length;i++){
       r=TNW.rows[i];
       if(r.s!==null){
@@ -213,16 +222,16 @@
   /* ==[/ÖZELLİK: akort · dikey iki tambur (perde / Batı notası)]== */
   function tnZoneSet(t){
     var z=document.querySelector("#tnScale .z"),R=tnR(),zl;
-    if(!z)return;zl=Math.min(R,t)/R*50;z.style.left=(50-zl)+"%";z.style.width=(zl*2)+"%";
+    if(!z)return;zl=Math.min(R,t)/R*50;z.style.top=(50-zl)+"%";z.style.height=(zl*2)+"%";
   }
   function tnBuildScale(){
     var R=tnR(),st=R/25,h="",i,pct,zl;
     zl=Math.min(R,tnS.tol)/R*50;
-    h+='<div class="z" style="left:'+(50-zl)+'%;width:'+(zl*2)+'%"></div>';
+    h+='<div class="z" style="top:'+(50-zl)+'%;height:'+(zl*2)+'%"></div>';
     for(i=-25;i<=25;i++){
-      pct=50+i*2;
-      h+='<i class="t'+(i%10===0?' M':(i%5===0?' m':''))+'" style="left:'+pct+'%"></i>';
-      if(i%10===0)h+='<b style="left:'+pct+'%">'+(i>0?"+":(i<0?"−":""))+Math.abs(i*st)+'</b>';
+      pct=50-i*2;
+      h+='<i class="t'+(i%10===0?' M':(i%5===0?' m':''))+'" style="top:'+pct+'%"></i>';
+      if(i%10===0)h+='<b style="top:'+pct+'%">'+(i>0?"+":(i<0?"−":""))+Math.abs(i*st)+'</b>';
     }
     $u("tnScale").innerHTML=h+'<div class="mk" id="tnMk"></div>';
   }
@@ -242,7 +251,7 @@
     if(tnTgt.on&&!tnDragging&&!tnS.out){tnCur.u+=d*kk;tnCur.c+=dc*kk;tnCur.s+=ds*kk;}
     else if(tnTgt.on&&!tnDragging){tnCur.u+=d*kk;tnCur.c+=dc*kk;}
     tnDrumDraw();
-    if(mk){mk.style.left=(50+Math.max(-1,Math.min(1,tnCur.c/R))*50)+"%";mk.style.opacity=tnTgt.on?"1":"0";}
+    if(mk){mk.style.top=(50-Math.max(-1,Math.min(1,tnCur.c/R))*50)+"%";mk.style.opacity=tnTgt.on?"1":"0";}
     if(tnTgt.on&&(Math.abs(d)>0.002||Math.abs(dc)>0.05||Math.abs(ds)>0.0005))tnKick();
   }
 
@@ -699,11 +708,21 @@
   /* ==[ÖZELLİK: akort · kip düğmeleri ve ilk açılış tanıtımı]== */
   function tnQUi(){
     var v=$u("v-akort");
-    var nb=document.querySelectorAll(".tnq-n"),ni;
-    for(ni=0;ni<nb.length;ni++)nb[ni].setAttribute("aria-pressed",(+nb[ni].getAttribute("data-noi"))===tnS.noi?"true":"false");
-    $u("tnQ53").setAttribute("aria-pressed",tnS.sys==="53"?"true":"false");
-    $u("tnQ79").setAttribute("aria-pressed",tnS.sys==="79"?"true":"false");
+    $u("tnCSys").textContent=(tnS.sys==="79"?"79 sesli":"53 koma")+" ▾";
+    $u("tnCNoi").textContent=["Sessiz","Gürültülü","Kalabalık"][tnS.noi]+" ▾";
     if(v)v.setAttribute("data-tm",tnS.tm);
+  }
+  function tnOptOpen(t,items){
+    var b=$u("tnOptB"),i,e,x;
+    $u("tnOptT").textContent=t;b.textContent="";
+    items.forEach(function(it){
+      e=document.createElement("button");e.type="button";e.className="tnm-o tnm-ob";e.setAttribute("aria-pressed",it.on?"true":"false");
+      x=document.createElement("span");x.innerHTML="<b></b><small></small>";x.firstChild.textContent=it.t;x.lastChild.textContent=it.d||"";
+      e.appendChild(x);
+      e.addEventListener("click",function(){$u("tnOpt").hidden=true;it.fn();});
+      b.appendChild(e);
+    });
+    $u("tnOpt").hidden=false;
   }
   function tnSysSet(v){tnS.sys=v;tnLock=null;tnSave();tnUi();$u("tnMsg").textContent=v==="79"?"79 sesli sistem (Yarman 2006). Sabit tutulan sesi ⓘ ayarlarından seçebilirsiniz.":"53 koma (Arel–Ezgi–Uzdilek).";}
   function tnQSet(m){
@@ -727,7 +746,15 @@
   function tnTourOpen(){tnTourI=0;tnTourShow();$u("tnTour").hidden=false;$u("tnTourNext").focus();}
   function tnTourClose(){$u("tnTour").hidden=true;try{localStorage.setItem("nd-akort-tur","1");}catch(e){}}
   (function(){
-    $u("tnQ53").addEventListener("click",function(){tnSysSet("53");});
+    $u("tnCSys").addEventListener("click",function(){tnOptOpen("Ses sistemi",[
+      {t:"53 koma",d:"Arel–Ezgi–Uzdilek: klasik Türk müziği perdeleri",on:tnS.sys==="53",fn:function(){tnSysSet("53");}},
+      {t:"79 sesli",d:"Yarman (2006): kanun ve ney için 79 sesli düzen",on:tnS.sys==="79",fn:function(){tnSysSet("79");}}]);});
+    $u("tnCNoi").addEventListener("click",function(){tnOptOpen("Ortam",[
+      {t:"Sessiz",d:"Sakin ortam: duyulan her sesi en yakın perdeye göre ölçer",on:tnS.noi===0,fn:function(){tnS.noi=0;tnSave();tnQUi();}},
+      {t:"Gürültülü",d:"Yakındaki sesi dinler; ilk ses sabit kalınca perdeye kilitlenir",on:tnS.noi===1,fn:function(){tnS.noi=1;tnSave();tnQUi();}},
+      {t:"Kalabalık",d:"Çok kişilik ortam: yalnız kilitli perdenin sesine odaklanır",on:tnS.noi===2,fn:function(){tnS.noi=2;tnSave();tnQUi();}}]);});
+    $u("tnOptX").addEventListener("click",function(){$u("tnOpt").hidden=true;});
+    $u("tnOpt").addEventListener("click",function(e){if(e.target===this)this.hidden=true;});
     (function(){
       var pn=document.querySelector("#v-akort details.nx-d > .panel"),home=pn&&pn.parentNode;
       function pOpen(){if(!pn)return;$u("tnPBody").appendChild(pn);$u("tnPSheet").hidden=false;tnTblBuild();if(tnLock!==null)tnTblMark(tnLock);}
@@ -737,9 +764,6 @@
       $u("tnPSheet").addEventListener("click",function(e){if(e.target===this)pClose();});
       document.addEventListener("keydown",function(e){if(e.key==="Escape"&&!$u("tnPSheet").hidden)pClose();});
     })();
-    Array.prototype.forEach.call(document.querySelectorAll(".tnq-n"),function(b){b.addEventListener("click",function(){tnS.noi=+b.getAttribute("data-noi");tnSave();tnQUi();});});
-
-    $u("tnQ79").addEventListener("click",function(){tnSysSet("79");});
     $u("tnTourSkip").addEventListener("click",tnTourClose);
     $u("tnTourNext").addEventListener("click",function(){if(tnTourI>=TN_TOUR.length-1)tnTourClose();else{tnTourI++;tnTourShow();}});
     $u("tnTourB").addEventListener("click",function(){window.__tnSheetClose();tnTourOpen();});

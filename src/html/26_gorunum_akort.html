@@ -8,45 +8,38 @@
       <button type="button" class="tnx-i" id="tnFs" aria-pressed="false" aria-label="Tam ekran"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path class="fo" d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/><path class="fc" d="M9 4v5H4M15 4v5h5M9 20v-5H4M15 20v-5h5"/></svg></button>
       <button type="button" class="tnx-i" id="tnInfoB" aria-haspopup="dialog" aria-label="Akort ayarları ve araçları"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><path d="M12 11v6M12 7.6v.2"/></svg></button>
     </div>
-    <div class="tnq" id="tnQ" role="group" aria-label="Akort kipi">
-      <button type="button" class="tnq-pl" id="tnPl"><b>Perde seç ve ölç</b><small>Listeden perdeyi seçin: kilitlenir, sesi çalar, ölçüm ona göre yapılır</small></button>
-      <div class="tnq-s" role="group" aria-label="Ses sistemi"><span>Ses sistemi:</span>
-        <button type="button" class="tnq-sb" id="tnQ53" aria-pressed="true">53 koma</button>
-        <button type="button" class="tnq-sb" id="tnQ79" aria-pressed="false">79 sesli</button></div>
-      <div class="tnq-s" role="group" aria-label="Ortam gürültüsü"><span>Ortam:</span>
-        <button type="button" class="tnq-sb tnq-n" data-noi="0" aria-pressed="true" title="Sessiz ortam">Sessiz</button>
-        <button type="button" class="tnq-sb tnq-n" data-noi="1" aria-pressed="false" title="Yalnızca yakındaki, yeterince yüksek sesi dinler">Gürültülü</button>
-        <button type="button" class="tnq-sb tnq-n" data-noi="2" aria-pressed="false" title="Çok kalabalık ortam: yalnız çalgının sesine odaklanır">Kalabalık</button></div>
+    <div class="tnx-chips">
+      <button type="button" class="tnx-chip" id="tnCSys" aria-haspopup="dialog">53 koma ▾</button>
+      <button type="button" class="tnx-chip" id="tnCNoi" aria-haspopup="dialog">Sessiz ▾</button>
+      <button type="button" class="tnx-chip tnx-chipf" id="tnPl" aria-haspopup="dialog">☰ Perde seç</button>
     </div>
-    <div class="tnx-meter">
-      <div class="tnx-cap" id="tnCap" aria-hidden="true"><b id="tnCapN">—</b><span id="tnCapH"></span></div>
+    <div class="tnx-rd">
+      <div class="rd-l"><div id="tnCap" class="tnx-cap" aria-hidden="true"><b id="tnCapN">—</b></div><div id="tnNote">—</div><div id="tnSub"></div></div>
+      <div class="rd-r"><span id="tnCapH"></span><div id="tnDir" aria-live="polite"></div></div>
       <div class="tnx-oct" id="tnOcts" aria-hidden="true"></div>
       <div class="tnx-hzl" id="tnHzLine"></div>
-      <div class="tnx-scale" id="tnScale" aria-hidden="true"></div>
+      <div id="tnSub2"></div>
     </div>
-    <div class="tnx-ico">
+    <div class="tnx-mid">
+      <div class="tnx-wh">
+        <svg id="tnWh" viewBox="0 0 360 300" aria-hidden="true" focusable="false"><g id="tnRot"></g><path id="tnPtr" d="M0 150l10-8v16zM360 150l-10-8v16z"/></svg>
+      </div>
+      <div class="tnx-vm"><span class="vm-h vm-t">TİZ ▲</span><div class="tnx-scale" id="tnScale" aria-hidden="true"></div><span class="vm-h vm-b">▼ PES</span></div>
+    </div>
+    <div class="tnx-bot">
       <button type="button" class="tnx-b tnx-pw" id="tnMic" aria-pressed="false">
         <span class="pw"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M12 3v8"/><path d="M6.5 6.5a8 8 0 1 0 11 0"/></svg></span>
         <span id="tnMicL">Mikrofonu aç</span>
+      </button>
+      <button type="button" class="tnx-lock" id="tnLk" aria-pressed="false">
+        <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2" fill="currentColor"/><path class="lc" d="M8 11V8a4 4 0 0 1 8 0v3" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/><path class="lo" d="M8 11V8a4 4 0 0 1 7.6-1.7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>
+        <span class="tnx-lkl" id="tnLkL">Perdeye kilitle</span>
       </button>
       <button type="button" class="tnx-b tnx-lvw" id="tnMode" aria-pressed="false">
         <span class="tnx-lv" id="tnLv"><i></i><i></i><i></i><i></i></span>
         <svg class="sp" viewBox="0 0 24 24" width="38" height="38" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9.5v5h4l5 4v-13l-5 4z" fill="currentColor"/><path d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/></svg>
         <span id="tnModeL">Dinleme · ses vermek için dokunun</span>
       </button>
-    </div>
-    <div class="tnx-wh">
-      <svg id="tnWh" viewBox="0 0 360 300" aria-hidden="true" focusable="false"><g id="tnRot"></g><path id="tnPtr" d="M0 150l10-8v16zM360 150l-10-8v16z"/></svg>
-      <button type="button" class="tnx-lock" id="tnLk" aria-pressed="false">
-        <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2" fill="currentColor"/><path class="lc" d="M8 11V8a4 4 0 0 1 8 0v3" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/><path class="lo" d="M8 11V8a4 4 0 0 1 7.6-1.7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>
-        <span class="tnx-lkl" id="tnLkL">Perdeye kilitle</span>
-      </button>
-    </div>
-    <div class="tnx-read">
-      <div id="tnNote">—</div>
-      <div id="tnSub"></div>
-      <div id="tnSub2"></div>
-      <div id="tnDir" aria-live="polite"></div>
     </div>
     <div class="tnst" id="tnSt">Mikrofon kapalı</div>
   </div>
@@ -76,6 +69,14 @@
       <p class="note">Koma sayısı karar sesinden (Dügâh) başlar. Frekanslar 53 komalı eşit bölünmeye göre hesaplanır. “Duyulan” sütunundaki Batı adı, perdenin 12 sesli ayara en yakın karşılığıdır. Bir satırdaki ▶ düğmesine dokunursanız o perde, siz ■ ile durdurana kadar sürekli çalar ve ölçüm o perdeye kilitlenir. Başka bir satıra dokunursanız ses o perdeye geçer.</p>
   </div>
   </details>
+
+  <div class="tnm" id="tnOpt" hidden>
+    <div class="tnm-c" role="dialog" aria-modal="true" aria-labelledby="tnOptT">
+      <h2 id="tnOptT">Seçim</h2>
+      <div id="tnOptB" style="overflow:auto"></div>
+      <div class="tnm-f"><button type="button" class="btn" id="tnOptX">Kapat</button></div>
+    </div>
+  </div>
 
   <div class="tnm" id="tnPSheet" hidden>
     <div class="tnm-c" role="dialog" aria-modal="true" aria-labelledby="tnPT">
