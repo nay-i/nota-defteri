@@ -1,0 +1,1 @@
+- [2026-12-26.20] yeni taban sürüm: 2026-12-26.19 + Akort: ana ekrandaki mikrofon seçimi satırı kaldırıldı (ayarlarda duruyor)

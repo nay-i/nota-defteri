@@ -699,11 +699,8 @@
   /* ==[ÖZELLİK: akort · kip düğmeleri ve ilk açılış tanıtımı]== */
   function tnQUi(){
     var v=$u("v-akort");
-    var nb=document.querySelectorAll(".tnq-n"),ni,mw=$u("tnQMicW"),ms=$u("tnQMic"),mh="";
+    var nb=document.querySelectorAll(".tnq-n"),ni;
     for(ni=0;ni<nb.length;ni++)nb[ni].setAttribute("aria-pressed",(+nb[ni].getAttribute("data-noi"))===tnS.noi?"true":"false");
-    if(mw){mw.hidden=tnDevs.length<2;if(tnDevs.length>1&&ms.getAttribute("data-n")!==String(tnDevs.length)+tnS.dev){
-      mh='<option value="">Varsayılan</option>';for(ni=0;ni<tnDevs.length;ni++)mh+='<option value="'+tnDevs[ni].v.replace(/"/g,"")+'">'+tnDevs[ni].l.replace(/[<>&"]/g,"")+'</option>';
-      ms.innerHTML=mh;ms.value=tnS.dev;ms.setAttribute("data-n",String(tnDevs.length)+tnS.dev);}}
     $u("tnQ53").setAttribute("aria-pressed",tnS.sys==="53"?"true":"false");
     $u("tnQ79").setAttribute("aria-pressed",tnS.sys==="79"?"true":"false");
     if(v)v.setAttribute("data-tm",tnS.tm);
@@ -732,7 +729,7 @@
   (function(){
     $u("tnQ53").addEventListener("click",function(){tnSysSet("53");});
     Array.prototype.forEach.call(document.querySelectorAll(".tnq-n"),function(b){b.addEventListener("click",function(){tnS.noi=+b.getAttribute("data-noi");tnSave();tnQUi();});});
-    $u("tnQMic").addEventListener("change",function(){tnS.dev=this.value;tnSave();if(tnMs){tnStopMic();setTimeout(tnStartMic,200);}tnQUi();});
+
     $u("tnQ79").addEventListener("click",function(){tnSysSet("79");});
     $u("tnTourSkip").addEventListener("click",tnTourClose);
     $u("tnTourNext").addEventListener("click",function(){if(tnTourI>=TN_TOUR.length-1)tnTourClose();else{tnTourI++;tnTourShow();}});
