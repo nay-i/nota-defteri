@@ -1,0 +1,1 @@
+- [2026-12-26.25] yeni taban sürüm: 2026-12-26.24 + Akort: okuma kutusu ve alt düğmeler sabit yükseklik, tamburlar boy değiştirmiyor

@@ -1,0 +1,1 @@
+- [2026-12-26.24] yeni taban sürüm: 2026-12-26.23 + Akort: site rengine uyumlu vişne/bordo gövde, yüksek kontrastlı düğmeler

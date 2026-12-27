@@ -318,3 +318,42 @@ html.tn-fs,html.tn-fs body{overflow:hidden}
 #tnOpt .tnm-ob b{display:block;font-size:16px}#tnOpt .tnm-ob small{display:block;opacity:.75;font-size:13px}
 #tnOpt .tnm-ob[aria-pressed=true]{background:rgba(23,128,58,.14);box-shadow:inset 4px 0 0 #17803a}
 /* ==[/ÖZELLİK: akort · açık ahşap ve pirinç]== */
+
+/* ==[ÖZELLİK: akort · site rengine uyumlu vişne/bordo gövde]== */
+#v-akort .tnx{color:#f6e9c8;
+  background:repeating-linear-gradient(91deg,rgba(0,0,0,0) 0 2px,rgba(0,0,0,.18) 2px 3px,rgba(255,200,200,.04) 3px 6px),
+    repeating-linear-gradient(88deg,#7a1a38 0 9px,#6e1631 9px 15px,#82203f 15px 24px,#66122c 24px 30px),#6f1832;
+  box-shadow:0 8px 20px rgba(40,5,15,.55),inset 0 0 30px rgba(30,0,10,.6)}
+#v-akort .tnx-mid{background:linear-gradient(#3a0a19,#5a1228 45%,#4a0e21);
+  box-shadow:inset 0 4px 12px rgba(0,0,0,.8),inset 0 -1px 2px rgba(255,190,200,.25),0 1px 0 rgba(255,200,210,.35)}
+#v-akort .tnx-chip{background:linear-gradient(#fffaf0,#f1e4c4 50%,#d9c38f);border-color:#e0bd5a;color:#4a0e1e;
+  box-shadow:0 3px 5px rgba(20,0,5,.7),inset 0 2px 2px rgba(255,255,255,.95),inset 0 -2px 3px rgba(120,80,20,.3)}
+#v-akort .tnx-title,#v-akort .tnx-i{box-shadow:0 3px 5px rgba(20,0,5,.7),inset 0 2px 2px rgba(255,255,255,.85)}
+#v-akort .tnx-rd,#v-akort .tnx-vm{box-shadow:0 0 0 3px #e0bd5a,0 0 0 5px #7a5a18,0 5px 9px rgba(20,0,5,.7),inset 0 3px 8px rgba(0,0,0,.3)}
+#v-akort .tnx-bot .tnx-b{color:#f6e9c8;text-shadow:0 1px 2px rgba(0,0,0,.8)}
+#v-akort .tnx-bot .tnx-b[aria-pressed=true]{color:#9df08a}
+#v-akort .tnx-bot .tnx-pw .pw,#v-akort .tnx-bot .tnx-lvw .sp{box-shadow:0 5px 8px rgba(20,0,5,.75),0 0 0 3px #e0bd5a,inset 0 0 0 5px rgba(0,0,0,.12)}
+#v-akort .tnx-bot .tnx-lock{box-shadow:0 4px 8px rgba(20,0,5,.75),inset 0 1px 1px rgba(255,255,255,.7)}
+#v-akort .tnx-bot .tnx-lvw .tnx-lv i{background:#a88a62}
+#v-akort .tnx .tnst{color:#f6e9c8;text-shadow:0 1px 2px rgba(0,0,0,.8)}
+#v-akort .tnx .tnst.ok{color:#9df08a}#v-akort .tnx .tnst.lo,#v-akort .tnx .tnst.hi{color:#ffc27a}
+#v-akort .tnx::before,#v-akort .tnx::after{box-shadow:0 1px 2px rgba(0,0,0,.9)}
+/* pencereler ve alt menüler */
+#v-akort .tnm-c h2{background:var(--bar,#5a0f26);color:#fff}
+#v-akort .tnm-c .btn.primary,#tnOpt .btn.primary{background:var(--bar,#5a0f26);border-color:var(--bar,#5a0f26);color:#fff}
+#tnOpt .tnm-ob[aria-pressed=true]{background:rgba(107,21,48,.14);box-shadow:inset 4px 0 0 var(--burg,#6b1530)}
+.tnm-c h2{background:var(--bar,#5a0f26)}
+#v-akort details.nx-d{border-color:#6b1530}
+#v-akort details.nx-d>summary{background:linear-gradient(#7a1a38,#5a0f26);color:#fff;border-radius:10px;padding:12px 14px;box-shadow:0 2px 4px rgba(40,5,15,.4)}
+#v-akort details.nx-d>summary small{color:#f1d9a8}
+/* ==[/ÖZELLİK: akort · site rengine uyumlu vişne/bordo gövde]== */
+
+/* ==[ÖZELLİK: akort · okuma kutusu sabit yükseklik (tamburlar boy değiştirmesin)]== */
+#v-akort .tnx-rd{height:150px;box-sizing:border-box;grid-template-rows:auto auto auto auto;align-content:start;overflow:hidden}
+#v-akort .tnx-rd .rd-l{height:46px;overflow:hidden}
+#v-akort .tnx-rd .rd-r{height:46px;overflow:hidden}
+#v-akort .tnx-rd .tnx-oct{height:24px;overflow:hidden}
+#v-akort .tnx-rd .tnx-hzl{height:16px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;display:block}
+#v-akort .tnx .tnx-rd #tnSub2{height:16px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#v-akort .tnx-bot .tnx-b{height:96px;justify-content:flex-start}
+#v-akort .tnx .tnst{height:20px;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
