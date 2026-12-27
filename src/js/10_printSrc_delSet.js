@@ -56,7 +56,7 @@
       });
       LAY.meas.forEach(function(m){
         var b=bands[m.r],a,z;if(!b||!m.n)return;a=notes[m.i0];z=notes[m.i0+m.n-1];
-        if(a.v||a.sg||z.fn||z.dc||z.ds)b.top=Math.min(b.top,Y1-36);
+        if(a.v||a.sg||z.se||z.fn||z.dc||z.ds)b.top=Math.min(b.top,Y1-36);
       });
       bands.forEach(function(b){b.top=Math.floor(b.top-1);b.bot=Math.ceil(b.bot+1);b.h=b.bot-b.top;});
       if(hasT){var tb=document.getElementById("ttlBlk"),ln=Math.max(1,tb.querySelectorAll(".trr > div").length);titleMm=1+(tb.querySelector(".tp")?3.7:0)+(tb.querySelector(".tt1")?7.8:0)+(tb.querySelector(".tt2")?5.4:0)+(ln*26+8)/5.905+(tb.querySelector(".ts")?4.7:0);}
@@ -262,7 +262,7 @@
     function mv(n,e){var n2=n+d,e2=e+I-(na(n2)-na(n));if(OK.indexOf(Math.abs(e2))<0)warn=1;return [n2,e2];}
     var nk=[0,0,0,0,0,0,0],j,q;
     for(j=0;j<7;j++){q=mv(j,key[j]);nk[md(q[0])]=q[1];}
-    var nn=notes.map(function(o){if(o.r===1)return o;var p=mv(o.n,eff(o));var z={n:p[0],k:(p[1]===nk[md(p[0])]?0:(p[1]===0?"n":p[1])),d:o.d};if(o.p)z.p=o.p;if(o.tr)z.tr=1;if(o.s)z.s=1;if(o.t)z.t=1;if(o.rs)z.rs=1;if(o.re)z.re=1;if(o.v)z.v=o.v;if(o.w){z.w=o.w;if(o.wh)z.wh=1;}if(o.sg)z.sg=1;if(o.fn)z.fn=1;if(o.dc)z.dc=1;if(o.ds)z.ds=1;if(o.fe)z.fe=1;if(o.stc)z.stc=1;if(o.dy)z.dy=o.dy;if(o.nf)z.nf=1;if(o.sy)z.sy=o.sy;if(o.bl)z.bl=o.bl;if(o.bm)z.bm=o.bm;if(o.be)z.be=1;return z;});
+    var nn=notes.map(function(o){if(o.r===1)return o;var p=mv(o.n,eff(o));var z={n:p[0],k:(p[1]===nk[md(p[0])]?0:(p[1]===0?"n":p[1])),d:o.d};if(o.p)z.p=o.p;if(o.tr)z.tr=1;if(o.s)z.s=1;if(o.t)z.t=1;if(o.rs)z.rs=1;if(o.re)z.re=1;if(o.v)z.v=o.v;if(o.w){z.w=o.w;if(o.wh)z.wh=1;}if(o.sg)z.sg=1;if(o.se)z.se=1;if(o.fn)z.fn=1;if(o.dc)z.dc=1;if(o.ds)z.ds=1;if(o.fe)z.fe=1;if(o.stc)z.stc=1;if(o.dy)z.dy=o.dy;if(o.nf)z.nf=1;if(o.sy)z.sy=o.sy;if(o.bl)z.bl=o.bl;if(o.bm)z.bm=o.bm;if(o.be)z.be=1;return z;});
     var ns=nn.filter(function(o){return o.r!==1});
     if(ns.length){
       var mn=Math.min.apply(null,ns.map(function(o){return o.n})),mx=Math.max.apply(null,ns.map(function(o){return o.n}));

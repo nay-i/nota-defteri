@@ -1,6 +1,6 @@
 /* ==[ÖZELLİK: sağ tık menüsü · fare ile sürükleyerek seçim · Ctrl kısayolları]== */
   (function(){
-    var menu=null,dn=null,dragged=false,supp=0;
+    var menu=null,dn=null,dragged=false,supp=0,lpT=0,lp=false,lpS=null,lpE=null;
     function geo(e){var r=ed.getBoundingClientRect(),vy=(e.clientY-r.top)*(ed.viewBox.baseVal.height/r.height),vx=(e.clientX-r.left)*(720/r.width),
       row=Math.min(Math.max(0,Math.floor(vy/ROW)),LAY.rows-1);return {vx:vx,row:row,ly:vy-row*ROW};}
     function hitNote(g){var bi=-1,bd=1e9,i,p,o,cy,dx,dy,q;
@@ -48,7 +48,7 @@
     }
     ed.addEventListener("contextmenu",function(e){
       if(e.target.closest&&e.target.closest(".bdr,.bdn"))return;
-      e.preventDefault();if(!notes.length&&!clip.length)return;
+      e.preventDefault();if(lp||Date.now()<supp)return;if(!notes.length&&!clip.length)return;
       if(notes.length){var g=geo(e),bi=hitNote(g);
         if(bi>=0){if(!(selA>=0&&bi>=selA&&bi<=selB)){if(!selMode)selEnter();selA=selB=selAnc=bi;draw();selUpd();}}
         else{var m=measAt(g);if(m&&!(selA>=0&&m.i0>=selA&&m.i0<=selB)){if(!selMode)selEnter();selA=m.i0;selB=m.i0+m.n-1;selAnc=selA;draw();selUpd();}}}
@@ -59,19 +59,36 @@
     /* fareyle sürükleyerek aralık seçimi */
     ed.addEventListener("pointerdown",function(e){
       dn=null;dragged=false;
+      if(e.pointerType==="touch"){lpOff();
+        if(!notes.length||delMode||(e.target.closest&&e.target.closest(".bdr,.bdn")))return;
+        lpS={x:e.clientX,y:e.clientY};lpE=lpS;
+        lpT=setTimeout(function(){lpT=0;var g=geo({clientX:lpS.x,clientY:lpS.y}),a=hitNote(g);if(a<0)a=nearX(g);if(a<0)return;
+          var had=selMode&&selA>=0;if(!selMode)selEnter();
+          if(had&&(a<selA||a>selB)){selA=Math.min(selAnc,a);selB=Math.max(selAnc,a);}else{selA=selB=selAnc=a;}
+          lp=true;draw();selUpd();try{navigator.vibrate&&navigator.vibrate(20);}catch(x){}},380);
+        return;}
       if(e.pointerType!=="mouse"||e.button!==0||!notes.length||delMode)return;
       if(e.target.closest&&e.target.closest(".bdr,.bdn"))return;
       var g=geo(e),a=hitNote(g);if(a<0)a=nearX(g);if(a<0)return;
       dn={x:e.clientX,y:e.clientY,a:a};
     });
+    function lpOff(){if(lpT){clearTimeout(lpT);lpT=0;}}
     ed.addEventListener("pointermove",function(e){
+      if(e.pointerType==="touch"){lpE={x:e.clientX,y:e.clientY};
+        if(!lp){if(lpT&&lpS&&Math.abs(e.clientX-lpS.x)+Math.abs(e.clientY-lpS.y)>10)lpOff();return;}
+        var ti=nearX(geo(e));if(ti>=0){selA=Math.min(selAnc,ti);selB=Math.max(selAnc,ti);draw();selUpd();}return;}
       if(!dn||!(e.buttons&1))return;
       if(!dragged){if(Math.abs(e.clientX-dn.x)+Math.abs(e.clientY-dn.y)<10)return;dragged=true;if(!selMode)selEnter();}
       var i=nearX(geo(e));if(i<0)return;
       selAnc=dn.a;selA=Math.min(dn.a,i);selB=Math.max(dn.a,i);draw();selUpd();
     });
-    function up(){if(dragged)supp=Date.now()+80;dn=null;dragged=false;}
+    function up(e){lpOff();
+      if(lp){lp=false;supp=Date.now()+500;
+        if(e&&e.type==="pointerup"&&lpE)setTimeout(function(){mkMenu({clientX:Math.min(lpE.x,innerWidth-250),clientY:Math.max(10,lpE.y-200)});},60);
+        dn=null;dragged=false;return;}
+      if(dragged)supp=Date.now()+80;dn=null;dragged=false;}
     ed.addEventListener("pointerup",up);ed.addEventListener("pointercancel",up);
+    ed.addEventListener("touchmove",function(e){if(lp&&e.cancelable)e.preventDefault();},{passive:false});
     ed.addEventListener("click",function(e){if(Date.now()<supp){e.stopImmediatePropagation();e.preventDefault();}},true);
     /* Ctrl kısayolları (yalnızca Yazım sekmesinde, yazı alanı dışındayken) */
     document.addEventListener("keydown",function(e){

@@ -1,0 +1,1 @@
+- [2026-12-26.13] yeni taban sürüm: 2026-12-26.12 + Akort: gürültülü ortamda çalgıya odaklanma (dar bant süzgeç, ses eşiği, kararlılık), mikrofon seçimi

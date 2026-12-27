@@ -1,0 +1,1 @@
+- [2026-12-26.14] yeni taban sürüm: 2026-12-26.13 + Akort: Serbest dinle / Tel akortla kipleri, ilk açılış tanıtımı, yön ipucu (tiz/pes, mandal), perdeye kilitle yazısı

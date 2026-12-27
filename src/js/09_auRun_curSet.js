@@ -224,6 +224,7 @@
     act("rpS",function(m){var o=notes[m.i0];if(o.rs){delete o.rs;return false;}o.rs=1;return true;},"Tekrar başı eklendi","Tekrar başı kaldırıldı");
     act("rpE",function(m){var o=notes[m.i0+m.n-1];if(o.re){delete o.re;return false;}o.re=1;return true;},"Tekrar sonu eklendi","Tekrar sonu kaldırıldı");
     act("mSg",function(m){var o=notes[m.i0];if(o.sg){delete o.sg;return false;}o.sg=1;return true;},"Segno eklendi","Segno kaldırıldı");
+    act("mSe",function(m){var o=notes[m.i0+m.n-1];if(o.se){delete o.se;return false;}o.se=1;return true;},"Segno (ölçü sonu) eklendi","Segno (ölçü sonu) kaldırıldı");
     act("mFn",function(m){var o=notes[m.i0+m.n-1];if(o.fn){delete o.fn;return false;}o.fn=1;return true;},"Fine eklendi","Fine kaldırıldı");
     act("mDc",function(m){var o=notes[m.i0+m.n-1];if(o.dc){delete o.dc;return false;}o.dc=1;delete o.ds;return true;},"D.C. eklendi","D.C. kaldırıldı");
     act("mDs",function(m){var o=notes[m.i0+m.n-1];if(o.ds){delete o.ds;return false;}o.ds=1;delete o.dc;if(!notes.some(function(x){return x.sg;}))inf.textContent="Segno yok: D.S. şimdilik başa döner. Önce bir ölçüye Segno ekleyin.";return true;},"D.S. eklendi","D.S. kaldırıldı");

@@ -1,0 +1,1 @@
+- [2026-12-26.11] yeni taban sürüm: 2026-12-26.10 + Boş son satır kaldırıldı; Segno sonu; telefonda uzun basıp sürükleyerek nota seçimi ve işlem menüsü

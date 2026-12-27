@@ -133,7 +133,7 @@
   }
   function plSeq(){
     var me=LAY.meas,nm=me.length,out=[],i=0,start=0,pass=1,lastV=0,skipRs=false,done={},g=0,mm,a,z,j,v,jumped=false,sgM=0;
-    for(j=0;j<nm;j++)if(me[j].n&&notes[me[j].i0].sg){sgM=j;break;}
+    for(j=0;j<nm;j++){if(me[j].n&&notes[me[j].i0].sg){sgM=j;break;}if(me[j].n&&notes[me[j].i0+me[j].n-1].se){sgM=Math.min(j+1,nm-1);break;}}
     function mv(k){return me[k].n?(notes[me[k].i0].v||0):0;}
     while(i<nm&&g++<4000){
       mm=me[i];if(!mm.n){i++;continue;}

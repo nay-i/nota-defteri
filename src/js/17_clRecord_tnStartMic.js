@@ -134,7 +134,7 @@
 
   /* ==[ÖZELLİK: akort (ney) · Claude]== */
 /*TN-DSP*/
-function tnDetect(buf,sr){
+function tnDetect(buf,sr,opt){
   var N=2560,tmax=Math.min(Math.floor(sr/55),buf.length-N-2),tmin=Math.max(6,Math.floor(sr/2400)),i,t,mean=0,rms=0,off,x;
   if(tmax<tmin+4)return null;
   off=buf.length-N-tmax-1;
@@ -165,6 +165,10 @@ function tnDetect(buf,sr){
     }
   }
   if(inReg&&pt>=tmin&&pk>0){reg.push([pt,pk]);if(pk>best)best=pk;}
+  if(opt&&opt.f0){/* odak: yalnızca hedef sese (herhangi bir oktavda) yakın dönemleri kabul et */
+    reg=reg.filter(function(r){var cc=1200*Math.log(sr/r[0]/opt.f0)/Math.LN2;cc=((cc%1200)+1800)%1200-600;return Math.abs(cc)<=opt.w;});
+    best=-1;for(i=0;i<reg.length;i++)if(reg[i][1]>best)best=reg[i][1];
+  }
   if(best<0.5||!reg.length)return null;
   var c=null;
   for(i=0;i<reg.length;i++)if(reg[i][1]>=0.88*best){c=reg[i];break;}

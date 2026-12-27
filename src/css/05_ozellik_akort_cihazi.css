@@ -205,3 +205,21 @@ html.tn-fs,html.tn-fs body{overflow:hidden}
 #v-akort .tnx-top .tnx-title{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 #v-akort .tnx-lock{white-space:nowrap}
 /* ==[/ÖZELLİK: akort · sabit yerleşim]== */
+
+/* ==[ÖZELLİK: akort · sade kip, tanıtım, yön ipucu]== */
+.tnq{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:4px 0 6px}
+.tnq-b{display:flex;flex-direction:column;gap:2px;align-items:center;text-align:center;min-height:40px;padding:6px 10px;border:2px solid #3b4538;border-radius:10px;background:#1d221c;color:#e8e4cf;cursor:pointer;font:inherit}
+.tnq-b b{font-size:15px}.tnq-b small{font-size:12px;opacity:.75;line-height:1.25}
+.tnq-b[aria-pressed=true]{border-color:var(--accent);box-shadow:0 0 0 2px var(--accent) inset}
+#v-akort .tnx-lock{display:flex;align-items:center;gap:6px;width:auto;height:38px;padding:0 14px;border-radius:19px;font-size:14px}
+#v-akort .tnx-lkl{font-size:14px;font-weight:600}
+#tnDir{min-height:22px;margin-top:2px;font-size:16px;font-weight:600;text-align:center}
+#tnDir.ok{color:#7fd08a}
+#v-akort[data-tm="tel"] .tnx-oct,#v-akort[data-tm="tel"] .tnx-cap{display:none}
+.tnr-b{padding:18px 16px 6px;text-align:center}
+.tnr-i{font-size:54px;line-height:1.1}
+.tnr-b p{margin:10px 0 4px;font-size:17px;line-height:1.4}
+.tnr-d{display:flex;gap:6px;justify-content:center;margin:12px 0 4px}
+.tnr-d i{width:9px;height:9px;border-radius:50%;background:var(--line)}
+.tnr-d i.on{background:var(--accent)}
+/* ==[/ÖZELLİK: akort · sade kip, tanıtım, yön ipucu]== */

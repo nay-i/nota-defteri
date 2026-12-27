@@ -81,7 +81,7 @@
     }
     pos.push({st:acc,m:ms.length-1,x:0,r:0,M:M,gr:GRc});
     (function(){var o1={},o2={};ms.forEach(function(m){if(m.n){o1[m.i0]=1;o2[m.i0+m.n-1]=1;}});
-      notes.forEach(function(o,i){if(!o1[i]){delete o.rs;delete o.v;delete o.sg;delete o.bm;delete o.lb;delete o.lj;delete o.wf;}if(o2[i])delete o.nb;if(!o2[i]){delete o.re;delete o.fn;delete o.dc;delete o.ds;delete o.bl;}});})();
+      notes.forEach(function(o,i){if(!o1[i]){delete o.rs;delete o.v;delete o.sg;delete o.bm;delete o.lb;delete o.lj;delete o.wf;}if(o2[i])delete o.nb;if(!o2[i]){delete o.se;delete o.re;delete o.fn;delete o.dc;delete o.ds;delete o.bl;}});})();
     /* ==[ÖZELLİK: uzun ölçüyü satırlara böl · Claude]== */
     var cap=Math.max(4,Math.floor((710-cs(0,nk)-44)/46)),segs=[],stS={},gg=GR[usl.value]||[4,4,4,4],gs=0;
     stS[0]=1;if(anyBm)for(var q4=0;q4<=400;q4+=4)stS[q4]=1;gg.forEach(function(x){gs+=x;stS[Math.round(gs*4)/4]=1;});
@@ -114,6 +114,9 @@
       if(m.split&&!m.last)row=null;
     });
     /* ==[/ÖZELLİK: uzun ölçüyü satırlara böl]== */
+    var popped=false;
+    if(rows.length>1&&notes.length>0){var lrw=rows[rows.length-1];
+      if(lrw.ms.length===1&&lrw.ms[0].n===0&&!lrw.ms[0].done){rows.pop();popped=true;}}
     var rEnd=[];
     rows.forEach(function(rw,ri){
       var av=710-cs(ri,nk),last=ri===rows.length-1,lm=rw.ms[rw.ms.length-1],
@@ -132,7 +135,7 @@
           /* ==[/ÖZELLİK: ölçü çizgisini sürükle]== */}
       });
     });
-    if(pos[notes.length].x===0){var lr=rows.length-1;pos[notes.length].x=cs(lr,nk)+30;pos[notes.length].r=lr;}
+    if(pos[notes.length].x===0){var lr=rows.length-1,lb=bars.length?bars[bars.length-1]:null;pos[notes.length].x=(popped&&lb&&lb.r===lr)?Math.min(lb.x,706)-4:cs(lr,nk)+30;pos[notes.length].r=lr;}
     return {pos:pos,bars:bars,meas:meas,over:over,ovl:ovl,rows:rows.length,short:short,rEnd:rEnd};
   }
   function grp(st,du,gx){
@@ -334,8 +337,9 @@
         if(z.bl===1)h+='<line x1="'+(xr-5)+'" y1="'+yz+'" x2="'+(xr-5)+'" y2="'+(yz+56)+'" stroke="currentColor" stroke-width="1.4"/>';
         if(z.bl===2)h+='<line x1="'+(xr-8)+'" y1="'+yz+'" x2="'+(xr-8)+'" y2="'+(yz+56)+'" stroke="currentColor" stroke-width="1.4"/><line x1="'+(xr-2)+'" y1="'+yz+'" x2="'+(xr-2)+'" y2="'+(yz+56)+'" stroke="currentColor" stroke-width="4.5"/>';
         if(a.sg)h+='<g transform="translate('+(m.x0+14)+' '+(y-14)+')" stroke="currentColor" fill="currentColor"><path d="M4 -6 C1 -9 -5 -7 -4 -3 C-3 1 3 0 4 4 C5 8 -1 9 -4 6" fill="none" stroke-width="1.8" stroke-linecap="round"/><line x1="7" y1="-8" x2="-7" y2="8" stroke-width="1.2"/><circle cx="-6" cy="-3" r="1.3" stroke="none"/><circle cx="6" cy="4" r="1.3" stroke="none"/></g>';
+        if(z.se)h+='<g transform="translate('+(xr-16)+' '+(yz-14)+')" stroke="currentColor" fill="currentColor"><path d="M4 -6 C1 -9 -5 -7 -4 -3 C-3 1 3 0 4 4 C5 8 -1 9 -4 6" fill="none" stroke-width="1.8" stroke-linecap="round"/><line x1="7" y1="-8" x2="-7" y2="8" stroke-width="1.2"/><circle cx="-6" cy="-3" r="1.3" stroke="none"/><circle cx="6" cy="4" r="1.3" stroke="none"/></g>';
         var tx=z.fn?"Fine":(z.dc?"D.C."+(hasFine?" al Fine":""):(z.ds?"D.S."+(hasFine?" al Fine":""):""));
-        if(tx)h+='<text x="'+(xr-6)+'" y="'+(y-12)+'" text-anchor="end" font-size="13" font-style="italic" font-weight="700" font-family="var(--serif)" fill="currentColor" stroke="none">'+tx+'</text>';
+        if(tx)h+='<text x="'+(xr-(z.se?30:6))+'" y="'+(y-12)+'" text-anchor="end" font-size="13" font-style="italic" font-weight="700" font-family="var(--serif)" fill="currentColor" stroke="none">'+tx+'</text>';
         if(a.v){
           if(cr&&cr.v===a.v&&cr.r===m.r&&cr.k===k-1){cr.x2=m.x0+m.w-2;cr.k=k;}
           else{cr={v:a.v,r:m.r,x1:m.x0+2,x2:m.x0+m.w-2,k:k,first:!(runs.length&&runs[runs.length-1].v===a.v&&runs[runs.length-1].k===k-1)};runs.push(cr);}

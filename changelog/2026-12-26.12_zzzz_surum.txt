@@ -1,0 +1,1 @@
+- [2026-12-26.12] yeni taban sürüm: 2026-12-26.11 + Akort: Kanun çalgı kipi (oktav seçimi), 79 sesli (Yarman 2006) ses sistemi, sabit ses seçimi
