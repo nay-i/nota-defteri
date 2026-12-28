@@ -1,0 +1,1 @@
+- [2026-12-26.31] yeni taban sürüm: 2026-12-26.30 + Akort: tambur elle çevrilirken ataletle dönmeye devam eder, yavaşlayınca en yakın perdeye kilitlenir

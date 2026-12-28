@@ -255,7 +255,7 @@
     tnAnim=0;
     var k=[1,.35,.14][tnS.damp],dt=Math.min(.1,Math.max(.001,(ts-tnLf)/1000)),kk,d,dc,R=tnR(),per=tnCur.per,mk=$u("tnMk");
     tnLf=ts;kk=(k>=1)?1:1-Math.pow(1-k,dt*60);
-    d=tnTgt.u-tnCur.u;if(Math.abs(d)>per/2){tnCur.u=tnTgt.u;d=0;}/* oktav atlayınca tambur doğrudan yeni oktava geçer (adlar oktava göre değişir) */
+    d=tnTgt.u-tnCur.u;if(!tnDragging&&Math.abs(d)>per/2){tnCur.u=tnTgt.u;d=0;}/* oktav atlayınca tambur doğrudan yeni oktava geçer (adlar oktava göre değişir) */
     dc=tnTgt.c-tnCur.c;
     var ds=tnTgt.s-tnCur.s;if(Math.abs(ds)>6){tnCur.s=tnTgt.s;ds=0;}
     if(tnTgt.on&&!tnDragging&&!tnS.out){tnCur.u+=d*kk;tnCur.c+=dc*kk;tnCur.s+=ds*kk;}
@@ -310,6 +310,7 @@
     if(tnS.out){tnPlayUi();return;}
     var i,ids=["tnHz","tnCt","tnJ","tnWrC","tnSndC"];
     tnTgt.on=false;tnLastR=null;
+    if(tnLock!==null&&tnS.mode!=="serbest"){tnCur.s=tnTgt.s=12*Math.log(tnToneF()/tnRefHz())/Math.LN2;tnDrumDraw();}/* 3. tambur kilitli perdenin Batı karşılığını göstersin */
     for(i=0;i<ids.length;i++)$u(ids[i]).textContent="—";
     $u("tnTg").textContent=tnFmt(tnToneF(),2)+" Hz";
     $u("tnNote").textContent="—";$u("tnSub").textContent=tnMs?"Bir ses çalın":"";$u("tnSub2").textContent="";tnDirSet(null);
@@ -675,21 +676,22 @@
     function tnWheelX(e){var r=w.getBoundingClientRect(),k=sc();return (e.clientX-r.left-(r.width-360*k)/2)/k;}
     function sc(){var r=w.getBoundingClientRect();return Math.min(r.width/360,r.height/TNW.H)||1;}
     function serbestHint(){if(!tnS.out&&tnS.mode==="serbest"){$u("tnMsg").textContent="Tamburla hedef perde seçmek için perde veya karar kipini kullanın; serbest (12 ses) kipinde ses verme kipine geçerek tamburu çevirebilirsiniz.";return true;}return false;}
+    var mom=0;
     w.addEventListener("pointerdown",function(e){
       if(serbestHint())return;
-      d={y:e.clientY,u0:tnS.out?tnS.pu:(tnTgt.on?tnTgt.u:tnCur.u),uf:null,w:tnWheelX(e)>=262&&TNW.per===53};
+      if(mom){cancelAnimationFrame(mom);mom=0;}
+      d={smp:[],y:e.clientY,u0:tnS.out?tnS.pu:(tnTgt.on?tnTgt.u:tnCur.u),uf:null,w:tnWheelX(e)>=262&&TNW.per===53};
       tnDragging=true;try{w.setPointerCapture(e.pointerId);}catch(x){}e.preventDefault();
     });
     w.addEventListener("pointermove",function(e){
       if(!d)return;
-      var uf=d.u0+(e.clientY-d.y)/sc()/tnDrumPk();d.uf=uf;
+      var uf=d.u0+(e.clientY-d.y)/sc()/tnDrumPk();d.uf=uf;d.smp.push([performance.now(),uf]);if(d.smp.length>8)d.smp.shift();
       if(tnS.out){tnSetPu(Math.round(uf));tnCur.u=uf;tnDrumDraw();}
       else{tnCur.u=uf;tnDrumDraw();}
       e.preventDefault();
     });
-    function end(e){
-      if(!d)return;var q=d;d=null;tnDragging=false;try{w.releasePointerCapture(e.pointerId);}catch(x){}
-      if(q.uf===null){tnKick();return;}
+    function fin(q){
+      tnDragging=false;
       if(tnS.out){tnSetPu(Math.round(q.uf));tnCur.u=tnS.pu;tnDrumDraw();}
       else if(q.w){
         var S1=Math.round(12*q.uf/53+TNW.ah),uW=(S1-TNW.ah)*53/12;
@@ -697,8 +699,27 @@
         $u("tnHzLine").textContent=tnTargetLine();
         $u("tnMsg").textContent="Batı sesi kilitlendi: "+tnSnd(tnLockF())+". Açmak için kilit düğmesine basın.";
       }
-      else{var u=Math.round(q.uf);tnLockSet(u);tnCur.u=u;tnCur.s=12*u/53+TNW.ah;tnDrumDraw();$u("tnMsg").textContent="Perde kilitlendi: "+tnPd(tnPcOf(u)).ad+". Açmak için kilit düğmesine basın.";}
+      else{var u=Math.round(q.uf);tnLockSet(u);tnCur.u=u;tnTgt.u=u;tnCur.s=12*u/53+TNW.ah;tnDrumDraw();$u("tnMsg").textContent="Perde kilitlendi: "+tnPd(tnPcOf(u)).ad+". Açmak için kilit düğmesine basın.";}
       tnKick();
+    }
+    function end(e){
+      if(!d)return;var q=d;d=null;try{w.releasePointerCapture(e.pointerId);}catch(x){}
+      if(q.uf===null){tnDragging=false;tnKick();return;}
+      var sm=q.smp,n=sm.length,v=0,i=0,now=performance.now(),t0;
+      if(!tnS.out&&n>1&&now-sm[n-1][0]<80){
+        while(i<n-2&&sm[n-1][0]-sm[i][0]>120)i++;
+        t0=sm[n-1][0]-sm[i][0];if(t0>0)v=(sm[n-1][1]-sm[i][1])/t0;/* koma/ms */
+      }
+      if(Math.abs(v)<0.003){fin(q);return;}
+      var last=performance.now(),f=0;
+      function step(ts){
+        var dt=Math.min(40,Math.max(1,ts-last));last=ts;
+        q.uf+=v*dt;v*=Math.exp(-dt/450);
+        tnCur.u=q.uf;tnDrumDraw();
+        if(Math.abs(v)<0.0012){mom=0;fin(q);return;}
+        mom=requestAnimationFrame(step);
+      }
+      mom=requestAnimationFrame(step);
     }
     w.addEventListener("wheel",function(e){
       if(serbestHint())return;
