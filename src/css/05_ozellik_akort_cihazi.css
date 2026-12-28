@@ -357,3 +357,5 @@ html.tn-fs,html.tn-fs body{overflow:hidden}
 #v-akort .tnx .tnx-rd #tnSub2{height:16px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 #v-akort .tnx-bot .tnx-b{height:96px;justify-content:flex-start}
 #v-akort .tnx .tnst{height:20px;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+/* bilgi yazısı üstte açılır, alt düğmeleri kapatmaz */
+#v-akort #tnMsg{bottom:auto;top:max(8px,env(safe-area-inset-top,0px));pointer-events:none;z-index:60}

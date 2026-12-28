@@ -1,0 +1,1 @@
+- [2026-12-26.26] yeni taban sürüm: 2026-12-26.25 + Akort: bilgi yazısı üstte açılıyor, kilit düğmesini kapatmıyor
