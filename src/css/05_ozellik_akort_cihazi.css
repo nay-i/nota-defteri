@@ -359,3 +359,15 @@ html.tn-fs,html.tn-fs body{overflow:hidden}
 #v-akort .tnx .tnst{height:20px;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
 /* bilgi yazısı üstte açılır, alt düğmeleri kapatmaz */
 #v-akort #tnMsg{bottom:auto;top:max(8px,env(safe-area-inset-top,0px));pointer-events:none;z-index:60}
+
+#tnWh .dl{font-size:38px;font-weight:700}
+#tnWh .dla{font-size:30px;font-weight:700}
+#tnWh .dh{font-size:21px;font-weight:700}
+#tnWh .dl,#tnWh .dla,#tnWh .dh{fill:#3b2a0c}
+
+/* ileti: kilit düğmesinin altında, cihazın içinde */
+#v-akort .tnx-bc{flex:1 1 auto;min-width:0;display:flex;flex-direction:column;align-items:stretch;justify-content:flex-start;height:96px;gap:4px}
+#v-akort .tnx-bot .tnx-bc .tnx-lock{flex:0 0 40px;height:40px;width:100%;min-width:0}
+#v-akort .tnx-bot .tnx-b{flex-basis:27%}
+#v-akort .tnx-bc #tnMsg{position:static;transform:none;width:auto;max-width:none;margin:0;padding:3px 6px;background:rgba(20,0,8,.35);border:1px solid rgba(224,189,90,.55);border-radius:8px;color:#fbefcf;font-size:11.5px;line-height:1.2;text-align:center;box-shadow:none;pointer-events:none;overflow:hidden;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:4;flex:1 1 auto;min-height:0}
+#v-akort .tnx-bc #tnMsg:empty{display:block;visibility:hidden}

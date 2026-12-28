@@ -31,10 +31,13 @@
         <span class="pw"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M12 3v8"/><path d="M6.5 6.5a8 8 0 1 0 11 0"/></svg></span>
         <span id="tnMicL">Mikrofonu aç</span>
       </button>
+      <div class="tnx-bc">
       <button type="button" class="tnx-lock" id="tnLk" aria-pressed="false">
         <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2" fill="currentColor"/><path class="lc" d="M8 11V8a4 4 0 0 1 8 0v3" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/><path class="lo" d="M8 11V8a4 4 0 0 1 7.6-1.7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>
         <span class="tnx-lkl" id="tnLkL">Perdeye kilitle</span>
       </button>
+        <p class="tnx-msg" id="tnMsg"></p>
+      </div>
       <button type="button" class="tnx-b tnx-lvw" id="tnMode" aria-pressed="false">
         <span class="tnx-lv" id="tnLv"><i></i><i></i><i></i><i></i></span>
         <svg class="sp" viewBox="0 0 24 24" width="38" height="38" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9.5v5h4l5 4v-13l-5 4z" fill="currentColor"/><path d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/></svg>
@@ -44,7 +47,6 @@
     <div class="tnst" id="tnSt">Mikrofon kapalı</div>
   </div>
   <div class="tnsr" id="tnLive" role="status" aria-live="polite"></div>
-  <p class="note" id="tnMsg" style="text-align:center"></p>
   <input type="file" id="tnFileRec" accept="audio/*" capture hidden>
   <input type="file" id="tnFilePick" accept="audio/*,.wav,.mp3,.m4a,.ogg" hidden>
   <div id="tnRes" style="max-width:480px;margin:8px auto 0"></div>

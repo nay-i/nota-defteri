@@ -130,9 +130,9 @@
   }
   function tnSub(o){o=Math.max(0,Math.min(9,o));return TN_SB.charAt(o);}
   function tnDrumBuild(){
-    var per=tnS.mode==="serbest"?12:53,H=TNW.H,cy=H/2,key=per+"|"+tnS.lang+"|"+H+"|"+tnS.ah,m,pc,e,nat,len,h1="",h2="",h3="",two=per!==12,X1,X2,X3,nm,i,k,p,ah0;
+    var per=tnS.mode==="serbest"?12:53,H=TNW.H,cy=H/2,key=per+"|"+tnS.lang+"|"+H+"|"+tnS.ah+"|"+tnRefHz(),m,pc,e,nat,len,h1="",h2="",h3="",two=per!==12,X1,X2,X3,nm,i,k,p,ah0;
     if(tnWhFor===key)return;tnWhFor=key;
-    X1=two?[8,160]:[8,352];X2=[166,256];X3=[262,352];
+    X1=two?[8,160]:[8,196];X2=two?[166,256]:[202,352];X3=[262,352];
     function face(x0,x1_){
       var w=x1_-x0;
       return '<rect x="'+x0+'" y="2" width="'+w+'" height="'+(H-4)+'" rx="10" fill="url(#tdB)"/><rect x="'+(x0+4)+'" y="6" width="'+(w-8)+'" height="'+(H-12)+'" rx="7" fill="#0c0d0e"/>'+
@@ -147,7 +147,8 @@
     for(m=0;m<per;m++){
       if(per===12){
         nm=TN_NM[m];nat=nm.indexOf("♭")<0&&nm.indexOf("♯")<0;
-        h1+='<g class="dr" data-m="'+m+'"><line class="dt dtN" x1="18" x2="'+(nat?46:34)+'" y1="0" y2="0"/><text class="'+(nat?"dn":"da")+'" x="'+((X1[0]+X1[1])/2+8)+'" y="0">'+tnLetterize(nm)+'</text></g>';
+        h1+='<g class="dr" data-m="'+m+'" data-l="'+tnLetterize(nm)+'"><line class="dt dtN" x1="18" x2="'+(nat?46:34)+'" y1="0" y2="0"/><text class="'+(nat?"dl":"dla")+'" x="'+((X1[0]+X1[1])/2+10)+'" y="0">'+tnLetterize(nm)+'</text></g>';
+        h2+='<g class="dr" data-m="'+m+'"><line class="dt dtN" x1="210" x2="'+(nat?236:224)+'" y1="0" y2="0"/><text class="dh" x="'+((X2[0]+X2[1])/2+12)+'" y="0"></text></g>';
         continue;
       }
       pc=(40+m)%53;e=TN_PD[pc];nat=TN_NAT.indexOf(pc)>=0;len=nat?30:(e?18:9);
@@ -168,11 +169,12 @@
       '<linearGradient id="tdS" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3a2508" stop-opacity=".42"/><stop offset=".22" stop-color="#3a2508" stop-opacity=".05"/><stop offset=".5" stop-opacity="0"/><stop offset=".78" stop-color="#3a2508" stop-opacity=".05"/><stop offset="1" stop-color="#3a2508" stop-opacity=".42"/></linearGradient>'+
       '<linearGradient id="tdH" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#3a2508" stop-opacity=".55"/><stop offset=".10" stop-color="#3a2508" stop-opacity=".16"/><stop offset=".22" stop-color="#fff" stop-opacity=".25"/><stop offset=".26" stop-color="#fff" stop-opacity=".85"/><stop offset=".29" stop-color="#fff" stop-opacity=".25"/><stop offset=".42" stop-color="#fff" stop-opacity=".05"/><stop offset=".72" stop-color="#3a2508" stop-opacity=".10"/><stop offset=".92" stop-color="#3a2508" stop-opacity=".38"/><stop offset="1" stop-color="#3a2508" stop-opacity=".6"/></linearGradient>'+
       ["tnD1","tnD2","tnD3"].map(function(q){return '<pattern id="kn'+q+'" width="6" height="4" patternUnits="userSpaceOnUse"><rect width="6" height="4" fill="#b99a52"/><rect width="6" height="1.6" fill="#f4e3a8"/><rect y="2.6" width="6" height="1.4" fill="#6f5718" opacity=".7"/></pattern>';}).join("")+
-      clip("tdC1",X1[0],X1[1])+(two?clip("tdC2",X2[0],X2[1])+clip("tdC3",X3[0],X3[1]):'')+'</defs>'+
-      drum("tnD1","tdC1",X1[0],X1[1],h1)+(two?drum("tnD2","tdC2",X2[0],X2[1],h2)+drum("tnD3","tdC3",X3[0],X3[1],h3):'');
+      clip("tdC1",X1[0],X1[1])+clip("tdC2",X2[0],X2[1])+(two?clip("tdC3",X3[0],X3[1]):'')+'</defs>'+
+      drum("tnD1","tdC1",X1[0],X1[1],h1)+drum("tnD2","tdC2",X2[0],X2[1],h2)+(two?drum("tnD3","tdC3",X3[0],X3[1],h3):'');
     TNW.rows=Array.prototype.slice.call($u("tnRot").querySelectorAll(".dr")).map(function(g){
       var ii=g.getAttribute("data-i"),pp=g.getAttribute("data-pc");
-      return {g:g,m:+g.getAttribute("data-m"),s:g.hasAttribute("data-s")?+g.getAttribute("data-s"):null,i:ii===null?-1:+ii,tx:ii===null?null:g.querySelector("text"),o:-99,nt:pp===null?null:g.querySelector("text"),pc:+pp,p:-999};
+      var lb=g.getAttribute("data-l"),tt=g.querySelectorAll("text");
+      return {lb:lb,lt:lb?tt[0]:null,ht:(lb===null&&per===12)?tt[0]:null,g:g,m:+g.getAttribute("data-m"),s:g.hasAttribute("data-s")?+g.getAttribute("data-s"):null,i:ii===null?-1:+ii,tx:ii===null?null:g.querySelector("text"),o:-99,nt:pp===null?null:g.querySelector("text"),pc:+pp,p:-999};
     });
     $u("tnPtr").setAttribute("d","M0 "+cy+"l10-8v16zM360 "+cy+"l-10-8v16z");
     TNW.kn=["tnD1","tnD2","tnD3"].map(function(q){return document.getElementById("kn"+q);});
@@ -207,6 +209,12 @@
       c=Math.cos(a*rad);
       r.g.setAttribute("transform","translate(0 "+(TNW.H/2-TNW.R*Math.sin(a*rad)).toFixed(1)+") scale(1 "+c.toFixed(3)+")");
       r.g.setAttribute("opacity",(0.2+0.8*c*c).toFixed(2));r.g.removeAttribute("visibility");
+      if(per===12&&(r.lt||r.ht)){/* 12 sesli: harf+oktav ve Hz */
+        n=Math.round(u+d);
+        if(r.p!==n){r.p=n;o=4+Math.floor((n+9)/12);
+          if(r.lt)r.lt.textContent=r.lb+tnSub(o);
+          else{var hf=tnRefHz()*Math.pow(2,n/12);r.ht.textContent=tnFmt(hf,hf<100?2:1)+" Hz";}}
+      }
       if(r.nt){/* perde adı: satırın karar sesine göre gerçek yüksekliğine (oktavına) göre */
         n=Math.round(u+d);
         if(r.p!==n){r.p=n;r.nt.textContent=tnPerdeAd(n,r.pc);}
@@ -687,9 +695,9 @@
         var S1=Math.round(12*q.uf/53+TNW.ah),uW=(S1-TNW.ah)*53/12;
         tnLockSet(Math.round(uW));tnLockW=uW;tnCur.u=uW;tnCur.s=S1;tnTgt.u=uW;tnDrumDraw();
         $u("tnHzLine").textContent=tnTargetLine();
-        $u("tnMsg").textContent="Hedef Batı sesi seçildi ve kilitlendi: "+tnSnd(tnLockF())+". Kilidi kaldırmak için kilit düğmesine basın.";
+        $u("tnMsg").textContent="Batı sesi kilitlendi: "+tnSnd(tnLockF())+". Açmak için kilit düğmesine basın.";
       }
-      else{var u=Math.round(q.uf);tnLockSet(u);tnCur.u=u;tnCur.s=12*u/53+TNW.ah;tnDrumDraw();$u("tnMsg").textContent="Hedef perde seçildi ve kilitlendi: "+tnPd(tnPcOf(u)).ad+". Kilidi kaldırmak için kilit düğmesine basın.";}
+      else{var u=Math.round(q.uf);tnLockSet(u);tnCur.u=u;tnCur.s=12*u/53+TNW.ah;tnDrumDraw();$u("tnMsg").textContent="Perde kilitlendi: "+tnPd(tnPcOf(u)).ad+". Açmak için kilit düğmesine basın.";}
       tnKick();
     }
     w.addEventListener("wheel",function(e){
@@ -718,7 +726,7 @@
   /* ==[ÖZELLİK: akort · kip düğmeleri ve ilk açılış tanıtımı]== */
   function tnQUi(){
     var v=$u("v-akort");
-    $u("tnCSys").textContent=(tnS.sys==="79"?"79 sesli":"53 koma")+" ▾";
+    $u("tnCSys").textContent=(tnS.mode==="serbest"?"12 sesli (Batı)":(tnS.sys==="79"?"79 sesli":"53 koma"))+" ▾";
     $u("tnCNoi").textContent=["Sessiz","Gürültülü","Kalabalık"][tnS.noi]+" ▾";
     if(v)v.setAttribute("data-tm",tnS.tm);
   }
@@ -734,10 +742,10 @@
     });
     $u("tnOpt").hidden=false;
   }
-  function tnSysSet(v){tnS.sys=v;tnLock=null;tnSave();tnUi();$u("tnMsg").textContent=v==="79"?"79 sesli sistem (Yarman 2006). Sabit tutulan sesi ⓘ ayarlarından seçebilirsiniz.":"53 koma (Arel–Ezgi–Uzdilek).";}
+  function tnSysSet(v){tnS.sys=v;if(tnS.mode==="serbest"){tnS.mode="perde";tnS.out=0;}tnS.tm="tel";tnLock=null;tnSave();tnUi();$u("tnMsg").textContent=v==="79"?"79 sesli sistem (Yarman 2006). Sabit tutulan sesi ⓘ ayarlarından seçebilirsiniz.":"53 koma (Arel–Ezgi–Uzdilek).";}
   function tnQSet(m){
     var first=!tnS.tm;
-    tnS.tm=m;
+    tnS.tm="tel";
     if(m==="ser"){tnS.mode="serbest";tnS.out=0;tnLock=null;}
     else{if(tnS.mode==="serbest")tnS.mode="perde";tnS.out=0;tnLock=null;}
     tnS.view="yaz";
@@ -757,8 +765,9 @@
   function tnTourClose(){$u("tnTour").hidden=true;try{localStorage.setItem("nd-akort-tur","1");}catch(e){}}
   (function(){
     $u("tnCSys").addEventListener("click",function(){tnOptOpen("Ses sistemi",[
-      {t:"53 koma",d:"Arel–Ezgi–Uzdilek: klasik Türk müziği perdeleri",on:tnS.sys==="53",fn:function(){tnSysSet("53");}},
-      {t:"79 sesli",d:"Yarman (2006): kanun ve ney için 79 sesli düzen",on:tnS.sys==="79",fn:function(){tnSysSet("79");}}]);});
+      {t:"12 sesli (Batı)",d:"Eşit aralıklı Batı sesleri; harf ve frekans tamburları birlikte",on:tnS.mode==="serbest",fn:function(){tnQSet("ser");}},
+      {t:"53 koma",d:"Arel–Ezgi–Uzdilek: klasik Türk müziği perdeleri",on:tnS.mode!=="serbest"&&tnS.sys==="53",fn:function(){tnSysSet("53");}},
+      {t:"79 sesli",d:"Yarman (2006): kanun ve ney için 79 sesli düzen",on:tnS.mode!=="serbest"&&tnS.sys==="79",fn:function(){tnSysSet("79");}}]);});
     $u("tnCNoi").addEventListener("click",function(){tnOptOpen("Ortam",[
       {t:"Sessiz",d:"Sakin ortam: duyulan her sesi en yakın perdeye göre ölçer",on:tnS.noi===0,fn:function(){tnS.noi=0;tnSave();tnQUi();}},
       {t:"Gürültülü",d:"Yakındaki sesi dinler; ilk ses sabit kalınca perdeye kilitlenir",on:tnS.noi===1,fn:function(){tnS.noi=1;tnSave();tnQUi();}},
