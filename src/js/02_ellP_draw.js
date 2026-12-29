@@ -167,7 +167,7 @@
   }
   function draw(){
     var ks=[],j,r,i;
-    ROW=170+16*(lyMaxV()-1);
+    ROW=170+16*(lyLines()-1);
     if(typeof lyrRefresh==="function")setTimeout(lyrRefresh,0);
     cleanTies();
     for(j=0;j<7;j++)if(key[j])ks.push(j);
@@ -267,7 +267,19 @@
     (function(){
       var ex=function(t){return String(t).replace(/[&<>]/g,function(c){return c==="&"?"&amp;":(c==="<"?"&lt;":"&gt;");});},
           T=function(x,y,fs,t){return '<text x="'+x+'" y="'+y+'" text-anchor="middle" font-size="'+fs+'" '+lyAttr()+' fill="currentColor" stroke="none">'+t+'</text>';},
-          mOf=function(i){var q,m;for(q=0;q<LAY.meas.length;q++){m=LAY.meas[q];if(i>=m.i0&&i<m.i0+m.n)return q;}return -1;},V,vl=lyMaxV();
+          mOf=function(i){var q,m;for(q=0;q<LAY.meas.length;q++){m=LAY.meas[q];if(i>=m.i0&&i<m.i0+m.n)return q;}return -1;},V,vl=lyLines();
+      if(lyOn){/* söz cetveli: her hece için kareli defter gözü */
+        var tgL=lyrTargets();
+        tgL.forEach(function(ci,q){
+          var pc=LAY.pos[ci],dmin=60,nb,vv,xw,yy0;
+          [tgL[q-1],tgL[q+1]].forEach(function(nj){if(nj===undefined)return;nb=LAY.pos[nj];if(nb.r===pc.r)dmin=Math.min(dmin,Math.abs(nb.x-pc.x));});
+          xw=Math.max(18,Math.min(46,dmin-3));
+          for(vv=1;vv<=vl;vv++){
+            yy0=Y0+pc.r*ROW+46+(vv-1)*16-12;
+            h+='<rect x="'+(pc.x-xw/2)+'" y="'+yy0+'" width="'+xw+'" height="16" rx="2" fill="'+(ci===lyAt&&vv===lyVv?'rgba(255,214,90,.55)':'rgba(128,128,128,.07)')+'" stroke="'+(ci===lyAt&&vv===lyVv?'#b8860b':'#9a9a9a')+'" stroke-width="'+(ci===lyAt&&vv===lyVv?1.6:.6)+'"/>';
+          }
+        });
+      }
       if(vl>1)for(V=1;V<=vl;V++)for(j=0;j<LAY.rows;j++)h+=T(13,Y0+j*ROW+46+(V-1)*16,11,V+".").replace('fill="currentColor"','fill="currentColor" opacity=".6"');
       for(V=1;V<=vl;V++)notes.forEach(function(o,i){
         var w=lyW(o,V),wh=lyH(o,V);
@@ -378,7 +390,7 @@
     if(bh)h+='<g fill="currentColor" stroke="none">'+bh+'</g>';
     if(!notes.length)h+='<text class="lbl" x="250" y="94">Nota eklemek için porteye dokunun</text>';
     ed.setAttribute("viewBox","0 0 720 "+rows*ROW);
-    ed.innerHTML=yh+h;updRem();updChips();curUpd();updTtl();
+    ed.innerHTML=yh+h;updRem();updChips();curUpd();updTtl();if(lyOn)lyPlace();
     dat.value=JSON.stringify(notes);
     var l=null;for(i=notes.length-1;i>=0;i--)if(notes[i].r!==1){l=notes[i];break;}
     var kt=ks.map(function(s){return NM[s]+" "+ac(key[s])}).join(", ");

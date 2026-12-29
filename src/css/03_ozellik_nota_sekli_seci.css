@@ -198,3 +198,5 @@ details.more summary::-webkit-details-marker{display:none}
 .morep .mk .btn{white-space:normal;line-height:1.15}
 .morep>.btn,.morep>input,.morep>select{min-width:0;max-width:100%;box-sizing:border-box}
 .morep{grid-template-columns:minmax(0,1fr)}.morep>*{min-width:0}
+
+#chLy[aria-pressed="true"]{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
