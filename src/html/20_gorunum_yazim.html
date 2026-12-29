@@ -7,6 +7,7 @@
       <button class="chip" type="button" id="chKr" aria-expanded="false" aria-controls="setBox"></button>
       <button class="chip" type="button" id="chTp" aria-expanded="false" aria-controls="setBox"></button>
       <button class="chip" type="button" id="chTt" aria-expanded="false" aria-controls="setBox">Eser</button>
+      <button class="chip" type="button" id="chSrc" aria-pressed="false" title="Kaynak PDF/fotoğrafı porteyle aynı ekranda göster">▤ Kaynak</button>
       <button class="chip" type="button" id="chLy" aria-pressed="false" title="Notaların altına doğrudan hece yaz (Tab ile sonraki nota)">✎ Söz yaz</button>
       <button class="chip" type="button" id="chVw" aria-expanded="false" aria-controls="setBox">Görünüm</button>
     </div>
@@ -80,17 +81,6 @@
         <ol class="aihow"><li>aistudio.google.com/apikey adresine Google hesabınızla girin.</li><li>“Create API key” (Anahtar oluştur) düğmesine basın, çıkan AIza… ile başlayan anahtarı kopyalayıp yukarı yapıştırın.</li><li>Ücretsiz katmanın dakikalık ve günlük sınırı vardır; uzun PDF’lerde sayfalar sırayla işlenir, kota dolarsa program bekler.</li></ol>
         <p class="info">Anahtar yalnızca bu tarayıcıda saklanır ve sadece Google’a gönderilir. Ücretsiz katmanda gönderilen sayfalar Google tarafından ürün geliştirmede kullanılabilir; telif hakkı size ait olmayan ya da paylaşmak istemediğiniz notaları göndermeyin. Okuma doğruluğu notanın kalitesine bağlıdır; Türk müziği arızaları ve çok sesli sayfalarda hata olabilir.</p>
       </details>
-    </details>
-    <details class="adv" id="lyrBox"><summary>Söz (güfte)</summary>
-      <label class="field" style="margin-top:10px">Sözler<span class="hlp">Heceleri tire ile ayırın: “İ-lim i-lim bil-mek-tir”. Bir notayı sözsüz geçmek için _ yazın. Bağ ile bağlı notaların ikincisine hece verilmez.</span><textarea class="data" id="lyrT" spellcheck="false"></textarea></label>
-      <div class="lyropt"><label class="field">Kıta<select id="lyrVs"><option value="1">1. kıta</option><option value="2">2. kıta</option><option value="3">3. kıta</option></select></label><label class="chk"><input type="checkbox" id="lyrAuto" checked> Heceleri otomatik ayır (tire yazmayan sözcükler Türkçe hece kurallarıyla bölünür)</label>
-        <label class="field">Dağıtmaya başla<select id="lyrFrom"><option value="0">İlk notadan</option><option value="1">İmleç notasından (porteye dokunduğunuz yerden)</option></select></label></div>
-      <div class="actions"><button class="btn primary" type="button" id="lyrGo">Notalara dağıt</button><button class="btn" type="button" id="lyrGet">Notalardan al</button><button class="btn" type="button" id="lyrClr">Sözleri sil</button></div>
-      <p class="info" id="lyrM" aria-live="polite"></p>
-      <div class="lyred" id="lyrEd">
-        <div class="lyrhd"><b>Söz düzenleyici</b> <span class="zhint">Her kutu bir notanın altındaki hecedir. Kutuya yazarak değiştirin; hece devam ediyorsa sonuna “-” koyun. Okla tüm sözü bu notadan itibaren kaydırın.</span></div>
-        <div class="lyrchips" id="lyrChips"></div>
-      </div>
     </details>
     <details class="adv"><summary>Veri (JSON)</summary>
       <label class="field" style="margin-top:10px">Nota verisi<span class="hlp">n: porte basamağı (Do4 = 0) · k: yazılı işaret (0 donanıma uyar, "n" doğal) · d: süre · p: 1 noktalı · w: hece · wh: 1 hece tireyle sürer · t: 1 sonraki notaya bağlı · rs: 1 tekrar başı (ölçünün ilk notası) · re: 1 tekrar sonu (ölçünün son notası) · v: 1 veya 2 kapı (ölçünün ilk notası) · sg: segno (ölçünün ilk notası) · fn: Fine, dc: D.C., ds: D.S., bl: 1 çift çizgi / 2 bitiş çizgisi (ölçünün son notası) · fe: 1 fermata · s: 1 sarı alan</span><textarea class="data" id="dat" spellcheck="false"></textarea></label>

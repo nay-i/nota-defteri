@@ -122,7 +122,7 @@
   function scrollCur(){
     try{
       var p=LAY.pos[cpos()],r=ed.getBoundingClientRect(),k=r.height/ed.viewBox.baseVal.height,
-          y=r.top+(p.r*ROW+Y0)*k,top=(tbar?tbar.getBoundingClientRect().bottom:60)+12,
+          y=r.top+(p.r*ROW+Y0)*k,top=Math.max(tbar?tbar.getBoundingClientRect().bottom:60,(function(){var sp=document.getElementById('srcPane');return sp&&!sp.hidden?sp.getBoundingClientRect().bottom:0;})())+12,
           bot=window.innerHeight-(kbdEl.offsetHeight||0)-12,dy=0,wrap=ed.parentNode,cx=(p.x)*(r.width/720);
       if(y>bot)dy=y-bot+ROW*k*0.2;else if(y-60*k<top)dy=y-60*k-top;
       if(dy)window.scrollBy({top:dy,behavior:"smooth"});

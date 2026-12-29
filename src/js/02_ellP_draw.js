@@ -168,7 +168,6 @@
   function draw(){
     var ks=[],j,r,i;
     ROW=170+16*(lyLines()-1);
-    if(typeof lyrRefresh==="function")setTimeout(lyrRefresh,0);
     cleanTies();
     for(j=0;j<7;j++)if(key[j])ks.push(j);
     LAY=layout(ks.length);

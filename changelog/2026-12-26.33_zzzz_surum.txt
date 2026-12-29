@@ -1,0 +1,1 @@
+- [2026-12-26.33] yeni taban sürüm: 2026-12-26.32 + Söz cetveli: 5 kıta, yapıştır (sağ tık/uzun bas), sözü kaydır, telefon şeridi; eski Söz (güfte) paneli kaldırıldı

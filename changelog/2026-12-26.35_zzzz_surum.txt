@@ -1,0 +1,1 @@
+- [2026-12-26.35] yeni taban sürüm: 2026-12-26.34 + Yazım: kaynak şeridi (PDF/fotoğraf porteyle aynı ekranda, eğrilik/parlaklık, hatırlanır) ve şüpheli nota atlama

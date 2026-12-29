@@ -200,3 +200,15 @@ details.more summary::-webkit-details-marker{display:none}
 .morep{grid-template-columns:minmax(0,1fr)}.morep>*{min-width:0}
 
 #chLy[aria-pressed="true"]{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+
+.lybar{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:8px 0}
+.lybar[hidden]{display:none}
+.lybar .lykl{font-size:13px;font-weight:600;color:var(--accent);margin-right:2px}
+.lybar .lyb{min-height:36px;padding:0 10px;font-size:13px}
+.lymenu{position:fixed;z-index:80;background:var(--bg);color:var(--ink);border:1px solid var(--line);border-radius:10px;box-shadow:0 6px 24px rgba(0,0,0,.25);display:flex;flex-direction:column;min-width:170px;padding:4px}
+.lymenu[hidden],.lypd[hidden]{display:none}
+.lymenu button{background:none;border:0;text-align:left;padding:11px 12px;font-size:15px;color:inherit;border-radius:8px;cursor:pointer}
+.lymenu button:hover{background:rgba(128,128,128,.15)}
+.lypd{position:fixed;inset:0;z-index:90;background:rgba(0,0,0,.45);display:flex;align-items:center;justify-content:center;padding:16px}
+.lypc{background:var(--bg);color:var(--ink);border-radius:14px;padding:16px;width:min(520px,100%);display:flex;flex-direction:column;gap:10px}
+.lypc textarea{width:100%;box-sizing:border-box;font:inherit;font-size:16px;padding:8px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink)}

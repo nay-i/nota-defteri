@@ -1,0 +1,1 @@
+- [2026-12-26.34] yeni taban sürüm: 2026-12-26.33 + Söz cetveli: telefon klavyesinde şifre/otomatik doldurma önerisi kapatıldı
