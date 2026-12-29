@@ -1,0 +1,1 @@
+- [2026-12-26.38] yeni taban sürüm: 2026-12-26.37 + Nota, söz ve başlık boyutu ile söz/başlık yazı tipi ayarı

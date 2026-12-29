@@ -38,6 +38,13 @@
         <div class="field"><span>Satır sonu</span><span class="zhint">Satır sonundaki çizgiyi sürükleyin: ölçü alt/üst satıra geçer. Ölçülerin arasındaki çizgiyi sürükleyin: iki ölçü genişler/daralır, notalar yerinde kalır.</span><button class="btn" type="button" id="lbReset">Satır düzenini ve genişlikleri sıfırla</button></div>
         <!-- ==[/ÖZELLİK: ölçü çizgisini sürükle]== -->
         <label class="field">Satırda ölçü<select id="mpl"><option value="0">Otomatik</option><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option><option value="5">5</option><option value="6">6</option><option value="8">8</option></select></label>
+        <!-- ==[ÖZELLİK: boyutlar ve yazı tipi · Claude]== -->
+        <div class="field"><span>Nota boyutu <b id="szNv">%100</b></span><input type="range" id="szN" min="70" max="140" step="5" value="100" aria-label="Nota boyutu"></div>
+        <div class="field"><span>Söz yazısı boyutu <b id="szSv">%100</b></span><input type="range" id="szS" min="70" max="150" step="5" value="100" aria-label="Söz yazısı boyutu"></div>
+        <div class="field"><span>Başlık yazısı boyutu <b id="szTv">%100</b></span><input type="range" id="szT" min="70" max="150" step="5" value="100" aria-label="Başlık yazısı boyutu"></div>
+        <label class="field">Söz ve başlık yazı tipi<select id="szF"></select></label>
+        <div class="field"><button class="btn" type="button" id="szR">Boyutları sıfırla</button></div>
+        <!-- ==[/ÖZELLİK: boyutlar ve yazı tipi]== -->
         <div class="field"><span>Porte boyutu <b id="zmv">%130</b></span><div class="zrow"><span class="zhint">Portede iki parmakla yakınlaştırın</span><button class="btn" type="button" id="zfit">Sığdır</button></div></div>
       </div>
     </div>

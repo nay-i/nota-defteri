@@ -92,3 +92,4 @@ a.btn[hidden]{display:none}
 #ttlBlk .trr b,#ttlBlkP .trr b{font-weight:700}
 #ttlBlk .ts,#ttlBlkP .ts{font-style:italic;font-size:13px;margin:6px 0 0}
 #lyrT{font-family:inherit;font-size:15px}
+#ttlBlk,#ttlBlkP{zoom:var(--ttz,1);font-family:var(--ttf,var(--serif))}

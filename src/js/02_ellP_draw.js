@@ -6,6 +6,10 @@
     return '<path stroke="none" d="M'+sx+' '+y+'C'+(sx+1)+' '+(y+t*6)+' '+(sx+12)+' '+(y+t*7)+' '+(sx+10)+' '+(y+t*19)+'C'+(sx+9.5)+' '+(y+t*12)+' '+(sx+4)+' '+(y+t*10)+' '+sx+' '+(y+t*9)+'Z"/>';}
   var NHS=(function(){try{var v=+localStorage.getItem("nd-nsty-v1");return v>=0&&v<NS.length?v:0}catch(e){return 0}})();
   function headSvg(x,y,hollow,sty){
+    var r=headSvg0(x,y,hollow,sty);
+    return SZ.n===100?r:'<g transform="translate('+x+' '+y+') scale('+(SZ.n/100)+') translate('+(-x)+' '+(-y)+')">'+r+"</g>";
+  }
+  function headSvg0(x,y,hollow,sty){
     var f=hollow?"none":"currentColor",h=NS[sty===undefined?NHS:sty].h;
     if(h===1)return '<ellipse cx="'+x+'" cy="'+y+'" rx="8.2" ry="5.6" transform="rotate(-22 '+x+' '+y+')" stroke-width="1.5" fill="'+f+'"/>';
     if(h===2)return '<ellipse cx="'+x+'" cy="'+y+'" rx="8.8" ry="5.2" transform="rotate(-30 '+x+' '+y+')" stroke-width="'+(hollow?2.3:1.2)+'" fill="'+f+'"/>';
@@ -14,7 +18,7 @@
     if(h===4)return '<ellipse cx="'+x+'" cy="'+y+'" rx="9.2" ry="6.9" stroke-width="'+(hollow?2.4:1.8)+'" fill="'+f+'"/>';
     return '<ellipse cx="'+x+'" cy="'+y+'" rx="8" ry="6" stroke-width="1.5" fill="'+f+'"/>';
   }
-  function lyAttr(){var t=NS[NHS];return 'font-family="'+t.f+'"'+(t.it?' font-style="italic"':'');}
+  function lyAttr(){var t=NS[NHS],f=SZ.f?SFONTS[SZ.f][1]:t.f;return 'font-family="'+f+'"'+(t.it&&!SZ.f?' font-style="italic"':'');}
   function nstPrev(k){
     var t=NS[k],y=[26,20,14],x=[24,52,80],g='<svg viewBox="0 0 110 54" width="100%" aria-hidden="true"><g stroke="currentColor" stroke-width="1" fill="none">',i;
     for(i=0;i<5;i++)g+='<line x1="4" y1="'+(10+i*7)+'" x2="106" y2="'+(10+i*7)+'"/>';
@@ -283,7 +287,7 @@
       for(V=1;V<=vl;V++)notes.forEach(function(o,i){
         var w=lyW(o,V),wh=lyH(o,V);
         if(!w||o.r===1)return;
-        var p=LAY.pos[i],y=Y0+p.r*ROW+46+(V-1)*16,j=i+1,q,fs=w.length>6?12:14,x2,jj,last=-1;
+        var p=LAY.pos[i],y=Y0+p.r*ROW+46+(V-1)*16,j=i+1,q,fs=(w.length>6?12:14)*SZ.s/100,x2,jj,last=-1;
         h+=T(p.x,y,fs,ex(w));
         if(wh){
           while(j<notes.length&&(notes[j].r===1||!lyW(notes[j],V)))j++;
