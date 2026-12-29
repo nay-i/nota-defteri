@@ -1,0 +1,1 @@
+- [2026-12-26.37] yeni taban sürüm: 2026-12-26.36 + Yazdırma: kenar boşluğu, porte genişliği, porte arası ayarı ve Tek sayfaya sığdır
