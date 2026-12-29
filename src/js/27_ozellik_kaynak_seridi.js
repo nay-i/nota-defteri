@@ -140,8 +140,9 @@
     var chk=function(){var b=$s("srcNext");if(b)b.hidden=!flags().length&&!(pane&&!pane.hidden&&0);};
     /* sohbet çubuğuna düğme */
     (function(){
-      var b=document.getElementById("chSrc");
+      var b=document.getElementById("chSrc"),b2=document.getElementById("kbSrc");
       if(b)b.addEventListener("click",function(){build();show(pane.hidden);});
+      if(b2)b2.addEventListener("click",function(){build();show(pane.hidden);var m=document.getElementById("more");if(m)m.open=false;});
     })();
   })();
   /* ==[/ÖZELLİK: kaynak şeridi]== */

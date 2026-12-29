@@ -83,7 +83,7 @@
     (function(){var o1={},o2={};ms.forEach(function(m){if(m.n){o1[m.i0]=1;o2[m.i0+m.n-1]=1;}});
       notes.forEach(function(o,i){if(!o1[i]){delete o.rs;delete o.v;delete o.sg;delete o.bm;delete o.lb;delete o.lj;delete o.wf;}if(o2[i])delete o.nb;if(!o2[i]){delete o.se;delete o.re;delete o.fn;delete o.dc;delete o.ds;delete o.bl;}});})();
     /* ==[ÖZELLİK: uzun ölçüyü satırlara böl · Claude]== */
-    var cap=Math.max(4,Math.floor((710-cs(0,nk)-44)/46)),segs=[],stS={},gg=GR[usl.value]||[4,4,4,4],gs=0;
+    var cap=Math.max(4,Math.floor((710-cs(0,nk)-44)/(N>0?30:46))),segs=[],stS={},gg=GR[usl.value]||[4,4,4,4],gs=0;
     stS[0]=1;if(anyBm)for(var q4=0;q4<=400;q4+=4)stS[q4]=1;gg.forEach(function(x){gs+=x;stS[Math.round(gs*4)/4]=1;});
     ms.forEach(function(m,mi){
       if(m.n<=cap){segs.push({i0:m.i0,n:m.n,done:m.done,bad:m.bad,mi:mi,first:true,last:true});return;}
@@ -97,7 +97,7 @@
       segs.push({i0:prev,n:end-prev,done:m.done,bad:m.bad,mi:mi,first:false,last:true,split:true});
     });
     segs.forEach(function(m){
-      var c=N>0?0.5:0.92,av;
+      var c=N>0?0.36:0.92,av;
       if(row){
         av=710-cs(rows.length-1,nk);
         /* ==[ÖZELLİK: ölçü çizgisini sürükle (satır sonu) · Claude]== */

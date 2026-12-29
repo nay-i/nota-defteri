@@ -26,7 +26,8 @@
   function lyCopy(a,b,v){lyDel(a,v);if(lyW(b,v))lySet(a,v,lyW(b,v),lyH(b,v));}
   function lyMaxV(){var m=1,i,o,v;for(i=0;i<notes.length;i++){o=notes[i];for(v=5;v>m;v--)if(o["w"+v]){m=v;break;}}return m;}
   /* ==[ÖZELLİK: söz cetveli · doğrudan portede hece yazma, yapıştırma, kaydırma · Claude]== */
-  var lyOn=false,lyAt=-1,lyVv=1,LYN=5;
+  var lyOn=false,lyAt=-1,lyVv=1,LYN=5,lyWant=false;
+  function lySync(){["chLy","kbLy"].forEach(function(i){var b=document.getElementById(i);if(b)b.setAttribute("aria-pressed",lyOn?"true":"false");});}
   function lyLines(){return lyOn?Math.min(LYN,Math.max(lyMaxV(),lyVv,2)):lyMaxV();}
   function lyrTextV(o,v){var w=lyW(o,v);return w?w+(lyH(o,v)?"-":""):"";}
   function lyGeom(i,v){
@@ -54,7 +55,7 @@
     ["pointerdown","mousedown","touchstart","click","dblclick"].forEach(function(n){inp.addEventListener(n,function(e){e.stopPropagation();});});
     inp.addEventListener("keydown",lyKey);
     fo.appendChild(inp);ed.appendChild(fo);
-    try{inp.focus();inp.select();}catch(e){}
+    if(lyWant){try{inp.focus();inp.select();}catch(e){}}
     setTimeout(function(){if(lyOn)inf.textContent="Söz cetveli ("+lyVv+". kıta): Tab/Enter sonraki · Shift+Tab önceki · ←→ nota · ↑↓ kıta · Alt+←→ sözü kaydır · sonuna “-” hece devamı · sağ tık/uzun basma: yapıştır · Esc çık";},0);
   }
   /* kutudaki yazıyı nota verisine işler (çizmeden); değiştiyse true */
@@ -66,6 +67,7 @@
     pushHist();lySet(notes[i],v,t,wh);return true;
   }
   function lyGo(di,dv){
+    lyWant=true;
     var tg=lyrTargets(),q=tg.indexOf(lyAt),ch=lyFlush();
     if(dv)lyVv=Math.max(1,Math.min(LYN,lyVv+dv));
     if(di){q=Math.max(0,Math.min(tg.length-1,q+di));lyAt=tg[q];}
@@ -125,10 +127,10 @@
     if(k==="Backspace"&&!inp.value){e.preventDefault();lyGo(-1,0);return;}
     if(k==="Escape"){e.preventDefault();lyOff();return;}
   }
-  function lyOff(){var ch=lyFlush();lyOn=false;var b=document.getElementById("chLy");if(b)b.setAttribute("aria-pressed","false");lyMenuHide();lyBarUi();if(ch)commit();else draw();}
+  function lyOff(){var ch=lyFlush();lyOn=false;lySync();lyMenuHide();lyBarUi();if(ch)commit();else draw();}
   function lyOnSet(){
     var tg=lyrTargets(),b=document.getElementById("chLy");
-    lyOn=true;if(b)b.setAttribute("aria-pressed","true");
+    lyOn=true;lyWant=true;lySync();
     lyAt=(insAt>=0&&tg.indexOf(insAt)>=0)?insAt:(tg[0]===undefined?-1:tg[0]);lyVv=1;draw();
   }
   /* ---- alt şerit (telefon için: Tab/ok tuşu yok) ---- */
@@ -194,12 +196,16 @@
     return bi<0?null:{i:bi,v:vv};
   }
   function lySelect(h){
+    lyWant=true;
     var ch=lyFlush();lyAt=h.i;lyVv=h.v;
     if(ch)commit();else draw();
   }
   (function(){
-    var b=document.getElementById("chLy"),lt=null,lx=0,ly0=0;
+    var b=document.getElementById("chLy"),b2=document.getElementById("kbLy"),kb=document.getElementById("kbd"),lt=null,lx=0,ly0=0;
     if(b)b.addEventListener("click",function(){if(lyOn)lyOff();else lyOnSet();});
+    if(b2)b2.addEventListener("click",function(){if(lyOn)lyOff();else lyOnSet();});
+    /* nota klavyesine basılınca söz kutusu odağı bırakılsın (telefon klavyesi açılmasın) */
+    if(kb)kb.addEventListener("pointerdown",function(e){if(e.target.closest&&e.target.closest("#kbLy"))return;lyWant=false;var x=document.getElementById("lyIn");if(x&&document.activeElement===x)x.blur();},true);
     ed.addEventListener("click",function(e){
       if(!lyOn)return;
       e.stopPropagation();
