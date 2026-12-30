@@ -21,11 +21,13 @@
   }
   /* ==[/ÖZELLİK: gerçek kanun kaydı]== */
   /* ==[ÖZELLİK: çalarken ses sayısı · Claude]== */
-  var plN=1,plLG=1,plDyn=1;
-  try{var nn0=parseInt(localStorage.getItem("nd-voice-n"),10);if(nn0>=1&&nn0<=3)plN=nn0;}catch(e){}
-  function plNote(f,t,d){
-    var CT=plN===1?[0]:plN===2?[-5,5]:[0,7,-7],i;plLG=plDyn/Math.sqrt(plN);
-    for(i=0;i<CT.length;i++)plNote1(f*Math.pow(2,CT[i]/1200),t+i*0.007,d);
+  var plOK=0,plOS=0,plLG=1,plDyn=1;
+  try{var ok0=parseInt(localStorage.getItem("nd-oct-k"),10),os0=parseInt(localStorage.getItem("nd-oct-s"),10);if(ok0===-1||ok0===1)plOK=ok0;if(os0===-1||os0===1)plOS=os0;}catch(e){}
+  /* oktav katı: notanın yanında alt/üst oktavı da çalar; oktav kaydır: tüm çalmayı bir oktav aşağı/yukarı alır. raw=true: referans sesi, kaydırılmaz */
+  function plNote(f,t,d,raw){
+    var fb=raw?f:f*Math.pow(2,plOS);
+    plLG=plDyn;plNote1(fb,t,d);
+    if(plOK&&!raw){plLG=plDyn*.6;plNote1(fb*Math.pow(2,plOK),t+.004,d);}
     plLG=1;
   }
   /* ==[/ÖZELLİK: çalarken ses sayısı]== */
@@ -71,8 +73,9 @@
     if(sa){AHL.forEach(function(z){var o=document.createElement("option");o.value=String(z[1]);o.textContent=z[0]+" ("+z[2]+")";sa.appendChild(o);});
       sa.value=String(AHK);
       sa.addEventListener("change",function(){AHK=parseInt(sa.value,10)||0;try{localStorage.setItem("nd-ahenk-v1",String(AHK));}catch(e){}try{var c=usAx();plNote(440*Math.pow(2,(40-40+AHK)/53),c.currentTime+.03,.9);}catch(e){}});}
-    var sn=document.getElementById("plVoiceN");
-    if(sn){sn.value=String(plN);sn.addEventListener("change",function(){plN=parseInt(sn.value,10)||1;try{localStorage.setItem("nd-voice-n",String(plN));}catch(e){}try{var c=usAx();plNote(391.1,c.currentTime+.03,.9);}catch(e){}});}
+    var sk=document.getElementById("plOctK"),so=document.getElementById("plOctS");
+    if(sk){sk.value=String(plOK);sk.addEventListener("change",function(){plOK=parseInt(sk.value,10)||0;try{localStorage.setItem("nd-oct-k",String(plOK));}catch(e){}try{var c=usAx();plNote(391.1,c.currentTime+.03,.9);}catch(e){}});}
+    if(so){so.value=String(plOS);so.addEventListener("change",function(){plOS=parseInt(so.value,10)||0;try{localStorage.setItem("nd-oct-s",String(plOS));}catch(e){}try{var c=usAx();plNote(391.1,c.currentTime+.03,.9);}catch(e){}});}
     var sel=document.getElementById("plVoiceSel");
     if(!sel)return;
     sel.value=plVoice;if(plVoice==="kanunk"){document.addEventListener("pointerdown",function once(){document.removeEventListener("pointerdown",once);try{kkLoad(usAx());}catch(e){}},true);}
@@ -246,7 +249,7 @@
     }).catch(function(e){micFail(m,(e&&e.name==="NotAllowedError")?"Mikrofon izni verilmedi ya da bu sayfada engellendi. Aşağıdaki “Kayıttan nota” bölümünü kullanabilirsiniz.":"Mikrofon açılamadı"+(e&&e.name?" ("+e.name+")":"")+".");});
   }
   document.getElementById("micBtn").addEventListener("click",function(){if(micS)micStop();else micStart();});
-  document.getElementById("refBtn").addEventListener("click",function(){plNote(440,usAx().currentTime+.05,1.6);});
+  document.getElementById("refBtn").addEventListener("click",function(){plNote(440,usAx().currentTime+.05,1.6,true);});
   window.addEventListener("hashchange",function(){if(location.hash!=="#egzersiz"&&micS)micStop();});
   var auNotes=[],AU_OK=[0,1,4,5,8,9],auCand=null;
   function auCands(){

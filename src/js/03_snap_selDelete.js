@@ -205,7 +205,7 @@
   function cl(o){return JSON.parse(JSON.stringify(o));}
   function selUpd(){
     var has=selA>=0,pb=document.getElementById("scPaste");
-    ["scCopy","scCut","scDel","scEx"].forEach(function(id){document.getElementById(id).disabled=!has;});
+    ["scCopy","scCut","scDel","scEx","scUp","scDn","scOU","scOD"].forEach(function(id){document.getElementById(id).disabled=!has;});
     pb.disabled=!clip.length;pb.textContent=clip.length?"Yapıştır ("+clip.length+")":"Yapıştır";
     plLabel();updRem();
   }
@@ -220,6 +220,7 @@
     selMode=false;document.getElementById("kbd").classList.remove("sel");document.getElementById("selBtn").setAttribute("aria-pressed","false");
     selA=selB=selAnc=-1;draw();plLabel();if(typeof setKb==="function")setKb();
   }
+  var selMR=false;
   function selTap(vx,row,ly){
     var bi=-1,bd=1e9,i,p,o,cy,dx,dy,q,m=null;
     for(i=0;i<notes.length;i++){
@@ -232,7 +233,13 @@
       else{selA=Math.min(selAnc,bi);selB=Math.max(selAnc,bi);}
     }else{
       LAY.meas.forEach(function(x){(x.segs||[x]).forEach(function(sg){if(sg.r===row&&x.n>0&&vx>=sg.x0&&vx<=sg.x0+sg.w)m=x;});});
-      if(m){selA=m.i0;selB=m.i0+m.n-1;selAnc=selA;}else{selA=selB=selAnc=-1;}
+      if(m){
+        /* ==[ÖZELLİK: ardışık ölçü seçimi · Claude]== */
+        var one=false;LAY.meas.forEach(function(x){if(x.n>0&&x.i0===selA&&x.i0+x.n-1===selB&&!selMR)one=true;});
+        if(one&&m.i0!==selA){var e2=m.i0+m.n-1;selA=Math.min(selA,m.i0);selB=Math.max(selB,e2);selMR=true;}
+        else{selA=m.i0;selB=m.i0+m.n-1;selAnc=selA;selMR=false;}
+        /* ==[/ÖZELLİK: ardışık ölçü seçimi]== */
+      }else{selA=selB=selAnc=-1;selMR=false;}
     }
     draw();selUpd();
   }

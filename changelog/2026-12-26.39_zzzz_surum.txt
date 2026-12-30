@@ -1,0 +1,1 @@
+- [2026-12-26.39] yeni taban sürüm: 2026-12-26.38 + Yazdırma: tarayıcı tarih/adres üst-alt yazıları kalktı; söz cetveli açıkken PNG/PDF kaydı çalışır

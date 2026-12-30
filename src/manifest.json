@@ -53,5 +53,7 @@
  "src/js/26_ozellik_sag_tik.js",
  "src/js/27_ozellik_kaynak_seridi.js",
  "src/js/28_ozellik_boyut_yazi.js",
+ "src/js/29_ozellik_hizli_giris.js",
+ "src/js/30_ozellik_secim_tasi.js",
  "src/html/99_son.html"
 ]

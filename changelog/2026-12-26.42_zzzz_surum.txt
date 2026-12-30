@@ -1,0 +1,1 @@
+- [2026-12-26.42] yeni taban sürüm: 2026-12-26.41 + Seçim: iki ölçüye dokununca aradaki tüm ölçüler seçilir; seçimi Perde ▲▼ / Oktav ▲▼ ile taşıma (↑↓ tuşları da)

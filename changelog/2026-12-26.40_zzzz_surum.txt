@@ -1,0 +1,1 @@
+- [2026-12-26.40] yeni taban sürüm: 2026-12-26.39 + Çalma: Ses sayısı yerine Oktav katı (alt/üst oktav ile) ve Oktav kaydır (±1 oktav)

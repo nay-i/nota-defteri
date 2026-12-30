@@ -3,14 +3,14 @@
   var PS={mar:8,wid:94,gap:1.5};
   try{var _ps=JSON.parse(localStorage.getItem("nd-print")||"null");if(_ps){PS.mar=Math.max(0,Math.min(25,+_ps.mar));PS.wid=Math.max(40,Math.min(100,+_ps.wid));PS.gap=Math.max(0,Math.min(12,+_ps.gap));}}catch(e){}
   function psSave(){try{localStorage.setItem("nd-print",JSON.stringify(PS));}catch(e){}}
-  function psPageCss(){var st=document.getElementById("prPage");if(!st){st=document.createElement("style");st.id="prPage";document.head.appendChild(st);}st.textContent="@page{size:A4;margin:"+PS.mar+"mm}";}
+  function psPageCss(){var st=document.getElementById("prPage");if(!st){st=document.createElement("style");st.id="prPage";document.head.appendChild(st);}st.textContent="@page{size:A4;margin:0}@media print{#printArea .pp,#printArea.show .pp{padding:"+PS.mar+"mm!important;box-sizing:border-box!important}}";}
   /* ==[/ÖZELLİK: yazdırma ayarları]== */
   function buildPrint(){
     var old=document.getElementById("printArea"),blk=document.getElementById("ttlBlk"),box=document.createElement("div"),src,rows,starts=[],r=0,first=true,n;
     if(old)old.remove();
     box.id="printArea";psPageCss();
     src=ed.cloneNode(true);printSrc=src;
-    Array.prototype.slice.call(src.querySelectorAll("rect[fill-opacity],g[stroke='var(--accent)'],text.lbl")).forEach(function(x){x.remove();});
+    Array.prototype.slice.call(src.querySelectorAll("rect[fill-opacity],g[stroke='var(--accent)'],text.lbl,rect.lycell,foreignObject")).forEach(function(x){x.remove();});
     rows=Math.max(1,Math.round(ed.viewBox.baseVal.height/ROW));
     (function(){
       var bands=[],q,mm=(210-2*PS.mar)*(PS.wid/100)/720,capMm=297-2*PS.mar,gap=PS.gap,i,cur,used,titleMm=0,hasT=!blk.hidden;

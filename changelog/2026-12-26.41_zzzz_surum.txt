@@ -1,0 +1,1 @@
+- [2026-12-26.41] yeni taban sürüm: 2026-12-26.40 + Yazım: klavyeyle hızlı giriş (1–7 perde, 0 sus, +/− süre, . nokta, R tekrar, Shift+↑↓ oktav) ve eksik vuruşlu ölçü uyarısı
