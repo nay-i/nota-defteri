@@ -1,0 +1,1 @@
+- [2026-12-26.44] yeni taban sürüm: 2026-12-26.43 + Makama uzak ses uyarısı (SymbTr verisinden makam ses dizileri) ve Egzersiz sekmesinde Dikte: dinle, perdeleri bul

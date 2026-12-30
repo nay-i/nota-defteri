@@ -1,6 +1,21 @@
 <section class="view" id="v-egzersiz" aria-labelledby="h-egzersiz">
   <h1 id="h-egzersiz">Egzersiz</h1>
   <p class="lead">Yazım sayfasında bir bölümü seçip “+ Egzersiz”e basın; burada listelenir.</p>
+  <!-- ==[ÖZELLİK: dikte (dinle ve perdeleri bul)]== -->
+  <div class="panel" id="dkPanel" style="margin-bottom:14px">
+    <h2 class="sub">Dikte: dinle, perdeleri bul</h2>
+    <p class="note" style="margin:0 0 10px">Bir melodi çalınır; her notanın perdesini sırayla seçin. Kaynak olarak Yazım’daki eseri ya da kayıtlı egzersizlerinizi kullanabilirsiniz.</p>
+    <div class="tools" style="grid-template-columns:1fr 1fr">
+      <label class="field"><span>Kaynak</span><select id="dkSrc"></select></label>
+      <label class="field"><span>Nota sayısı</span><select id="dkN"><option>3</option><option>4</option><option selected>6</option><option>8</option><option>10</option><option>12</option></select></label>
+    </div>
+    <div class="actions" style="margin-top:8px"><button class="btn primary" type="button" id="dkNew">Yeni dikte</button><button class="btn" type="button" id="dkPlay" disabled>▶ Dinle</button><button class="btn" type="button" id="dkChk" disabled>Kontrol</button><button class="btn" type="button" id="dkAns" disabled>Cevabı göster</button></div>
+    <div id="dkSlots" class="dk-slots" aria-label="Notalar"></div>
+    <div id="dkPick" class="dk-pick" aria-label="Perde seçenekleri"></div>
+    <label class="chk"><input type="checkbox" id="dkSnd" checked> Seçtiğim perdeyi çal</label>
+    <p class="info" id="dkMsg" aria-live="polite"></p>
+  </div>
+  <!-- ==[/ÖZELLİK: dikte]== -->
   <div class="panel" style="margin-bottom:14px">
     <h2 class="sub">Egzersiz listem</h2>
     <div class="lib" id="exList"></div>

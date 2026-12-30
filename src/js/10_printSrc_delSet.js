@@ -10,7 +10,7 @@
     if(old)old.remove();
     box.id="printArea";psPageCss();
     src=ed.cloneNode(true);printSrc=src;
-    Array.prototype.slice.call(src.querySelectorAll("rect[fill-opacity],g[stroke='var(--accent)'],text.lbl,rect.lycell,foreignObject")).forEach(function(x){x.remove();});
+    Array.prototype.slice.call(src.querySelectorAll("rect[fill-opacity],g[stroke='var(--accent)'],text.lbl,rect.lycell,foreignObject,#mkw,#ghostNote")).forEach(function(x){x.remove();});
     rows=Math.max(1,Math.round(ed.viewBox.baseVal.height/ROW));
     (function(){
       var bands=[],q,mm=(210-2*PS.mar)*(PS.wid/100)/720,capMm=297-2*PS.mar,gap=PS.gap,i,cur,used,titleMm=0,hasT=!blk.hidden;

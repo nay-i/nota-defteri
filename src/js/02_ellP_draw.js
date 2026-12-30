@@ -393,9 +393,9 @@
     if(bh)h+='<g fill="currentColor" stroke="none">'+bh+'</g>';
     if(!notes.length)h+='<text class="lbl" x="250" y="94">Nota eklemek için porteye dokunun</text>';
     ed.setAttribute("viewBox","0 0 720 "+rows*ROW);
-    ed.innerHTML=yh+h;updRem();updChips();curUpd();updTtl();if(lyOn)lyPlace();
+    ed.innerHTML=yh+h;updRem();updChips();curUpd();updTtl();if(lyOn)lyPlace();try{mkMark();}catch(e){}
     dat.value=JSON.stringify(notes);
     var l=null;for(i=notes.length-1;i>=0;i--)if(notes[i].r!==1){l=notes[i];break;}
     var kt=ks.map(function(s){return NM[s]+" "+ac(key[s])}).join(", ");
-    inf.textContent="Donanım: "+(kt||"yok")+" · Karar: "+kname()+" · "+LAY.bars.length+" ölçü"+(l?" · Son nota: "+nm(l)+", koma konumu "+ak(l):"")+(nS?" · Sarı alan: "+nS+" nota kontrol edilecek":"")+(LAY.short?" · Satıra "+mpl+" ölçü sığmadığı için bazı satırlarda daha az ölçü var (ölçüler çok yoğun; daha az ölçü seçin ya da Otomatik bırakın).":"")+(LAY.lol&&LAY.lol.length?" · Eksik vuruşlu ölçü: "+LAY.lol.join(", ")+". ölçü (usul değerinden kısa).":"")+(LAY.over?" · Uyarı: "+LAY.ovl.join(", ")+". ölçü usul değerini aşıyor (kırmızı çizgi). “Taşan ölçüleri düzelt”e basın.":"");
+    inf.textContent="Donanım: "+(kt||"yok")+" · Karar: "+kname()+" · "+LAY.bars.length+" ölçü"+(l?" · Son nota: "+nm(l)+", koma konumu "+ak(l):"")+(nS?" · Sarı alan: "+nS+" nota kontrol edilecek":"")+(LAY.short?" · Satıra "+mpl+" ölçü sığmadığı için bazı satırlarda daha az ölçü var (ölçüler çok yoğun; daha az ölçü seçin ya da Otomatik bırakın).":"")+(LAY.lol&&LAY.lol.length?" · Eksik vuruşlu ölçü: "+LAY.lol.join(", ")+". ölçü (usul değerinden kısa).":"")+(typeof mkMsg==="function"?mkMsg():"")+(LAY.over?" · Uyarı: "+LAY.ovl.join(", ")+". ölçü usul değerini aşıyor (kırmızı çizgi). “Taşan ölçüleri düzelt”e basın.":"");
   }
