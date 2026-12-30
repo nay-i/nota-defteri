@@ -1,0 +1,1 @@
+- [2026-12-26.43] yeni taban sürüm: 2026-12-26.42 + Yazım: fareyle gezerken hayali nota ve yardımcı çizgi; ▲▼ ile son yazılan notayı (veya seçimi) bir perde taşıma; seçim çubuğundan Perde düğmeleri kaldırıldı

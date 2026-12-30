@@ -205,7 +205,7 @@
   function cl(o){return JSON.parse(JSON.stringify(o));}
   function selUpd(){
     var has=selA>=0,pb=document.getElementById("scPaste");
-    ["scCopy","scCut","scDel","scEx","scUp","scDn","scOU","scOD"].forEach(function(id){document.getElementById(id).disabled=!has;});
+    ["scCopy","scCut","scDel","scEx","scOU","scOD"].forEach(function(id){document.getElementById(id).disabled=!has;});
     pb.disabled=!clip.length;pb.textContent=clip.length?"Yapıştır ("+clip.length+")":"Yapıştır";
     plLabel();updRem();
   }

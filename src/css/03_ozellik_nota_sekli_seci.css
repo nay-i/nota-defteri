@@ -212,3 +212,7 @@ details.more summary::-webkit-details-marker{display:none}
 .lypd{position:fixed;inset:0;z-index:90;background:rgba(0,0,0,.45);display:flex;align-items:center;justify-content:center;padding:16px}
 .lypc{background:var(--bg);color:var(--ink);border-radius:14px;padding:16px;width:min(520px,100%);display:flex;flex-direction:column;gap:10px}
 .lypc textarea{width:100%;box-sizing:border-box;font:inherit;font-size:16px;padding:8px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink)}
+
+/* ▲▼ son notayı/seçimi taşı */
+.kmv{display:inline-flex;gap:4px}
+.kbd .kbh .kmv .btn{min-height:30px;min-width:40px;padding:0 10px;font-size:14px}
