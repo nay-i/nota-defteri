@@ -1,0 +1,1 @@
+- [2026-12-26.45] yeni taban sürüm: 2026-12-26.44 + Serbest bölüm: ⋯ menüsünde 'Serbest bölüm başlat' ve 'Serbest bölümü bitir, usule dön' (boş eserde ve bitişte de çalışır)

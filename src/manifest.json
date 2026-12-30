@@ -58,5 +58,6 @@
  "src/js/31_veri_makam_ses.js",
  "src/js/32_ozellik_makam_uyari.js",
  "src/js/33_ozellik_dikte.js",
+ "src/js/34_ozellik_serbest_bolum.js",
  "src/html/99_son.html"
 ]

@@ -79,6 +79,7 @@
     if(tapIns>=0&&!curMode&&wasIns<0)insAt=-1;
     if(no0&&!no0.r&&document.getElementById("kbSndC").checked){try{var c0=usAx();plNote(plFreq(no0),c0.currentTime,.32);}catch(e){}}
   });
+  var pendBm="";
   function addAt(n,forceRest){
     if(notes.length>=NOTE_MAX)return null;
     var kv=document.getElementById("acc").value,d=+document.getElementById("dur").value,isR=forceRest||document.getElementById("typ").value==="1";
@@ -89,6 +90,7 @@
     var tup=document.getElementById("tup");if(tup&&tup.value==="1")no.tr=1;
     /* ==[/ÖZELLİK: çift nokta ve üçleme]== */
     var Mu=US[usl.value]||[4,4],Mm=LAY.pos[ci].M,rem=Mm-LAY.pos[ci].st,fx=null,was="";
+    var pbm=(pendBm&&LAY.pos[ci].st===0)?pendBm:"";if(pbm==="s"){Mm=Infinity;rem=Infinity;}
     var pieces=[no],tiedSplit=false;
     if(!no.tr&&dur(no)>rem+0.001){
       if(no.r!==1){
@@ -107,6 +109,7 @@
       if(!tiedSplit){fx=fitVal(rem);was=vname(dur(no));no.d=fx[1];if(fx[2])no.p=1;else delete no.p;}
       else was=vname(pieces.reduce(function(a,x){return a+dur(x);},0));
     }
+    if(pbm){pieces[0].bm=pbm;pendBm="";}
     Array.prototype.splice.apply(notes,[ci,0].concat(pieces));if(hadCs)insAt=ci+pieces.length;
     if(no.r!==1&&kv!=="0"&&accSel)accSel("0");
     commit();

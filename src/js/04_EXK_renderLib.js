@@ -72,6 +72,7 @@
     var e=document.getElementById("kbRem");if(!e||!LAY)return;
     var Mu=US[usl.value]||[4,4],Mm=LAY.pos[cpos()].M,r=Mm-LAY.pos[cpos()].st;
     if(selMode){e.textContent=selA>=0?(selB-selA+1)+" öğe seçili":"Nota ya da ölçüye dokunun";return;}
+    if(pendBm){e.textContent=pendBm==="s"?"Serbest bölüm başlayacak: ilk notayı yazın":"Usule dönülecek: sıradaki notayı yazın";buildKeys();return;}
     e.textContent=Mm===Infinity?"Serbest ölçü (bitirmek için “Ölçüyü bitir”)":(r>0.01&&r<Mm-0.01)?"Kalan: "+vname(r):"Yeni ölçü başlıyor";buildKeys();
   }
   var kw=3,kSig="",kbTr=false;
