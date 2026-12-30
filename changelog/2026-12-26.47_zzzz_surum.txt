@@ -1,0 +1,1 @@
+- [2026-12-26.47] yeni taban sürüm: 2026-12-26.46 + Crescendo (<) ve decrescendo (>) çatalları: Seç ile notaları seçip ⋯ menüsünden ekleme

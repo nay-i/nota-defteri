@@ -11,6 +11,7 @@
  "src/css/09_ozellik_sinif.css",
  "src/css/10_ozellik_sag_tik.css",
  "src/css/11_ozellik_kaynak_seridi.css",
+ "src/css/12_ozellik_yazi_notu.css",
  "src/html/10_ust_cubuk.html",
  "src/html/20_gorunum_yazim.html",
  "src/html/21_gorunum_kutuphane.html",
@@ -59,5 +60,7 @@
  "src/js/32_ozellik_makam_uyari.js",
  "src/js/33_ozellik_dikte.js",
  "src/js/34_ozellik_serbest_bolum.js",
+ "src/js/35_ozellik_yazi_notu.js",
+ "src/js/36_ozellik_catal.js",
  "src/html/99_son.html"
 ]

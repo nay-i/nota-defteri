@@ -1,0 +1,1 @@
+- [2026-12-26.46] yeni taban sürüm: 2026-12-26.45 + Yazı notu (taksim girer, sazlar uzatır…) portenin üstünde/altında; ⋯ menüsü kaynak şeridinin önüne alındı ve ekrana sığacak şekilde kaydırılır

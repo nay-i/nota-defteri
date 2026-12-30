@@ -313,6 +313,8 @@
       h+='<text x="'+p.x+'" y="'+y+'" text-anchor="middle" font-size="15" font-style="italic" font-weight="'+wd+'" font-family="Georgia,\'Times New Roman\',serif" fill="currentColor" stroke="none">'+String(o.dy).replace(/[&<>]/g,"")+'</text>';
     });
     /* ==[/ÖZELLİK: dinamik işaretleri]== */
+    if(typeof txDraw==="function")h+=txDraw();
+    if(typeof hpDraw==="function")h+=hpDraw();
     /* ==[ÖZELLİK: staccato, nefes, yay · Claude]== */
     (function(){
       var sx='',i,o,p,oy,b,up,y,x;
