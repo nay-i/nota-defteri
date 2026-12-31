@@ -8,10 +8,30 @@ function txDraw(){
     if(up){y=Y1+oy-14;if(o.r!==1){yn=yy(o.n,oy);if(yn-14<y)y=yn-20;}y=Math.max(y,oy+12);}
     else{y=Y0+oy+50+Math.max(1,L)*16;}
     w=String(o.tx).length*6.8;x=Math.max(8,Math.min(p.x-6,710-w));
-    h+='<text x="'+x+'" y="'+y+'" font-size="13.5" font-style="italic" font-weight="700" font-family="Georgia,\'Times New Roman\',serif" fill="currentColor" stroke="none" class="txnote">'+txEsc(o.tx)+'</text>';
+    x+=(o.tdx||0);y+=(o.tdy||0);
+    h+='<g class="txg" data-i="'+i+'" style="cursor:move;touch-action:none"><rect x="'+(x-3)+'" y="'+(y-15)+'" width="'+(w+6)+'" height="21" fill="transparent" stroke="none" pointer-events="all"/><text x="'+x+'" y="'+y+'" font-size="13.5" font-style="italic" font-weight="700" font-family="Georgia,\'Times New Roman\',serif" fill="currentColor" stroke="none" class="txnote">'+txEsc(o.tx)+'</text></g>';
   }
   return h;
 }
+/* yazı notunu sürükleyerek taşı (her yöne); çift tıkla: ilk konum */
+(function(){
+  var dg=null;
+  function unit(){var sv=ed.querySelector("svg");var w=sv?sv.getBoundingClientRect().width:ed.getBoundingClientRect().width;var vb=sv&&sv.viewBox&&sv.viewBox.baseVal&&sv.viewBox.baseVal.width?sv.viewBox.baseVal.width:720;return w/vb||1;}
+  ed.addEventListener("pointerdown",function(e){var g=e.target.closest&&e.target.closest(".txg");if(!g)return;e.preventDefault();e.stopPropagation();
+    dg={g:g,x:e.clientX,y:e.clientY,i:+g.getAttribute("data-i"),u:unit(),m:false};try{g.setPointerCapture(e.pointerId);}catch(x){}},true);
+  ed.addEventListener("pointermove",function(e){if(!dg)return;var dx=(e.clientX-dg.x)/dg.u,dy=(e.clientY-dg.y)/dg.u;if(Math.abs(dx)>2||Math.abs(dy)>2)dg.m=true;
+    dg.g.setAttribute("transform","translate("+dx+","+dy+")");},true);
+  function fin(e,ok){if(!dg)return;var q=dg,o=notes[q.i];dg=null;try{q.g.releasePointerCapture(e.pointerId);}catch(x){}
+    var dx=(e.clientX-q.x)/q.u,dy=(e.clientY-q.y)/q.u;q.g.removeAttribute("transform");
+    if(!ok||!q.m||!o)return;
+    pushHist();var vx=Math.round(Math.max(-300,Math.min(300,(o.tdx||0)+dx))),vy=Math.round(Math.max(-120,Math.min(120,(o.tdy||0)+dy)));
+    if(Math.abs(vx)<2)delete o.tdx;else o.tdx=vx;if(Math.abs(vy)<2)delete o.tdy;else o.tdy=vy;
+    commit();inf.textContent="Yazı notu taşındı. Çift tıklayınca ilk konumuna döner. · "+inf.textContent;}
+  ed.addEventListener("pointerup",function(e){fin(e,true);},true);
+  ed.addEventListener("pointercancel",function(e){fin(e,false);},true);
+  ed.addEventListener("click",function(e){if(e.target.closest&&e.target.closest(".txg")){e.stopPropagation();e.preventDefault();}},true);
+  ed.addEventListener("dblclick",function(e){var g=e.target.closest&&e.target.closest(".txg");if(!g)return;var o=notes[+g.getAttribute("data-i")];if(!o||(!o.tdx&&!o.tdy))return;pushHist();delete o.tdx;delete o.tdy;commit();},true);
+})();
 (function(){
   var $=function(i){return document.getElementById(i);};
   var CH=["Taksim girer","Taksim biter","Sazlar uzatır","Saz girer","Ses girer","Ritim girer","Karar verilir","Tekrar edilir"];

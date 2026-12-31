@@ -2,7 +2,7 @@
     try{
       var a=JSON.parse(dat.value);
       if(!valid(a))throw 0;
-      pushHist();notes=a.map(function(o){var z=o.r===1?{r:1,d:o.d}:{n:o.n,k:o.k,d:o.d};if(o.p)z.p=o.p;if(o.tr)z.tr=1;if(o.s)z.s=1;if(o.t)z.t=1;if(o.rs)z.rs=1;if(o.re)z.re=1;if(o.v)z.v=o.v;if(o.w){z.w=o.w;if(o.wh)z.wh=1;}if(o.w2){z.w2=o.w2;if(o.wh2)z.wh2=1;}if(o.w3){z.w3=o.w3;if(o.wh3)z.wh3=1;}if(o.w4){z.w4=o.w4;if(o.wh4)z.wh4=1;}if(o.w5){z.w5=o.w5;if(o.wh5)z.wh5=1;}if(o.sg)z.sg=1;if(o.se)z.se=1;if(o.fn)z.fn=1;if(o.dc)z.dc=1;if(o.ds)z.ds=1;if(o.fe)z.fe=1;if(o.stc)z.stc=1;if(o.dy)z.dy=o.dy;if(o.nf)z.nf=1;if(o.sy)z.sy=o.sy;if(o.bl)z.bl=o.bl;if(o.bm)z.bm=o.bm;if(o.tx){z.tx=o.tx;if(o.txp)z.txp=o.txp;}if(o.hp){z.hp=o.hp;z.hn=o.hn;if(o.hq)z.hq=o.hq;}if(o.be)z.be=1;return z;});commit();
+      pushHist();notes=a.map(function(o){var z=o.r===1?{r:1,d:o.d}:{n:o.n,k:o.k,d:o.d};if(o.p)z.p=o.p;if(o.tr)z.tr=1;if(o.s)z.s=1;if(o.t)z.t=1;if(o.rs)z.rs=1;if(o.re)z.re=1;if(o.v)z.v=o.v;if(o.w){z.w=o.w;if(o.wh)z.wh=1;}if(o.w2){z.w2=o.w2;if(o.wh2)z.wh2=1;}if(o.w3){z.w3=o.w3;if(o.wh3)z.wh3=1;}if(o.w4){z.w4=o.w4;if(o.wh4)z.wh4=1;}if(o.w5){z.w5=o.w5;if(o.wh5)z.wh5=1;}if(o.sg)z.sg=1;if(o.se)z.se=1;if(o.fn)z.fn=1;if(o.dc)z.dc=1;if(o.ds)z.ds=1;if(o.fe)z.fe=1;if(o.stc)z.stc=1;if(o.dy)z.dy=o.dy;if(o.nf)z.nf=1;if(o.sy)z.sy=o.sy;if(o.bl)z.bl=o.bl;if(o.bm)z.bm=o.bm;if(o.tx){z.tx=o.tx;if(o.txp)z.txp=o.txp;if(o.tdx)z.tdx=o.tdx;if(o.tdy)z.tdy=o.tdy;}if(o.hp){z.hp=o.hp;z.hn=o.hn;if(o.hq)z.hq=o.hq;if(o.hy)z.hy=o.hy;}if(o.be)z.be=1;return z;});commit();
     }catch(x){inf.textContent='Nota verisi okunamadı. Biçim: [{"n":4,"k":0,"d":4},{"r":1,"d":8}]';}
   });
   var loc=null;

@@ -1,0 +1,1 @@
+- [2026-12-26.61] yeni taban sürüm: 2026-12-26.60 + Yazı notu (Taksim girer vb.) fareyle/parmakla istenen yere sürüklenebilir; çift tıkla sıfırla

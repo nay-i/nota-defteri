@@ -1,0 +1,1 @@
+- [2026-12-26.60] yeni taban sürüm: 2026-12-26.59 + Çatal fareyle/parmakla yukarı-aşağı sürüklenebilir (çift tıkla sıfırla); yay varsa çatal otomatik biraz yukarı alınır

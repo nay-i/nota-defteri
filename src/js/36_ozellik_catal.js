@@ -11,7 +11,8 @@ function hpDraw(){
       if(a<0)continue;
       oy=r*ROW;yc=up?Y1+oy-12:Y0+oy+20;
       for(k=a;k<=z;k++)if(notes[k].r!==1){yn=yy(notes[k].n,oy);if(up){if(yn-20<yc)yc=yn-20;}else if(yn+22>yc)yc=yn+22;}
-      if(up&&yc<oy+14)yc=oy+14;
+      if(up){for(k=a;k<=z;k++)if(notes[k].sy){yc-=14;break;}}/* yay varsa çatal biraz yukarı */
+      yc+=(o.hy||0);if(yc<oy+8)yc=oy+8;
       x1=LAY.pos[a].x-(a===i?5:12);x2=LAY.pos[z].x+(z===j?9:15);
       if(a===i&&notes[a].dy)x1+=16;
       if(z===j&&notes[z].dy&&!/^(cresc|dim)/.test(notes[z].dy))x2-=14;
@@ -21,12 +22,31 @@ function hpDraw(){
         x2=x1+Math.max(14,Math.min(40,gap-24));hh=Math.max(3,Math.min(6,(x2-x1)/6));
       }else if(x2-x1<30)x2=x1+30;
       ln=(o.hp==="c")?[[x1,yc,x2,yc-hh],[x1,yc,x2,yc+hh]]:[[x1,yc-hh,x2,yc],[x1,yc+hh,x2,yc]];
-      h+='<g class="hpin" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" fill="none">'+
+      h+='<g class="hpin" data-i="'+i+'" style="cursor:ns-resize;touch-action:none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" fill="none">'+
+        '<rect class="hphit" x="'+(x1-4)+'" y="'+(yc-12)+'" width="'+(x2-x1+8)+'" height="24" fill="transparent" stroke="none" pointer-events="all"/>'+
         ln.map(function(q){return '<line x1="'+q[0]+'" y1="'+q[1]+'" x2="'+q[2]+'" y2="'+q[3]+'"/>';}).join("")+'</g>';
     }
   }
   return h;
 }
+/* çatalı fare/parmakla yukarı-aşağı sürükle; çift tıkla: sıfırla */
+(function(){
+  var dg=null;
+  function unit(){var sv=ed.querySelector("svg");var w=sv?sv.getBoundingClientRect().width:ed.getBoundingClientRect().width;var vb=sv&&sv.viewBox&&sv.viewBox.baseVal&&sv.viewBox.baseVal.width?sv.viewBox.baseVal.width:720;return w/vb||1;}
+  ed.addEventListener("pointerdown",function(e){var g=e.target.closest&&e.target.closest(".hpin");if(!g)return;e.preventDefault();e.stopPropagation();
+    dg={g:g,y:e.clientY,i:+g.getAttribute("data-i"),u:unit(),m:false};try{g.setPointerCapture(e.pointerId);}catch(x){}},true);
+  ed.addEventListener("pointermove",function(e){if(!dg)return;var d=(e.clientY-dg.y)/dg.u;if(Math.abs(d)>2)dg.m=true;
+    dg.g.setAttribute("transform","translate(0,"+Math.max(-80,Math.min(80,d))+")");},true);
+  function fin(e,ok){if(!dg)return;var q=dg,o=notes[q.i];dg=null;try{q.g.releasePointerCapture(e.pointerId);}catch(x){}
+    var d=(e.clientY-q.y)/q.u;q.g.removeAttribute("transform");
+    if(!ok||!q.m||!o)return;
+    pushHist();var v=Math.round(Math.max(-80,Math.min(80,(o.hy||0)+d)));if(Math.abs(v)<2)delete o.hy;else o.hy=v;
+    commit();inf.textContent="Çatal taşındı. Çift tıklayınca ilk konumuna döner. · "+inf.textContent;}
+  ed.addEventListener("pointerup",function(e){fin(e,true);},true);
+  ed.addEventListener("pointercancel",function(e){fin(e,false);},true);
+  ed.addEventListener("click",function(e){if(e.target.closest&&e.target.closest(".hpin")){e.stopPropagation();e.preventDefault();}},true);
+  ed.addEventListener("dblclick",function(e){var g=e.target.closest&&e.target.closest(".hpin");if(!g)return;var o=notes[+g.getAttribute("data-i")];if(!o||!o.hy)return;pushHist();delete o.hy;commit();},true);
+})();
 (function(){
   var $=function(i){return document.getElementById(i);};
   function put(t){
