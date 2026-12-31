@@ -1,0 +1,1 @@
+- [2026-12-26.56] yeni taban sürüm: 2026-12-26.55 + Tek notaya konan crescendo/decrescendo çatalı kısaldı; yan yana notalarda işaretler birleşmez

@@ -5,3 +5,11 @@
 .txd .okmsg{margin:0;font-size:14px;min-height:1.3em}
 .txd h3{margin:4px 0 0;font-size:15px}
 body.nd-basit .ndAdv{display:none!important}
+
+/* nota tuşları paneli: yüksekliği sabit tut, Bağ/Yay tek satır olsun (ölçü alanı daralmasın) */
+.kbd .durrow{align-items:center}
+.kbd .durrow .tgl,.kbd .durrow .dotb{height:34px;min-height:34px;padding:0 8px;white-space:nowrap;font-size:13px;line-height:1}
+.kbd .durrow .dotb{font-size:20px}
+.kbd .durrow #tieB{flex:0 0 auto}
+.kbd .durrow #accB,.kbd .durrow #tgNR,.kbd .durrow #kbTrB{flex:0 0 auto;min-width:40px}
+.kbd .keys button{height:36px}

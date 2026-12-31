@@ -12,9 +12,12 @@ function hpDraw(){
       x1=LAY.pos[a].x-(a===i?5:12);x2=LAY.pos[z].x+(z===j?9:15);
       if(a===i&&notes[a].dy)x1+=16;
       if(z===j&&notes[z].dy&&!/^(cresc|dim)/.test(notes[z].dy))x2-=14;
-      if(j===i){var nx=LAY.pos[i+1];x2=(nx&&nx.r===r)?nx.x-12:LAY.pos[i].x+52;}
-      if(x2-x1<30)x2=x1+30;
-      ln=(o.hp==="c")?[[x1,yc,x2,yc-6],[x1,yc,x2,yc+6]]:[[x1,yc-6,x2,yc],[x1,yc+6,x2,yc]];
+      var hh=6,single=(j===i);
+      if(single){/* tek nota: kısa çatal; yandaki notanın çatalıyla birleşmesin */
+        var nx=LAY.pos[i+1],gap=(nx&&nx.r===r)?nx.x-LAY.pos[i].x:60;
+        x2=x1+Math.max(14,Math.min(40,gap-24));hh=Math.max(3,Math.min(6,(x2-x1)/6));
+      }else if(x2-x1<30)x2=x1+30;
+      ln=(o.hp==="c")?[[x1,yc,x2,yc-hh],[x1,yc,x2,yc+hh]]:[[x1,yc-hh,x2,yc],[x1,yc+hh,x2,yc]];
       h+='<g class="hpin" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" fill="none">'+
         ln.map(function(q){return '<line x1="'+q[0]+'" y1="'+q[1]+'" x2="'+q[2]+'" y2="'+q[3]+'"/>';}).join("")+'</g>';
     }
