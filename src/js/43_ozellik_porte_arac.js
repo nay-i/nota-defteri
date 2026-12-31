@@ -1,3 +1,12 @@
+/* koma işareti (diyez/bemol/doğal) seçili notalara uygulanır */
+function accSelApply(v){
+  if(!(selMode&&selA>=0))return false;
+  var a=selA,z=selB,i,n=0,an=selAnc,o;pushHist();
+  for(i=a;i<=z;i++){o=notes[i];if(o&&o.r!==1&&typeof o.n==="number"){if(v==="0")o.k=0;else if(v==="n")o.k="n";else o.k=+v;n++;}}
+  if(!n){hist.pop();inf.textContent="Seçimde işaret verilecek nota yok.";return false;}
+  selKeep=true;commit();selA=a;selB=z;selAnc=an;draw();selUpd();
+  inf.textContent=n+" notaya "+(v==="0"?"donanımdaki (işaretsiz) durum":(v==="n"?"doğal işareti":((+v>0?"diyez ":"bemol ")+Math.abs(+v)+" koma işareti")))+" verildi. · "+inf.textContent;return true;
+}
 /* ==[ÖZELLİK: Enter ile yeni porte satırı / boş porte · istenen yere ölçü çizgisi · yay ve bağı sürükle]== */
 /* boş porte: görünmez, tek ölçülük özel sus ({bs:1}); ekranda silme düğmesi çizilir */
 function bsDraw(){
@@ -10,6 +19,21 @@ function bsDraw(){
 }
 (function(){
   var $=function(i){return document.getElementById(i);};
+  /* --- seçim çubuğunda ♯♭ düğmesi --- */
+  var sab=$("scAcc"),pop=null;
+  if(sab)sab.addEventListener("click",function(e){
+    e.stopPropagation();
+    if(pop){pop.remove();pop=null;return;}
+    pop=document.createElement("div");pop.id="scAccPop";pop.setAttribute("role","group");pop.setAttribute("aria-label","Koma işareti");
+    var KN={1:"koma",4:"bakiye",5:"küçük mücenneb"};
+    function mk(v,html,label){var b=document.createElement("button");b.type="button";b.className="btn";b.innerHTML=html;b.title=label;b.setAttribute("aria-label",label);b.addEventListener("click",function(ev){ev.stopPropagation();accSelApply(v);if(pop){pop.remove();pop=null;}});pop.appendChild(b);}
+    mk("0",'<span style="font-size:12px">Donanım</span>',"İşareti kaldır (donanıma uyar)");mk("n",accSvg("n"),"Doğal");
+    [1,4,5].forEach(function(k){mk(String(k),accSvg(k)+'<span style="font-size:11px">'+k+'</span>',"Diyez "+k+" koma ("+KN[k]+")");});
+    [1,4,5].forEach(function(k){mk(String(-k),accSvg(-k)+'<span style="font-size:11px">'+k+'</span>',"Bemol "+k+" koma ("+KN[k]+")");});
+    document.body.appendChild(pop);
+    var r=sab.getBoundingClientRect();pop.style.cssText="position:fixed;z-index:60;left:"+Math.max(8,Math.min(r.left,innerWidth-330))+"px;bottom:"+(innerHeight-r.top+6)+"px;display:flex;gap:4px;flex-wrap:wrap;max-width:320px;padding:8px;background:var(--surface,#fff);border:1px solid var(--line,#ccc);border-radius:10px;box-shadow:0 4px 18px rgba(0,0,0,.25)";
+  });
+  document.addEventListener("click",function(e){if(pop&&!pop.contains(e.target)){pop.remove();pop=null;}});
   /* --- boş porteyi sil --- */
   ed.addEventListener("click",function(e){var g=e.target.closest&&e.target.closest(".bsx");if(!g)return;e.stopPropagation();e.preventDefault();
     var i=+g.getAttribute("data-i");if(!notes[i]||!notes[i].bs)return;pushHist();notes.splice(i,1);commit();inf.textContent="Boş porte silindi. · "+inf.textContent;},true);

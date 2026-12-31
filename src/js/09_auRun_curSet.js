@@ -72,7 +72,9 @@
     function mk(par,v,html,label){
       var b=el("button");b.type="button";b.innerHTML=html;b.setAttribute("aria-label",label);b.title=label;
       if(v==="0")b.className="wide";
-      b.addEventListener("click",function(){sel(v);showBox(false);});bs.push([b,v]);par.appendChild(b);
+      b.addEventListener("click",function(){sel(v);showBox(false);
+        if(typeof accSelApply==="function"&&typeof selMode!=="undefined"&&selMode&&selA>=0)accSelApply(v);
+      });bs.push([b,v]);par.appendChild(b);
     }
     mk(rA,"0",'<span class="sm">Donanım</span>',"İşaretsiz (donanıma uyar)");
     mk(rA,"n",accSvg("n"),"Doğal");
