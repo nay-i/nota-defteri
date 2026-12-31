@@ -164,8 +164,9 @@
     close();return res;
   }
   function bpoly(x1,y1,x2,y2){if(engOn())return '<polygon stroke-linejoin="round" stroke-width="1.4" points="'+x1+','+(y1-1.9)+' '+x2+','+(y2-1.9)+' '+x2+','+(y2+1.9)+' '+x1+','+(y1+1.9)+'"/>';return '<polygon points="'+x1+','+(y1-2.5)+' '+x2+','+(y2-2.5)+' '+x2+','+(y2+2.5)+' '+x1+','+(y1+2.5)+'"/>';}
+  var redoSt=[];
   function pushHist(wk,mk){
-    insAt=-1;var e={n:JSON.stringify(notes),pu:pu};
+    insAt=-1;redoSt.length=0;try{redoUi();}catch(x){}var e={n:JSON.stringify(notes),pu:pu};
     if(wk){e.k=key.slice();e.kn=kn;e.mk=mk!==undefined?mk:mkm.value;}
     hist.push(e);if(hist.length>100)hist.shift();
   }
@@ -395,7 +396,7 @@
     if(bh)h+='<g fill="currentColor" stroke="none">'+bh+'</g>';
     if(!notes.length)h+='<text class="lbl" x="250" y="94">Nota eklemek için porteye dokunun</text>';
     ed.setAttribute("viewBox","0 0 720 "+rows*ROW);
-    ed.innerHTML=yh+h;updRem();updChips();curUpd();updTtl();if(lyOn)lyPlace();try{mkMark();}catch(e){}
+    ed.innerHTML=yh+h;updRem();updChips();curUpd();updTtl();if(lyOn)lyPlace();try{mkMark();}catch(e){}try{mkSelUi();}catch(e){}
     dat.value=JSON.stringify(notes);
     var l=null;for(i=notes.length-1;i>=0;i--)if(notes[i].r!==1){l=notes[i];break;}
     var kt=ks.map(function(s){return NM[s]+" "+ac(key[s])}).join(", ");

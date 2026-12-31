@@ -120,13 +120,25 @@
   });
   usl.addEventListener("change",commit);
   tmp.addEventListener("change",save);
-  document.getElementById("undo").addEventListener("click",function(){
-    var h=hist.pop();insAt=-1;
-    if(!h){notes.pop();commit();return;}
+  function histNow(){return {n:JSON.stringify(notes),pu:pu,k:key.slice(),kn:kn,mk:mkm.value};}
+  function histApply(h){
     notes=JSON.parse(h.n);pu=h.pu||0;
     if(h.k){key=h.k;kn=h.kn;if(h.mk!==undefined){mkm.value=h.mk;lastMk=mkm.value;}syncKar();}
     commit();
+  }
+  function redoUi(){var b=document.getElementById("redo");if(b){b.disabled=!redoSt.length;b.style.opacity=redoSt.length?"":".45";}}
+  document.getElementById("undo").addEventListener("click",function(){
+    var h=hist.pop();insAt=-1;
+    if(!h){notes.pop();commit();return;}
+    redoSt.push(histNow());if(redoSt.length>100)redoSt.shift();
+    histApply(h);redoUi();
   });
+  document.getElementById("redo").addEventListener("click",function(){
+    var h=redoSt.pop();if(!h){inf.textContent="İleri alınacak işlem yok.";return;}
+    hist.push(histNow());if(hist.length>100)hist.shift();insAt=-1;
+    histApply(h);redoUi();inf.textContent="İleri alındı. · "+inf.textContent;
+  });
+  redoUi();
   document.getElementById("syr").addEventListener("click",function(){pushHist();notes.forEach(function(o){delete o.s;});commit();});
   function E(n,d,p,s){var o={n:n,k:0,d:d};if(p)o.p=1;if(s)o.s=1;return o;}
   function eserNotes(){

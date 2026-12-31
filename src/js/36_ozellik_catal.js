@@ -29,6 +29,29 @@ function hpDraw(){
   }
   return h;
 }
+/* seçili işaret (çatal / yazı notu): dokununca seçilir, ▲▼ ve ok tuşları yukarı-aşağı taşır */
+var selMk=null;
+function mkSelUi(){
+  var q=document.querySelectorAll("#ed .mksel,.mksel");Array.prototype.forEach.call(q,function(x){x.classList.remove("mksel");});
+  if(!selMk)return;
+  var g=document.querySelector("#ed "+(selMk.t==="h"?".hpin":".txg")+'[data-i="'+selMk.i+'"]');
+  if(g)g.classList.add("mksel");else selMk=null;
+}
+function mkMove(d){/* d=+1 yukarı, -1 aşağı; işaret seçiliyse true döner */
+  if(!selMk)return false;var o=notes[selMk.i];if(!o){selMk=null;return false;}
+  pushHist();var st=5,k=selMk.t==="h"?"hy":"tdy",lim=selMk.t==="h"?80:120;
+  var v=Math.max(-lim,Math.min(lim,(o[k]||0)-d*st));if(Math.abs(v)<2)delete o[k];else o[k]=v;
+  var m=selMk;commit();selMk=m;mkSelUi();
+  inf.textContent=(m.t==="h"?"Çatal":"Yazı notu")+(d>0?" yukarı":" aşağı")+" taşındı. ▲▼ ile devam edin; vazgeçmek için boş yere dokunun.";
+  return true;
+}
+document.addEventListener("keydown",function(e){
+  if(!selMk)return;if(e.key==="Escape"){selMk=null;mkSelUi();return;}
+  if(e.ctrlKey||e.metaKey||e.altKey||e.shiftKey||(e.key!=="ArrowUp"&&e.key!=="ArrowDown"))return;
+  var t=e.target,tg=t&&t.tagName;if(tg==="INPUT"||tg==="TEXTAREA"||tg==="SELECT"||(t&&t.isContentEditable))return;
+  e.preventDefault();e.stopImmediatePropagation();mkMove(e.key==="ArrowUp"?1:-1);
+},true);
+ed.addEventListener("pointerdown",function(e){if(selMk&&!(e.target.closest&&e.target.closest(".hpin,.txg"))){selMk=null;mkSelUi();}},true);
 /* çatalı fare/parmakla yukarı-aşağı sürükle; çift tıkla: sıfırla */
 (function(){
   var dg=null;
@@ -39,7 +62,8 @@ function hpDraw(){
     dg.g.setAttribute("transform","translate(0,"+Math.max(-80,Math.min(80,d))+")");},true);
   function fin(e,ok){if(!dg)return;var q=dg,o=notes[q.i];dg=null;ed.style.cursor="";q.g.style.cursor="grab";try{q.g.releasePointerCapture(e.pointerId);}catch(x){}
     var d=(e.clientY-q.y)/q.u;q.g.removeAttribute("transform");
-    if(!ok||!q.m||!o)return;
+    if(!ok||!o)return;
+    if(!q.m){selMk={t:"h",i:q.i};mkSelUi();inf.textContent="Çatal seçildi: ▲▼ düğmeleri ya da ok tuşları taşır, sürükleyebilirsiniz.";return;}
     pushHist();var v=Math.round(Math.max(-80,Math.min(80,(o.hy||0)+d)));if(Math.abs(v)<2)delete o.hy;else o.hy=v;
     commit();inf.textContent="Çatal taşındı. Çift tıklayınca ilk konumuna döner. · "+inf.textContent;}
   ed.addEventListener("pointerup",function(e){fin(e,true);},true);

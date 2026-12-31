@@ -2,6 +2,7 @@
 (function(){
   function sound(o){if(o&&o.r!==1&&document.getElementById("kbSndC").checked){try{var c=usAx();plNote(plFreq(o),c.currentTime,.32);}catch(e){}}}
   function mv(d){
+    if(Math.abs(d)===1&&typeof mkMove==="function"&&mkMove(d))return;
     var a,b,sel=(typeof selMode!=="undefined"&&selMode&&selA>=0),i,o,mn=1e9,mx=-1e9;
     if(sel){a=selA;b=selB;}
     else{a=b=cpos()-1;if(a<0||!notes[a]){inf.textContent="Önce bir nota yazın.";return;}}

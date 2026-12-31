@@ -1,0 +1,1 @@
+- [2026-12-26.64] yeni taban sürüm: 2026-12-26.63 + İleri al düğmesi ve Ctrl+Z / Ctrl+Y kısayolları; çatal ve yazı notuna dokununca seçilir, ▲▼ ve ok tuşlarıyla taşınır

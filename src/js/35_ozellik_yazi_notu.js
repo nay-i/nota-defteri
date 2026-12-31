@@ -24,7 +24,8 @@ function txDraw(){
     dg.g.setAttribute("transform","translate("+dx+","+dy+")");},true);
   function fin(e,ok){if(!dg)return;var q=dg,o=notes[q.i];dg=null;ed.style.cursor="";q.g.style.cursor="grab";try{q.g.releasePointerCapture(e.pointerId);}catch(x){}
     var dx=(e.clientX-q.x)/q.u,dy=(e.clientY-q.y)/q.u;q.g.removeAttribute("transform");
-    if(!ok||!q.m||!o)return;
+    if(!ok||!o)return;
+    if(!q.m){selMk={t:"x",i:q.i};mkSelUi();inf.textContent="Yazı notu seçildi: ▲▼ düğmeleri ya da ok tuşları taşır, sürükleyebilirsiniz.";return;}
     pushHist();var vx=Math.round(Math.max(-300,Math.min(300,(o.tdx||0)+dx))),vy=Math.round(Math.max(-120,Math.min(120,(o.tdy||0)+dy)));
     if(Math.abs(vx)<2)delete o.tdx;else o.tdx=vx;if(Math.abs(vy)<2)delete o.tdy;else o.tdy=vy;
     commit();inf.textContent="Yazı notu taşındı. Çift tıklayınca ilk konumuna döner. · "+inf.textContent;}

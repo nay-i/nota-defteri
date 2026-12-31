@@ -12,3 +12,5 @@
 
 /* taşınabilir işaretler: üzerine gelince mavi çerçeve çıkar, imleç taşıma imleci olur */
 .hpin:hover .hphit,.txg:hover rect{fill:rgba(47,111,237,.14)!important;stroke:#2f6fed!important;stroke-width:1;stroke-dasharray:3 3;rx:4}
+
+.mksel rect{fill:rgba(47,111,237,.22)!important;stroke:#2f6fed!important;stroke-width:1.5;stroke-dasharray:none}

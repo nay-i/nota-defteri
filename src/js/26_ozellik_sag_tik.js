@@ -98,6 +98,8 @@
       if(menu&&(e.key==="ArrowDown"||e.key==="ArrowUp")){var bs=[].slice.call(menu.querySelectorAll("button:not(.off)")),i=bs.indexOf(document.activeElement);
         i=(i+(e.key==="ArrowDown"?1:-1)+bs.length)%bs.length;if(bs[i])bs[i].focus();e.preventDefault();return;}
       var c=e.ctrlKey||e.metaKey,k=(e.key||"").toLowerCase();
+      if(c&&k==="z"&&!e.shiftKey){e.preventDefault();B("undo").click();return;}
+      if(c&&(k==="y"||(k==="z"&&e.shiftKey))){e.preventDefault();B("redo").click();return;}
       if(c&&k==="c"&&selA>=0){e.preventDefault();B("scCopy").click();}
       else if(c&&k==="x"&&selA>=0){e.preventDefault();B("scCut").click();}
       else if(c&&k==="v"&&clip.length){e.preventDefault();B("scPaste").click();}
