@@ -13,3 +13,5 @@ body.nd-basit .ndAdv{display:none!important}
 .kbd .durrow #tieB{flex:0 0 auto}
 .kbd .durrow #accB,.kbd .durrow #tgNR,.kbd .durrow #kbTrB{flex:0 0 auto;min-width:40px}
 .kbd .keys button{height:36px}
+
+body:not([data-tab="yazim"]) #gdTop{display:none}

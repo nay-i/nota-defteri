@@ -18,9 +18,11 @@
   function set(v,save){
     document.body.classList.toggle("nd-basit",v==="b");
     var b=$("gdBtn");if(b)b.textContent=v==="b"?"Görünüm: Basit · Gelişmiş yap":"Görünüm: Gelişmiş · Basit yap";
+    var t=$("gdTop");if(t)t.textContent=v==="b"?"Basit":"Gelişmiş";
     if(save){try{localStorage.setItem(K,v);}catch(e){}}
   }
   set(mode(),false);
+  var gt=$("gdTop");if(gt)gt.addEventListener("click",function(){$("gdBtn").click();});
   $("gdBtn").addEventListener("click",function(){
     var v=document.body.classList.contains("nd-basit")?"g":"b";set(v,true);
     var mo=$("more");if(mo)mo.open=false;
