@@ -15,3 +15,10 @@ body.nd-basit .ndAdv{display:none!important}
 .kbd .keys button{height:36px}
 
 body:not([data-tab="yazim"]) #gdTop{display:none}
+
+/* simgeli düğmeler */
+.btn .ico{vertical-align:middle;flex:none}
+.btn.icb,#plBtn{display:inline-flex;align-items:center;justify-content:center;gap:6px}
+.btn.icb{padding-left:10px;padding-right:10px;min-width:42px}
+#plBtn .ibt,#scPaste .ibt{font-size:14px}
+#scPaste{gap:4px}

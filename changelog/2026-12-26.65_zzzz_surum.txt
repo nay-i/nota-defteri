@@ -1,0 +1,1 @@
+- [2026-12-26.65] yeni taban sürüm: 2026-12-26.64 + Geri al, İleri al, Silgi, Kopyala, Kes, Yapıştır, Sil ve Çal düğmeleri Word benzeri simgelerle gösterilir

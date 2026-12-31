@@ -209,7 +209,7 @@
   function selUpd(){
     var has=selA>=0,pb=document.getElementById("scPaste");
     ["scCopy","scCut","scDel","scEx","scOU","scOD"].forEach(function(id){document.getElementById(id).disabled=!has;});
-    pb.disabled=!clip.length;pb.textContent=clip.length?"Yapıştır ("+clip.length+")":"Yapıştır";
+    pb.disabled=!clip.length;pb.innerHTML=ico("paste")+(clip.length?'<span class="ibt">'+clip.length+"</span>":"");pb.title="Yapıştır"+(clip.length?" ("+clip.length+" öğe)":"");
     plLabel();updRem();
   }
   function selEnter(){

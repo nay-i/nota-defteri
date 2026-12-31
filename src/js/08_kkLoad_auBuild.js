@@ -84,7 +84,7 @@
       try{var c=usAx();plNote(391.1,c.currentTime+.03,.9);}catch(e){}
     });
   })();
-  function plLabel(){var b=document.getElementById("plBtn");if(b)b.textContent=plRun?"Durdur":((selMode&&selA>=0)?"Seçimi çal":"Çal");}
+  function plLabel(){var b=document.getElementById("plBtn");if(b)plTxt(plRun?"Durdur":((selMode&&selA>=0)?"Seçimi çal":"Çal"));}
   function rangeSeq(a,b){var o=[],i;for(i=a;i<=b;i++)o.push(i);return o;}
   function plHeadDraw(x,r){
     var NS="http://www.w3.org/2000/svg",y1=Y1+r*ROW-30,y2=Y0+r*ROW+22;
@@ -161,7 +161,7 @@
     if(!notes.length){inf.textContent="Çalınacak nota yok.";return;}
     var c=usAx(),q=60/Math.max(30,+tmp.value||80),t0=c.currentTime+.2,t=t0,i,o,d,k,seq=(ra!==undefined&&ra>=0)?rangeSeq(ra,rb):plSeq();
     var tS=function(z){return z+1<seq.length&&seq[z+1]===seq[z]+1&&tied(seq[z]);};
-    plRun=true;document.getElementById("plBtn").textContent="Durdur";plTL=[];plK=-1;
+    plRun=true;plTxt("Durdur");plTL=[];plK=-1;
     for(k=0;k<seq.length;k++){
       i=seq[k];o=notes[i];d=dur(o)/4*q*(o.fe?2:1);
       if(o.dy&&DYV[o.dy]!==undefined)plDyn=DYV[o.dy];
