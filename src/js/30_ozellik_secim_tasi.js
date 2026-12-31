@@ -35,7 +35,7 @@
   function show(e){
     if(e.pointerType&&e.pointerType!=="mouse"){clear();return;}
     if((typeof delMode!=="undefined"&&delMode)||(typeof selMode!=="undefined"&&selMode)||(typeof curMode!=="undefined"&&curMode)||(typeof lyOn!=="undefined"&&lyOn)||(e.buttons&1)){clear();return;}
-    if(e.target.closest&&e.target.closest(".hpin,.txg,.bdr,.bdn")){clear();return;}/* taşınabilir işaretin üstünde hayali nota çıkmasın */
+    if(e.target.closest&&e.target.closest(".hpin,.txg,.syg,.tig,.bsx,.bdr,.bdn")){clear();return;}/* taşınabilir işaretin üstünde hayali nota çıkmasın */
     var r=ed.getBoundingClientRect(),vh=ed.viewBox.baseVal.height,vy=(e.clientY-r.top)*(vh/r.height),vx=(e.clientX-r.left)*(720/r.width);
     var row=Math.min(Math.floor(vy/ROW),LAY.rows-1),ly=vy-row*ROW,n=Math.max(NMIN,Math.min(NMAX,2+Math.round((Y0-ly)/7))),oy=row*ROW,y=yy(n,oy),h="",ty;
     if(vx<14||vx>706){clear();return;}

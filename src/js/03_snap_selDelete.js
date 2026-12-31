@@ -1,9 +1,10 @@
-  function snap(){return JSON.stringify({notes:notes,mk:mkm.value,us:usl.value,key:key,kn:kn,tp:tmp.value,ti:ttl.value,by:curBy,fm:curForm,sb:curSub,gt:curGt,sc:curSec,pb:curPub,up:usPre?1:0,pu:pu,mp:mpl,zm:zm,zl:zml});}
+  var tpShow;
+  function snap(){return JSON.stringify({notes:notes,mk:mkm.value,us:usl.value,key:key,kn:kn,tp:tmp.value,ti:ttl.value,by:curBy,fm:curForm,sb:curSub,gt:curGt,sc:curSec,pb:curPub,up:usPre?1:0,tg:tpShow?1:0,pu:pu,mp:mpl,zm:zm,zl:zml});}
   function apply(s){
     try{var o=JSON.parse(s);if(!valid(o.notes))return false;
       notes=o.notes;if(MK[+o.mk])mkm.value=o.mk;if(US[o.us])usl.value=o.us;
       if(Array.isArray(o.key)&&o.key.length===7)key=o.key;
-      if(Number.isInteger(o.kn))kn=o.kn;if(o.tp)tmp.value=o.tp;if(typeof o.ti==="string")ttl.value=o.ti;if(typeof o.by==="string")curBy=o.by;if(typeof o.fm==="string")curForm=o.fm;if(typeof o.sb==="string")curSub=o.sb;if(typeof o.gt==="string")curGt=o.gt;if(typeof o.sc==="string")curSec=o.sc;if(typeof o.pb==="string")curPub=o.pb;usPre=o.up===1;lastMk=mkm.value;pu=+o.pu>0?+o.pu:0;if(Number.isInteger(o.mp)&&o.mp>=0&&o.mp<=8)mpl=o.mp;if(Number.isInteger(o.zm)&&o.zm>=0&&o.zm<=300)zm=o.zm;if(Number.isInteger(o.zl)&&o.zl>=0&&o.zl<=300)zml=o.zl;var se=document.getElementById("mpl");if(se)se.value=String(mpl);applyZoom();return true;
+      if(Number.isInteger(o.kn))kn=o.kn;if(o.tp)tmp.value=o.tp;if(typeof o.ti==="string")ttl.value=o.ti;if(typeof o.by==="string")curBy=o.by;if(typeof o.fm==="string")curForm=o.fm;if(typeof o.sb==="string")curSub=o.sb;if(typeof o.gt==="string")curGt=o.gt;if(typeof o.sc==="string")curSec=o.sc;if(typeof o.pb==="string")curPub=o.pb;usPre=o.up===1;tpShow=o.tg===1;lastMk=mkm.value;pu=+o.pu>0?+o.pu:0;if(Number.isInteger(o.mp)&&o.mp>=0&&o.mp<=8)mpl=o.mp;if(Number.isInteger(o.zm)&&o.zm>=0&&o.zm<=300)zm=o.zm;if(Number.isInteger(o.zl)&&o.zl>=0&&o.zl<=300)zml=o.zl;var se=document.getElementById("mpl");if(se)se.value=String(mpl);applyZoom();return true;
     }catch(e){return false;}
   }
   function save(){
@@ -79,7 +80,7 @@
     if(tapIns>=0&&!curMode&&wasIns<0)insAt=-1;
     if(no0&&!no0.r&&document.getElementById("kbSndC").checked){try{var c0=usAx();plNote(plFreq(no0),c0.currentTime,.32);}catch(e){}}
   });
-  var pendBm="";
+  var pendBm="",pendLb=0;
   function addAt(n,forceRest){
     if(notes.length>=NOTE_MAX)return null;
     var kv=document.getElementById("acc").value,d=+document.getElementById("dur").value,isR=forceRest||document.getElementById("typ").value==="1";
@@ -110,6 +111,7 @@
       else was=vname(pieces.reduce(function(a,x){return a+dur(x);},0));
     }
     if(pbm){pieces[0].bm=pbm;pendBm="";}
+    if(pendLb&&LAY.pos[ci].st===0&&pieces.length){pieces[0].lb=1;pendLb=0;}
     Array.prototype.splice.apply(notes,[ci,0].concat(pieces));if(hadCs)insAt=ci+pieces.length;
     if(no.r!==1&&kv!=="0"&&accSel)accSel("0");
     commit();
@@ -159,7 +161,7 @@
     var blk=document.getElementById("ttlBlk"),g=function(id){return document.getElementById(id);},t=ttl.value.trim(),sub=(curSub||"").trim(),by=(curBy||"").trim(),gt=(curGt||"").trim(),sec=(curSec||"").trim(),pb=(curPub||"").trim(),e,row,l,r;
     if(!blk)return;
     [["yTtl",ttl.value],["ySub",curSub],["yFm",curForm],["yBy",curBy],["yGt",curGt],["ySec",curSec],["yPub",curPub]].forEach(function(x){if(document.activeElement!==g(x[0]))g(x[0]).value=x[1]||"";});
-    g("yUp").checked=!!usPre;
+    g("yUp").checked=!!usPre;g("yTp").checked=!!tpShow;
     if(!t&&!sub&&!by&&!gt&&!sec&&!pb&&notes.length===0){blk.hidden=true;blk.textContent="";return;}
     blk.textContent="";
     function P(c,txt){var q=document.createElement("p");q.className=c;q.textContent=txt;blk.appendChild(q);return q;}
@@ -167,7 +169,8 @@
     if(t)P("tt1",t);
     if(sub)P("tt2",sub);
     row=document.createElement("div");row.className="tr";
-    l=document.createElement("div");l.className="tl";l.textContent=(usPre?"Usûl: ":"")+usl.value;
+    l=document.createElement("div");l.className="tl";l.textContent=usl.value==="Serbest"?"":((usPre?"Usûl: ":"")+usl.value);
+    if(tpShow){var tq=document.createElement("div");tq.className="tl2";tq.textContent="♩ = "+(+tmp.value||80);l.appendChild(tq);}
     r=document.createElement("div");r.className="trr";
     if(by&&gt&&by===gt){e=document.createElement("div");e.textContent="Beste ve Güfte";r.appendChild(e);e=document.createElement("b");e.textContent=by;r.appendChild(e);}
     else{
@@ -181,7 +184,7 @@
   function updChips(){
     var m=MK[+mkm.value]||MK[0],kt=kname().replace(/^.*\((.*)\)$/,"$1"),g=function(id){return document.getElementById(id);};
     if(!g("chMk"))return;
-    g("chMk").textContent=m.name+" ▾";g("chUs").textContent=usl.value+" ▾";g("chKr").textContent="Karar: "+kt;g("chTp").textContent="♩ = "+tmp.value;
+    g("chMk").textContent=m.name+" ▾";g("chUs").textContent=(usl.value==="Serbest"?"Serbest":usl.value)+" ▾";g("chKr").textContent="Karar: "+kt;g("chTp").textContent="♩ = "+tmp.value;
     if(chAuto&&notes.length>0)chipOpen(null,false);
   }
   (function(){
@@ -197,6 +200,8 @@
     yC.addEventListener("input",function(){curSec=yC.value;updTtl();save();});
     yP.addEventListener("input",function(){curPub=yP.value;updTtl();save();});
     yU.addEventListener("change",function(){usPre=yU.checked;updTtl();save();});
+    document.getElementById("yTp").addEventListener("change",function(){tpShow=this.checked;updTtl();save();});
+    tmp.addEventListener("input",function(){if(tpShow)updTtl();});
     document.getElementById("yAuto").addEventListener("click",function(){
       var m=(MK[+mkm.value]||MK[0]).name,f=(curForm||"").trim();
       if(!f){inf.textContent="Önce Form alanını doldurun (ör. Saz Semâisi).";return;}

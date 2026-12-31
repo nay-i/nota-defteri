@@ -22,3 +22,12 @@ body:not([data-tab="yazim"]) #gdTop{display:none}
 .btn.icb{padding-left:10px;padding-right:10px;min-width:42px}
 #plBtn .ibt,#scPaste .ibt{font-size:14px}
 #scPaste{gap:4px}
+
+.tl2{font-weight:500;margin-top:2px}
+#mkDel{color:#B00020;border-color:#B00020}
+#mkDel[hidden]{display:none}
+#syr[hidden],#fixov[hidden]{display:none}
+
+#barTool.on{background:#2f6fed;color:#fff;border-color:#2f6fed}
+.syg:hover path:not(.syhit),.tig:hover path:not(.tihit){stroke:#2f6fed}
+.syg.mksel path:not(.syhit),.tig.mksel path:not(.tihit){stroke:#2f6fed;stroke-width:3}

@@ -68,5 +68,7 @@
  "src/js/39_ozellik_yedek.js",
  "src/js/40_ozellik_basit_gelismis.js",
  "src/js/41_ozellik_simgeler.js",
+ "src/js/42_ozellik_usulsuz_menu.js",
+ "src/js/43_ozellik_porte_arac.js",
  "src/html/99_son.html"
 ]

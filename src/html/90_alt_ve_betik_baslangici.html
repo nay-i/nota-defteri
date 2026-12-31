@@ -3,7 +3,7 @@
 
 <div class="zhud" id="zhud" hidden aria-live="polite"></div>
 <div class="kbd" id="kbd">
-  <div class="kbh"><span id="kbRem" class="rem" aria-live="polite"></span><span class="kmv"><button class="btn" type="button" id="mvU" aria-label="Son notayı bir perde yukarı taşı" title="Son yazılan notayı (ya da seçimi) bir perde yukarı taşı">▲</button><button class="btn" type="button" id="mvD" aria-label="Son notayı bir perde aşağı taşı" title="Son yazılan notayı (ya da seçimi) bir perde aşağı taşı">▼</button></span><span class="kwin"><button class="btn" type="button" id="kbOL" aria-label="Pes perdelere kaydır">◂</button><span id="kbWin" class="win"></span><button class="btn" type="button" id="kbOR" aria-label="Tiz perdelere kaydır">▸</button></span><button class="btn" type="button" id="kbT" aria-expanded="true" aria-controls="kbBody">Klavye ▾</button></div>
+  <div class="kbh"><span id="kbRem" class="rem" aria-live="polite"></span><span class="kmv"><button class="btn" type="button" id="mkDel" hidden aria-label="Seçili işareti sil" title="Seçili işareti sil (Delete)">🗑 İşareti sil</button><button class="btn" type="button" id="mvU" aria-label="Son notayı bir perde yukarı taşı" title="Son yazılan notayı (ya da seçimi) bir perde yukarı taşı">▲</button><button class="btn" type="button" id="mvD" aria-label="Son notayı bir perde aşağı taşı" title="Son yazılan notayı (ya da seçimi) bir perde aşağı taşı">▼</button></span><span class="kwin"><button class="btn" type="button" id="kbOL" aria-label="Pes perdelere kaydır">◂</button><span id="kbWin" class="win"></span><button class="btn" type="button" id="kbOR" aria-label="Tiz perdelere kaydır">▸</button></span><button class="btn" type="button" id="kbT" aria-expanded="true" aria-controls="kbBody">Klavye ▾</button></div>
   <div class="kr1">
     <button class="btn" type="button" id="undo" title="Geri al (Ctrl+Z)">Geri al</button>
     <button class="btn" type="button" id="redo" title="İleri al (Ctrl+Y veya Ctrl+Shift+Z)" disabled>İleri al</button>
@@ -17,7 +17,6 @@
       <div class="morep">
         <button class="btn" type="button" id="ydBtn">💾 Yedek ve geri yükle</button>
         <button class="btn" type="button" id="gdBtn" aria-live="polite">Görünüm: Gelişmiş</button>
-        <button class="btn" type="button" id="kbSrc">▤ Kaynak aç/kapat</button>
         <button class="btn" type="button" id="kbKeys">⌨ Hızlı yazma tuşları</button>
         <button class="btn" type="button" id="syr">Sarıları kaldır</button>
         <button class="btn" type="button" id="fixov">Taşan ölçüleri düzelt</button>
@@ -42,6 +41,8 @@
           <!-- ==[/ÖZELLİK: staccato, nefes, yay]== -->
           <!-- ==[ÖZELLİK: ölçü değişimi · Claude]== -->
           <div class="mk"><button class="btn" type="button" id="hpC" title="Seçili notaların üzerine açılan çatal: sesi giderek aç">Crescendo &lt;</button><button class="btn" type="button" id="hpD" title="Seçili notaların üzerine kapanan çatal: sesi giderek kıs">Decrescendo &gt;</button><button class="btn" type="button" id="hpP" title="Seçili çatalı portenin üstüne ya da altına alır">Çatal ⇅ üst/alt</button></div>
+          <button class="btn" type="button" id="barTool" aria-pressed="false" title="Porteye dokunarak istediğiniz yere ölçü çizgisi koyun (serbest yazım için)">┃ Ölçü çizgisi koy</button>
+          <button class="btn" type="button" id="enterB" title="Yeni porte satırı başlat; ikinci kez: boş porte (Enter tuşu)">↵ Yeni satır / boş porte</button>
           <button class="btn" type="button" id="txBtn">✎ Yazı notu (taksim girer…)</button>
           <button class="btn" type="button" id="bmFree">Serbest bölüm başlat</button>
           <button class="btn" type="button" id="bmBack">Serbest bölümü bitir, usule dön</button>
@@ -50,7 +51,7 @@
           <!-- ==[/ÖZELLİK: ölçü değişimi]== -->
         </div>
         <button class="btn primary" type="button" id="prBtn">Yazdır / PDF</button>
-        <button class="btn" type="button" id="clr">Temizle</button>
+        <button class="btn" type="button" id="clr" title="Yeni bir esere başla: notaları ve eser bilgilerini sıfırlar">Yeni eser</button>
         <label class="chk"><input type="checkbox" id="plAcc"> Usulle birlikte (kudüm)</label>
         <!-- ==[ÖZELLİK: döngü · Claude]== --><label class="chk"><input type="checkbox" id="plLoop"> Döngü (çalmayı tekrarla)</label><!-- ==[/ÖZELLİK: döngü]== -->
         <label class="chk"><input type="checkbox" id="kbSndC"> Yazarken notayı çal</label>

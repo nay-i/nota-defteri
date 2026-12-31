@@ -1,0 +1,1 @@
+- [2026-12-26.66] yeni taban sürüm: 2026-12-26.65 + Usul: Serbest (usulsüz) seçeneği; Yeni eser düğmesi; tempo nota işaretiyle gösterilebilir; seçili çatal/yazı notu silinebilir; ⋯ menüsü sadeleşti

@@ -3,7 +3,7 @@
    Hiç çalışması ve tercihi olmayan YENİ bir cihaz basit görünümle açılır. */
 (function(){
   var K="nd-gorunum",$=function(i){return document.getElementById(i);};
-  var ids=["curBtn","kbSrc","syr","fixov","txBtn","bmFree","bmBack","bmSel","bmEnd","plAcc","plLoop","plAhenk","plOctK","plOctS","chSrc","tpB"];
+  var ids=["curBtn","syr","fixov","txBtn","barTool","enterB","bmFree","bmBack","bmSel","bmEnd","plAcc","plLoop","plAhenk","plOctK","plOctS","chSrc","tpB"];
   var els=[];
   ids.forEach(function(i){var e=$(i);if(!e)return;e=(e.tagName==="INPUT"||e.tagName==="SELECT")&&e.closest("label")?e.closest("label"):e;els.push(e);});
   [].forEach.call(document.querySelectorAll("#more .mk"),function(e){els.push(e);});

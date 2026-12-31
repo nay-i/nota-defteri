@@ -76,7 +76,7 @@
       /* ==[ÖZELLİK: ölçü değişimi / serbest ölçü · Claude]== */ if(cur.n===0&&notes[i].bm){M=bmv(notes[i].bm);GRc=bmg(notes[i].bm,M);} /* ==[/ÖZELLİK: ölçü değişimi]== */
       pos.push({st:acc,m:ms.length-1,x:0,r:0,M:M,gr:GRc});
       cur.n++;acc+=dur(notes[i]);
-      /* ==[ÖZELLİK: ölçü çizgisini sürükle (nota taşı) · Claude]== */ if(notes[i].nb)cur.xt=1; /* ==[/ÖZELLİK: ölçü çizgisini sürükle (nota taşı)]== */
+      /* ==[ÖZELLİK: ölçü çizgisini sürükle (nota taşı) · Claude]== */ if(notes[i].nb||notes[i].bs)cur.xt=1; /* ==[/ÖZELLİK: ölçü çizgisini sürükle (nota taşı)]== */
       if(M===Infinity?!!notes[i].be:(!!notes[i].be||(acc>=M-0.001&&!notes[i].nb))){
         cur.done=true;cur.bad=acc>M+0.001&&!cur.xt;
         if(cur.bad){over++;ovl.push(ms.length);}else if(M!==Infinity&&!cur.xt&&acc<M-0.001&&!(ms.length===1&&pu>0))lol.push(ms.length);
@@ -124,7 +124,7 @@
     var rEnd=[];
     rows.forEach(function(rw,ri){
       var av=710-cs(ri,nk),last=ri===rows.length-1,lm=rw.ms[rw.ms.length-1],
-          full=!last||(N>0&&rw.ms.length===N&&lm.done),sc=full?av/rw.sum:Math.min(1,av/rw.sum),sk=Math.min(sc,1),
+          full=!last||(N>0&&rw.ms.length===N&&lm.done)||(rw.ms.length===1&&lm.n===1&&notes[lm.i0].bs),sc=full?av/rw.sum:Math.min(1,av/rw.sum),sk=Math.min(sc,1),
           x=cs(ri,nk);
       rw.ms.forEach(function(m,mi){
         var w=nat(m)*sc,pl=(22+bmw(m)+(m.n&&notes[m.i0].rs?10:0))*sk,pr=(14+(m.n&&notes[m.i0+m.n-1].re?10:0)+(m.n&&notes[m.i0+m.n-1].bl?6:0))*sk,sl=(w-pl-pr)/Math.max(m.n,1),j;
@@ -181,11 +181,11 @@
       for(i=0;i<5;i++)h+=ln(10,Y1+oy+i*14,710,Y1+oy+i*14);
       h+=ln(10,Y1+oy,10,Y0+oy,2)+ln(710,Y1+oy,710,Y0+oy,2);
     }
-    LAY.bars.forEach(function(b){h+=b.bad?'<line x1="'+b.x+'" y1="'+(Y1+b.r*ROW)+'" x2="'+b.x+'" y2="'+(Y0+b.r*ROW)+'" stroke="#D64545" stroke-width="3"/>':(b.x>=709.5?'':ln(b.x,Y1+b.r*ROW,b.x,Y0+b.r*ROW,1.4));});
+    LAY.bars.forEach(function(b){if(notes[b.e]&&notes[b.e].bs)return;h+=b.bad?'<line x1="'+b.x+'" y1="'+(Y1+b.r*ROW)+'" x2="'+b.x+'" y2="'+(Y0+b.r*ROW)+'" stroke="#D64545" stroke-width="3"/>':(b.x>=709.5?'':ln(b.x,Y1+b.r*ROW,b.x,Y0+b.r*ROW,1.4));});
     h+='</g>';
     /* ==[ÖZELLİK: ölçü çizgisini sürükle (satır sonu) · Claude]== */
 /* ==[ÖZELLİK: ölçü çizgisini sürükle (nota taşı) · Claude]== */
-    LAY.bars.forEach(function(b){if(b.x>=709.5||!b.l||b.e<0)return;var isEnd=(LAY.rEnd||[]).some(function(q){return q.r===b.r&&Math.abs(q.x-b.x)<0.5;});if(isEnd)return;var oy=b.r*ROW;
+    LAY.bars.forEach(function(b){if(b.x>=709.5||!b.l||b.e<0||(notes[b.e]&&notes[b.e].bs))return;var isEnd=(LAY.rEnd||[]).some(function(q){return q.r===b.r&&Math.abs(q.x-b.x)<0.5;});if(isEnd)return;var oy=b.r*ROW;
       h+='<g class="bdn" data-e="'+b.e+'" data-s="'+b.s0+'" style="cursor:ew-resize;touch-action:none"><rect x="'+(b.x-12)+'" y="'+(Y1+oy-6)+'" width="24" height="'+(Y0-Y1+12)+'" fill="transparent"/><rect class="bdg" x="'+(b.x-2.5)+'" y="'+(Y1+oy+17)+'" width="5" height="'+(Y0-Y1-34)+'" rx="2.5" fill="currentColor" opacity=".18"/></g>';});
     /* ==[/ÖZELLİK: ölçü çizgisini sürükle (nota taşı)]== */
     (LAY.rEnd||[]).forEach(function(e){var oy=e.r*ROW;h+='<g class="bdr" data-a="'+e.a+'" data-b="'+e.b+'" data-k="'+e.k+'" style="cursor:ew-resize;touch-action:none"><rect x="'+(e.x-12)+'" y="'+(Y1+oy-6)+'" width="24" height="'+(Y0-Y1+12)+'" fill="transparent"/><rect class="bdg" x="'+(e.x-2)+'" y="'+(Y1+oy+14)+'" width="4" height="'+(Y0-Y1-28)+'" rx="2" fill="currentColor" opacity=".0"/></g>';});
@@ -242,6 +242,7 @@
     }
     notes.forEach(function(o,i){
       var p=LAY.pos[i],oy=p.r*ROW,x=p.x;
+      if(o.bs)return;
       if(o.r===1){h+=rest(o,x,oy);return;}
       var b=BM[i],y=yy(o.n,oy),up=b?b.up:o.n<6,m;
       h+='<g class="pn" data-i="'+i+'" stroke="currentColor" fill="currentColor">';
@@ -262,10 +263,11 @@
       if(!tied(i))return;
       var p1=LAY.pos[i],p2=LAY.pos[i+1],b1=BM[i],up=b1?b1.up:o.n<6,s=up?1:-1,y=yy(o.n,p1.r*ROW)+s*9,
           ar=function(xa,xb,ya){var q=Math.max(6,Math.min(14,(xb-xa)*0.22))*s;return '<path d="M'+xa+' '+ya+' Q'+((xa+xb)/2)+' '+(ya+q*1.6)+' '+xb+' '+ya+'" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>';};
-      if(p1.r===p2.r){h+=ar(p1.x+4,p2.x-4,y);}
+      var to=o.tyo||0,tg0='<g class="tig" data-i="'+i+'" style="cursor:grab;touch-action:none"><g transform="translate(0,'+to+')">';
+      y+=0;
+      if(p1.r===p2.r){h+=tg0+ar(p1.x+4,p2.x-4,y)+'<path class="tihit" fill="none" stroke="transparent" stroke-width="16" pointer-events="stroke" d="M'+(p1.x+4)+' '+y+' L'+(p2.x-4)+' '+y+'"/></g></g>';}
       else{
-        h+=ar(p1.x+4,706,y);
-        h+=ar(cs(p2.r,ks.length)+4,p2.x-4,yy(o.n,p2.r*ROW)+s*9);
+        h+=tg0+ar(p1.x+4,706,y)+ar(cs(p2.r,ks.length)+4,p2.x-4,yy(o.n,p2.r*ROW)+s*9)+'</g></g>';
       }
     });
     (function(){
@@ -316,6 +318,7 @@
     /* ==[/ÖZELLİK: dinamik işaretleri]== */
     if(typeof txDraw==="function")h+=txDraw();
     if(typeof hpDraw==="function")h+=hpDraw();
+    if(typeof bsDraw==="function")h+=bsDraw();
     /* ==[ÖZELLİK: staccato, nefes, yay · Claude]== */
     (function(){
       var sx='',i,o,p,oy,b,up,y,x;
@@ -334,7 +337,8 @@
         if(!cnt){i=last+1;continue;}
         var below=notes[i].sy===2?false:(notes[i].sy===3?true:up2*2>=cnt),ye=below?Math.max.apply(null,ex)+13:Math.min.apply(null,ex)-13,xa=LAY.pos[i].x,xb=LAY.pos[last].x,dir=below?1:-1,
             ya=(notes[i].r===1?ye:yy(notes[i].n,oy2)+dir*11),yb=(notes[last].r===1?ye:yy(notes[last].n,oy2)+dir*11),ym=(below?Math.max(ya,yb,ye):Math.min(ya,yb,ye))+dir*8;
-        sx+='<path fill="none" stroke-width="1.7" stroke-linecap="round" d="M'+xa+' '+ya+' Q'+((xa+xb)/2)+' '+(2*ym-(ya+yb)/2)+' '+xb+' '+yb+'"/>';
+        var sd=notes[i].sdy||0,dd='M'+xa+' '+(ya+sd)+' Q'+((xa+xb)/2)+' '+(2*ym-(ya+yb)/2+sd)+' '+xb+' '+(yb+sd);
+        sx+='<g class="syg" data-i="'+i+'" style="cursor:grab;touch-action:none"><path class="syhit" fill="none" stroke="transparent" stroke-width="16" pointer-events="stroke" d="'+dd+'"/><path fill="none" stroke-width="1.7" stroke-linecap="round" d="'+dd+'"/></g>';
         i=last+1;
       }
       if(sx)h+='<g fill="currentColor" stroke="currentColor">'+sx+'</g>';
@@ -396,7 +400,7 @@
     if(bh)h+='<g fill="currentColor" stroke="none">'+bh+'</g>';
     if(!notes.length)h+='<text class="lbl" x="250" y="94">Nota eklemek için porteye dokunun</text>';
     ed.setAttribute("viewBox","0 0 720 "+rows*ROW);
-    ed.innerHTML=yh+h;updRem();updChips();curUpd();updTtl();if(lyOn)lyPlace();try{mkMark();}catch(e){}try{mkSelUi();}catch(e){}
+    ed.innerHTML=yh+h;updRem();updChips();curUpd();updTtl();if(lyOn)lyPlace();try{mkMark();}catch(e){}try{mkSelUi();}catch(e){}try{menuUi();}catch(e){}
     dat.value=JSON.stringify(notes);
     var l=null;for(i=notes.length-1;i>=0;i--)if(notes[i].r!==1){l=notes[i];break;}
     var kt=ks.map(function(s){return NM[s]+" "+ac(key[s])}).join(", ");

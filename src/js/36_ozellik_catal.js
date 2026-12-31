@@ -30,28 +30,40 @@ function hpDraw(){
   return h;
 }
 /* seçili işaret (çatal / yazı notu): dokununca seçilir, ▲▼ ve ok tuşları yukarı-aşağı taşır */
-var selMk=null;
+var selMk=null,MKAD={h:"Çatal",x:"Yazı notu",s:"Yay",t:"Bağ"};
 function mkSelUi(){
+  setTimeout(mkDelUi,0);
   var q=document.querySelectorAll("#ed .mksel,.mksel");Array.prototype.forEach.call(q,function(x){x.classList.remove("mksel");});
   if(!selMk)return;
-  var g=document.querySelector("#ed "+(selMk.t==="h"?".hpin":".txg")+'[data-i="'+selMk.i+'"]');
+  var g=document.querySelector("#ed "+({h:".hpin",x:".txg",s:".syg",t:".tig"})[selMk.t]+'[data-i="'+selMk.i+'"]');
   if(g)g.classList.add("mksel");else selMk=null;
+}
+function mkDelUi(){var b=document.getElementById("mkDel");if(b)b.hidden=!selMk;}
+function mkDelete(){
+  if(!selMk)return false;var o=notes[selMk.i],m=selMk;if(!o){selMk=null;mkDelUi();return false;}
+  pushHist();
+  if(m.t==="h"){delete o.hp;delete o.hn;delete o.hy;delete o.hq;}
+  else if(m.t==="x"){delete o.tx;delete o.txp;delete o.tdx;delete o.tdy;}
+  else if(m.t==="s"){var kk=m.i;while(notes[kk]&&notes[kk].sy){delete notes[kk].sy;delete notes[kk].sdy;kk++;}}
+  else if(m.t==="t"){delete o.t;delete o.tyo;}
+  selMk=null;commit();mkDelUi();inf.textContent=MKAD[m.t]+" silindi. Geri al ile döndürebilirsiniz. · "+inf.textContent;return true;
 }
 function mkMove(d){/* d=+1 yukarı, -1 aşağı; işaret seçiliyse true döner */
   if(!selMk)return false;var o=notes[selMk.i];if(!o){selMk=null;return false;}
-  pushHist();var st=5,k=selMk.t==="h"?"hy":"tdy",lim=selMk.t==="h"?80:120;
+  pushHist();var st=5,k=({h:"hy",x:"tdy",s:"sdy",t:"tyo"})[selMk.t],lim=selMk.t==="x"?120:80;
   var v=Math.max(-lim,Math.min(lim,(o[k]||0)-d*st));if(Math.abs(v)<2)delete o[k];else o[k]=v;
   var m=selMk;commit();selMk=m;mkSelUi();
-  inf.textContent=(m.t==="h"?"Çatal":"Yazı notu")+(d>0?" yukarı":" aşağı")+" taşındı. ▲▼ ile devam edin; vazgeçmek için boş yere dokunun.";
+  inf.textContent=MKAD[m.t]+(d>0?" yukarı":" aşağı")+" taşındı. ▲▼ ile devam edin; vazgeçmek için boş yere dokunun.";
   return true;
 }
 document.addEventListener("keydown",function(e){
   if(!selMk)return;if(e.key==="Escape"){selMk=null;mkSelUi();return;}
+  if((e.key==="Delete"||e.key==="Backspace")&&!(e.target&&/^(INPUT|TEXTAREA|SELECT)$/.test(e.target.tagName))){e.preventDefault();e.stopImmediatePropagation();mkDelete();return;}
   if(e.ctrlKey||e.metaKey||e.altKey||e.shiftKey||(e.key!=="ArrowUp"&&e.key!=="ArrowDown"))return;
   var t=e.target,tg=t&&t.tagName;if(tg==="INPUT"||tg==="TEXTAREA"||tg==="SELECT"||(t&&t.isContentEditable))return;
   e.preventDefault();e.stopImmediatePropagation();mkMove(e.key==="ArrowUp"?1:-1);
 },true);
-ed.addEventListener("pointerdown",function(e){if(selMk&&!(e.target.closest&&e.target.closest(".hpin,.txg"))){selMk=null;mkSelUi();}},true);
+ed.addEventListener("pointerdown",function(e){if(selMk&&!(e.target.closest&&e.target.closest(".hpin,.txg,.syg,.tig"))){selMk=null;mkSelUi();}},true);
 /* çatalı fare/parmakla yukarı-aşağı sürükle; çift tıkla: sıfırla */
 (function(){
   var dg=null;
