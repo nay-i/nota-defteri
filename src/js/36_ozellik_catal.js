@@ -1,14 +1,17 @@
 /* ==[ÖZELLİK: crescendo / decrescendo çatalı (< >)]== */
 function hpDraw(){
   var h="",i,j,o,p,r,a,z,k,x1,x2,yc,oy,yn,ln,st;
+  /* çatallar her zaman portenin ÜSTÜNE çizilir (güfteyle çakışmasın) */
   for(i=0;i<notes.length;i++){
     o=notes[i];if(!o.hp||!LAY.pos[i])continue;
+    var up=o.hq!=="d";
     j=Math.min(notes.length-1,i+(o.hn||1)-1);if(j<i)continue;
     for(r=LAY.pos[i].r;r<=LAY.pos[j].r;r++){
       a=-1;z=-1;for(k=i;k<=j;k++)if(LAY.pos[k].r===r){if(a<0)a=k;z=k;}
       if(a<0)continue;
-      oy=r*ROW;yc=Y0+oy+20;
-      for(k=a;k<=z;k++)if(notes[k].r!==1){yn=yy(notes[k].n,oy);if(yn+22>yc)yc=yn+22;}
+      oy=r*ROW;yc=up?Y1+oy-12:Y0+oy+20;
+      for(k=a;k<=z;k++)if(notes[k].r!==1){yn=yy(notes[k].n,oy);if(up){if(yn-20<yc)yc=yn-20;}else if(yn+22>yc)yc=yn+22;}
+      if(up&&yc<oy+14)yc=oy+14;
       x1=LAY.pos[a].x-(a===i?5:12);x2=LAY.pos[z].x+(z===j?9:15);
       if(a===i&&notes[a].dy)x1+=16;
       if(z===j&&notes[z].dy&&!/^(cresc|dim)/.test(notes[z].dy))x2-=14;
@@ -35,6 +38,17 @@ function hpDraw(){
     selKeep=true;commit();selA=a;selB=b;draw();selUpd();
     inf.textContent=(same?"Çatal kaldırıldı":(t==="c"?"Crescendo":"Decrescendo")+" eklendi ("+n+" nota)")+" · "+inf.textContent;
   }
+  $("hpP").addEventListener("click",function(){
+    var mo=$("more");if(mo)mo.open=false;
+    if(!(typeof selMode!=="undefined"&&selMode&&selA>=0)){inf.textContent="Önce “Seç” ile çatalı olan notayı seçin.";return;}
+    var a=selA,b=selB,i,first=null,to;
+    for(i=a;i<=b;i++)if(notes[i].hp){first=notes[i];break;}
+    if(!first){inf.textContent="Seçimde çatal yok.";return;}
+    to=(first.hq==="d")?"u":"d";pushHist();
+    for(i=a;i<=b;i++)if(notes[i].hp){if(to==="d")notes[i].hq="d";else delete notes[i].hq;}
+    selKeep=true;commit();selA=a;selB=b;draw();selUpd();
+    inf.textContent="Çatal "+(to==="d"?"portenin altına":"portenin üstüne")+" alındı · "+inf.textContent;
+  });
   $("hpC").addEventListener("click",function(){put("c");});
   $("hpD").addEventListener("click",function(){put("d");});
 })();

@@ -1,0 +1,1 @@
+- [2026-12-26.59] yeni taban sürüm: 2026-12-26.58 + Çatal: varsayılan portenin üstü; ⋯ menüsünde Çatal üst/alt düğmesiyle istenirse altına alınabilir

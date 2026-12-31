@@ -233,6 +233,7 @@
     if(o.bl!==undefined&&o.bl!==0&&o.bl!==1&&o.bl!==2)return false;
     if(o.bm!==undefined&&!(typeof o.bm==="string"&&/^(s|([1-9]|1[0-9])\/(4|8))$/.test(o.bm)))return false;
     if(o.hp!==undefined&&((o.hp!=="c"&&o.hp!=="d")||!(Number.isInteger(o.hn)&&o.hn>=1&&o.hn<=96)))return false;
+    if(o.hq!==undefined&&o.hq!=="d")return false;
     if(o.tx!==undefined&&(typeof o.tx!=="string"||o.tx.length>80||(o.txp!==undefined&&o.txp!=="u"&&o.txp!=="d")))return false;
     if(o.be!==undefined&&o.be!==0&&o.be!==1)return false;
     if(o.nb!==undefined&&o.nb!==0&&o.nb!==1)return false;
