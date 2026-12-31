@@ -22,7 +22,7 @@ function hpDraw(){
         x2=x1+Math.max(14,Math.min(40,gap-24));hh=Math.max(3,Math.min(6,(x2-x1)/6));
       }else if(x2-x1<30)x2=x1+30;
       ln=(o.hp==="c")?[[x1,yc,x2,yc-hh],[x1,yc,x2,yc+hh]]:[[x1,yc-hh,x2,yc],[x1,yc+hh,x2,yc]];
-      h+='<g class="hpin" data-i="'+i+'" style="cursor:ns-resize;touch-action:none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" fill="none">'+
+      h+='<g class="hpin" data-i="'+i+'" style="cursor:grab;touch-action:none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" fill="none">'+
         '<rect class="hphit" x="'+(x1-4)+'" y="'+(yc-12)+'" width="'+(x2-x1+8)+'" height="24" fill="transparent" stroke="none" pointer-events="all"/>'+
         ln.map(function(q){return '<line x1="'+q[0]+'" y1="'+q[1]+'" x2="'+q[2]+'" y2="'+q[3]+'"/>';}).join("")+'</g>';
     }
@@ -34,10 +34,10 @@ function hpDraw(){
   var dg=null;
   function unit(){var sv=ed.querySelector("svg");var w=sv?sv.getBoundingClientRect().width:ed.getBoundingClientRect().width;var vb=sv&&sv.viewBox&&sv.viewBox.baseVal&&sv.viewBox.baseVal.width?sv.viewBox.baseVal.width:720;return w/vb||1;}
   ed.addEventListener("pointerdown",function(e){var g=e.target.closest&&e.target.closest(".hpin");if(!g)return;e.preventDefault();e.stopPropagation();
-    dg={g:g,y:e.clientY,i:+g.getAttribute("data-i"),u:unit(),m:false};try{g.setPointerCapture(e.pointerId);}catch(x){}},true);
+    dg={g:g,y:e.clientY,i:+g.getAttribute("data-i"),u:unit(),m:false};try{g.setPointerCapture(e.pointerId);}catch(x){}g.style.cursor="grabbing";ed.style.cursor="grabbing";},true);
   ed.addEventListener("pointermove",function(e){if(!dg)return;var d=(e.clientY-dg.y)/dg.u;if(Math.abs(d)>2)dg.m=true;
     dg.g.setAttribute("transform","translate(0,"+Math.max(-80,Math.min(80,d))+")");},true);
-  function fin(e,ok){if(!dg)return;var q=dg,o=notes[q.i];dg=null;try{q.g.releasePointerCapture(e.pointerId);}catch(x){}
+  function fin(e,ok){if(!dg)return;var q=dg,o=notes[q.i];dg=null;ed.style.cursor="";q.g.style.cursor="grab";try{q.g.releasePointerCapture(e.pointerId);}catch(x){}
     var d=(e.clientY-q.y)/q.u;q.g.removeAttribute("transform");
     if(!ok||!q.m||!o)return;
     pushHist();var v=Math.round(Math.max(-80,Math.min(80,(o.hy||0)+d)));if(Math.abs(v)<2)delete o.hy;else o.hy=v;

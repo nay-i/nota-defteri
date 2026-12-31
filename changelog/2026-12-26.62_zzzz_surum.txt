@@ -1,0 +1,1 @@
+- [2026-12-26.62] yeni taban sürüm: 2026-12-26.62 + Çatal ve yazı notunun üzerine gelince hayali nota gizlenir, el imleci (tutup taşı) ve mavi çerçeve çıkar; aynı notadaki çatal ile yazı üst üste binmez
