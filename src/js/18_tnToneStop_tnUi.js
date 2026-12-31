@@ -254,9 +254,11 @@
   function tnLoop(ts){
     tnAnim=0;
     var k=[1,.35,.14][tnS.damp],dt=Math.min(.1,Math.max(.001,(ts-tnLf)/1000)),kk,d,dc,R=tnR(),per=tnCur.per,mk=$u("tnMk");
-    tnLf=ts;kk=(k>=1)?1:1-Math.pow(1-k,dt*60);
+    tnLf=ts;
     d=tnTgt.u-tnCur.u;if(!tnDragging&&Math.abs(d)>per/2){tnCur.u=tnTgt.u;d=0;}/* oktav atlayınca tambur doğrudan yeni oktava geçer (adlar oktava göre değişir) */
     dc=tnTgt.c-tnCur.c;
+    /* uyarlamalı yumuşatma: ibre hedeften uzaksa hızlı yaklaşır, yakınsa yumuşak kalır */
+    var kb=Math.min(1,k+(1-k)*Math.min(1,Math.abs(dc)/40));kk=(kb>=1)?1:1-Math.pow(1-kb,dt*60);
     var ds=tnTgt.s-tnCur.s;if(Math.abs(ds)>6){tnCur.s=tnTgt.s;ds=0;}
     if(tnTgt.on&&!tnDragging&&!tnS.out){tnCur.u+=d*kk;tnCur.c+=dc*kk;tnCur.s+=ds*kk;}
     else if(tnTgt.on&&!tnDragging){tnCur.u+=d*kk;tnCur.c+=dc*kk;}
@@ -444,7 +446,7 @@
   function tnTick(){
     if(!tnAn)return;
     var now=performance.now(),f,i,s,rr=0,d;
-    if(now-tnT0>=45){
+    if(now-tnT0>=32){
       tnT0=now;tnAn.getFloatTimeDomainData(tnBuf);
       for(i=0;i<tnBuf.length;i+=4)rr+=tnBuf[i]*tnBuf[i];
       tnLevel(Math.min(1,Math.sqrt(rr/(tnBuf.length/4))*4.5));
@@ -455,6 +457,7 @@
       if(d&&no&&raw<TN_GATE[no]){d=null;tnWeak=now;}
       if(d&&d.c>=TN_CMIN[no]&&no>1&&!tnStable(d.f,no)){d=null;tnWait=now;}
       if(d&&d.c>=TN_CMIN[no]){
+        if(tnHist.length&&Math.abs(1200*Math.log(d.f/tnHist[tnHist.length-1])/Math.LN2)>60)tnHist=[];/* yeni sese atlandı: eski ölçümler bekletmesin */
         tnHist.push(d.f);if(tnHist.length>5)tnHist.shift();
         s=tnHist.slice().sort(function(a,b){return a-b;});f=s[s.length>>1];
         tnLast=now;tnQuiet=0;

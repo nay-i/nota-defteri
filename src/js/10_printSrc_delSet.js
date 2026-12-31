@@ -195,20 +195,7 @@
     if(!notes.length){inf.textContent="Yazdırılacak nota yok.";return;}
     openPreview();
   });
-  document.getElementById("tieB").addEventListener("click",function(){
-    var a;
-    if(selMode&&selA>=0)a=selA;
-    else if(insAt>=0&&insAt<notes.length)a=insAt-1;
-    else a=notes.length-2;
-    if(a<0||a+1>=notes.length){inf.textContent="Bağ için art arda iki nota gerekir.";return;}
-    var x=notes[a],y=notes[a+1];
-    if(x.r===1||y.r===1||ak(x)!==ak(y)){inf.textContent="Bağ yalnızca aynı perdedeki art arda iki notayı bağlar (sus veya farklı perde olmaz).";return;}
-    var had=x.t===1,keepSel=selMode;
-    pushHist();if(had)delete x.t;else x.t=1;
-    if(keepSel)selKeep=true;
-    commit();
-    inf.textContent=(had?"Bağ kaldırıldı":"Bağ eklendi")+": "+(a+1)+". ve "+(a+2)+". nota. · "+inf.textContent;
-  });
+
   document.getElementById("curL").addEventListener("click",function(){insAt=Math.max(0,cpos()-1);draw();});
   document.getElementById("curR").addEventListener("click",function(){var c=cpos();insAt=(c+1>=notes.length)?-1:c+1;draw();});
   document.getElementById("curE").addEventListener("click",function(){insAt=-1;draw();});

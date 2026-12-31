@@ -14,6 +14,8 @@
     <details class="more" id="more">
       <summary class="btn" aria-label="Diğer işlemler">⋯</summary>
       <div class="morep">
+        <button class="btn" type="button" id="ydBtn">💾 Yedek ve geri yükle</button>
+        <button class="btn" type="button" id="gdBtn" aria-live="polite">Görünüm: Gelişmiş</button>
         <button class="btn" type="button" id="kbSrc">▤ Kaynak aç/kapat</button>
         <button class="btn" type="button" id="kbKeys">⌨ Hızlı yazma tuşları</button>
         <button class="btn" type="button" id="syr">Sarıları kaldır</button>
@@ -33,7 +35,7 @@
           <!-- ==[ÖZELLİK: staccato, nefes, yay · Claude]== -->
           <button class="btn" type="button" id="mSt">Staccato</button>
           <button class="btn" type="button" id="mNf">Nefes işareti</button>
-          <button class="btn" type="button" id="mSy">Yay (legato)</button>
+          <button class="btn" type="button" id="mSy" hidden>Yay (legato)</button>
           <select id="dySel" aria-label="Dinamik işareti"><option value="">Dinamik…</option><option>pp</option><option>p</option><option>mp</option><option>mf</option><option>f</option><option>ff</option><option>sfz</option><option>cresc.</option><option>dim.</option><option value="x">Dinamiği kaldır</option></select>
           <button class="btn" type="button" id="mSd">Yay yönü: otomatik/üst/alt</button>
           <!-- ==[/ÖZELLİK: staccato, nefes, yay]== -->
@@ -64,6 +66,7 @@
     <button class="btn" type="button" id="scCut">Kes</button>
     <button class="btn" type="button" id="scPaste">Yapıştır</button>
     <button class="btn" type="button" id="scDel">Sil</button>
+    <button class="btn" type="button" id="scBY" title="Seçili notaları bağla: aynı perdeli iki nota bağ, diğerleri yay">⌒ Bağ/Yay</button>
     <button class="btn" type="button" id="scOU" title="Seçimi bir oktav yukarı taşı">Oktav ▲</button><button class="btn" type="button" id="scOD" title="Seçimi bir oktav aşağı taşı">Oktav ▼</button>
     <button class="btn primary" type="button" id="scEx">+ Egzersiz</button>
     <button class="btn" type="button" id="scDone">Bitti</button>
@@ -83,7 +86,7 @@
       <button class="dotb btn" type="button" id="tpB" aria-pressed="false" aria-label="Üçleme (üç nota iki notanın yerine)" title="Üçleme">3</button>
       <button class="btn tgl" type="button" id="tgNR" aria-pressed="false" aria-label="Sus modu"></button>
       <button class="btn tgl" type="button" id="accB" aria-pressed="false" aria-label="Koma işaretleri">♯♭</button>
-      <button class="btn tgl" type="button" id="tieB" aria-pressed="false" aria-label="Bağ: aynı perdedeki iki notayı birbirine bağla">Bağ</button>
+      <button class="btn tgl" type="button" id="tieB" aria-pressed="false" aria-label="Bağ veya yay: seçili notaları bağla" title="Seçili notaları bağlar: aynı perdeli iki nota = bağ, farklı perdeler = yay. Tekrar basınca kaldırır.">⌒ Bağ/Yay</button>
       <button class="btn tgl" type="button" id="kbTrB" aria-pressed="false" aria-label="Tuşlarda Türk perde adlarını göster (Dügâh, Rast, Çargâh gibi)" title="Tuşlarda perde adlarını göster (Dügâh, Râst…)">Ad</button>
     </div>
     

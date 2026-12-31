@@ -3,7 +3,7 @@ function hpDraw(){
   var h="",i,j,o,p,r,a,z,k,x1,x2,yc,oy,yn,ln,st;
   for(i=0;i<notes.length;i++){
     o=notes[i];if(!o.hp||!LAY.pos[i])continue;
-    j=Math.min(notes.length-1,i+(o.hn||2)-1);if(j<=i)continue;
+    j=Math.min(notes.length-1,i+(o.hn||1)-1);if(j<i)continue;
     for(r=LAY.pos[i].r;r<=LAY.pos[j].r;r++){
       a=-1;z=-1;for(k=i;k<=j;k++)if(LAY.pos[k].r===r){if(a<0)a=k;z=k;}
       if(a<0)continue;
@@ -12,7 +12,8 @@ function hpDraw(){
       x1=LAY.pos[a].x-(a===i?5:12);x2=LAY.pos[z].x+(z===j?9:15);
       if(a===i&&notes[a].dy)x1+=16;
       if(z===j&&notes[z].dy&&!/^(cresc|dim)/.test(notes[z].dy))x2-=14;
-      if(x2-x1<26)x2=x1+26;
+      if(j===i){var nx=LAY.pos[i+1];x2=(nx&&nx.r===r)?nx.x-12:LAY.pos[i].x+52;}
+      if(x2-x1<30)x2=x1+30;
       ln=(o.hp==="c")?[[x1,yc,x2,yc-6],[x1,yc,x2,yc+6]]:[[x1,yc-6,x2,yc],[x1,yc+6,x2,yc]];
       h+='<g class="hpin" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" fill="none">'+
         ln.map(function(q){return '<line x1="'+q[0]+'" y1="'+q[1]+'" x2="'+q[2]+'" y2="'+q[3]+'"/>';}).join("")+'</g>';
@@ -24,7 +25,7 @@ function hpDraw(){
   var $=function(i){return document.getElementById(i);};
   function put(t){
     var mo=$("more");if(mo)mo.open=false;
-    if(!(typeof selMode!=="undefined"&&selMode&&selA>=0&&selB>selA)){inf.textContent="Önce “Seç” ile çatalın kapsayacağı notaları seçin (en az 2 nota).";return;}
+    if(!(typeof selMode!=="undefined"&&selMode&&selA>=0)){inf.textContent="Önce “Seç” ile çatalın kapsayacağı notayı ya da notaları seçin.";return;}
     var a=selA,b=selB,o=notes[a],n=b-a+1,same=(o.hp===t&&o.hn===n);
     pushHist();
     if(same){delete o.hp;delete o.hn;}else{o.hp=t;o.hn=n;}

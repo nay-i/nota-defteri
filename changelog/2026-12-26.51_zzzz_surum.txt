@@ -1,0 +1,1 @@
+- [2026-12-26.51] yeni taban sürüm: 2026-12-26.50 + Yedek ve geri yükleme (otomatik cihaz yedekleri + dosya yedeği + hatırlatma); Basit/Gelişmiş görünüm

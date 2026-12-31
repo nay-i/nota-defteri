@@ -1,0 +1,1 @@
+- [2026-12-26.54] yeni taban sürüm: 2026-12-26.53 + Yazım: alttaki uzun geliştirici notu kısaltıldı

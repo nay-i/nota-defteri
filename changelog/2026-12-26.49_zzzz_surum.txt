@@ -1,0 +1,1 @@
+- [2026-12-26.49] yeni taban sürüm: 2026-12-26.48 + Tek düğme: ⌒ Bağ/Yay — aynı perdeli iki nota bağ, diğer seçimler yay olur; tekrar basınca kaldırır

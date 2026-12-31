@@ -1,0 +1,1 @@
+- [2026-12-26.50] yeni taban sürüm: 2026-12-26.49 + Yeni sürüm bildirimi: yayında daha yeni sürüm olunca 'Yenile' uyarısı
