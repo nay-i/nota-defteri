@@ -1,0 +1,1 @@
+- [2026-12-26.72] yeni taban sürüm: 2026-12-26.71 + Telefonda işaret taşırken sayfa kaymaz; elle usul adı; notaya alan satırı (✍); başlık bloğu sıkılaştı.

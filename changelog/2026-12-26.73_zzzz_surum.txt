@@ -1,0 +1,1 @@
+- [2026-12-26.73] yeni taban sürüm: 2026-12-26.72 + Dinamik harfler portenin üstüne alındı; dinamik, nefes, staccato, fermata seçilir, iki yöne sürüklenir, silinir.

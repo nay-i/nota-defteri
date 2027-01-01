@@ -8,7 +8,7 @@ function txDraw(){
     if(up){y=Y1+oy-14;if(o.r!==1){yn=yy(o.n,oy);if(yn-14<y)y=yn-20;}y=Math.max(y,oy+12);}
     else{y=Y0+oy+lyB(p.r)+4+Math.max(1,L)*16;}
     w=String(o.tx).length*6.8;x=Math.max(8,Math.min(p.x-6,710-w));
-    if(up&&o.hp&&o.hq!=="d")y-=18;/* aynı notada çatal varsa yazı çatalın üstüne çıkar */
+    if(up&&((o.hp&&o.hq!=="d")||(o.dy&&o.dq!=="d")))y-=18;/* aynı notada çatal varsa yazı çatalın üstüne çıkar */
     x+=(o.tdx||0);y+=(o.tdy||0);
     h+='<g class="txg" data-i="'+i+'" style="cursor:grab;touch-action:none"><rect x="'+(x-3)+'" y="'+(y-15)+'" width="'+(w+6)+'" height="21" fill="transparent" stroke="none" pointer-events="all"/><text x="'+x+'" y="'+y+'" font-size="13.5" font-style="italic" font-weight="700" font-family="Georgia,\'Times New Roman\',serif" fill="currentColor" stroke="none" class="txnote">'+txEsc(o.tx)+'</text></g>';
   }

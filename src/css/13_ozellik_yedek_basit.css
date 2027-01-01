@@ -47,3 +47,19 @@ body:not([data-tab="yazim"]) #gdTop{display:none}
 .kbd .keys button{flex:0 0 58px;width:58px}
 @media (min-width:860px){.kbd .keys button{flex-basis:64px;width:64px}}
 .kbd .kfav{border-style:dashed;color:var(--accent)}
+
+/* 26.72: başlık bloğu sıkı, notaya alan satırı */
+#ttlBlk{line-height:1.18;margin-bottom:2px}
+#ttlBlk .tp{margin:0}
+#ttlBlk .tt1{margin:0}
+#ttlBlk .tt2{margin:1px 0 0}
+#ttlBlk .tr{margin-top:3px}
+#ttlBlk .ts{margin:2px 0 0}
+#nfoot{text-align:right;font:italic 600 13px var(--ttf,var(--serif));margin:2px 6px 6px}
+#nfoot .nfi{font-style:normal;font-size:17px;vertical-align:-1px}
+#printArea .pn{text-align:right;font:italic 600 13px var(--serif);margin-top:2mm;color:#000}
+@media print{#printArea .pn{text-align:right;font:italic 600 13px var(--serif);margin-top:2mm;color:#000}}
+.kfav{touch-action:manipulation}
+.hpin,.txg,.syg,.tig,.syhit,.tihit{touch-action:none}
+.mkg{touch-action:none}
+.mkg.mksel rect{fill:rgba(47,111,237,.22)!important;stroke:#2f6fed!important}

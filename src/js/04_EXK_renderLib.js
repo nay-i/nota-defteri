@@ -193,7 +193,7 @@
     key=(Array.isArray(q.key)&&q.key.length===7?q.key:MK[ri].key).slice();
     kn=Number.isInteger(q.kn)?q.kn:MK[ri].karar;
     usl.value=US[q.us]?q.us:"Sofyan";if(q.tp)tmp.value=q.tp;
-    ttl.value=q.title;notes=JSON.parse(JSON.stringify(q.notes));pu=+q.pu>0?+q.pu:0;curSrc=q.src||"";curBy=q.by||"";curForm=q.form||"";curSub=q.sub||"";curGt=q.gt||"";curSec=q.sec||"";curPub=q.pub||"";usPre=q.up===1;setPdf(q.pdf||null);
+    ttl.value=q.title;notes=JSON.parse(JSON.stringify(q.notes));pu=+q.pu>0?+q.pu:0;curSrc=q.src||"";curBy=q.by||"";curForm=q.form||"";curSub=q.sub||"";curGt=q.gt||"";curSec=q.sec||"";curPub=q.pub||"";curUa=q.ua||"";curNa=q.na||"";usPre=q.up===1;setPdf(q.pdf||null);
     syncKar();commit();location.hash="yazim";
   }
   function el(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x!==undefined)e.textContent=x;return e;}

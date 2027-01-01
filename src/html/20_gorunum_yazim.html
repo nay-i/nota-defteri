@@ -27,6 +27,8 @@
         <label class="field">Beste<input id="yBy" type="text" maxlength="60" autocomplete="off"></label>
         <label class="field">Güfte<input id="yGt" type="text" maxlength="60" autocomplete="off"></label>
         <label class="field">Bölüm (ör. Birinci Hane)<input id="ySec" type="text" maxlength="40" autocomplete="off"></label>
+        <label class="field">Usul adı (elle yazın; boş bırakırsanız seçilen usul görünür)<input id="yUa" type="text" maxlength="40" autocomplete="off" placeholder="Örn. Aksak 13/8, Kendi usulüm"></label>
+        <label class="field">Notaya alan (porte altında ✍ ile görünür)<input id="yNa" type="text" maxlength="60" autocomplete="off" placeholder="Örn. Ahmet Yılmaz"></label>
         <label class="field">Yayıncı / üst not (sağ üst)<input id="yPub" type="text" maxlength="60" autocomplete="off"></label>
         <label class="chk"><input type="checkbox" id="yUp"> Usul önüne “Usûl:” yaz</label>
         <label class="chk"><input type="checkbox" id="yTp"> Tempoyu nota işaretiyle göster (♩ = 80)</label>
@@ -67,6 +69,7 @@
         <text class="lbl" x="372" y="132">2. ölçü</text>
       </svg>
     </div>
+    <div id="nfoot" hidden></div>
     <p class="info" id="inf" aria-live="polite"></p>
     <p class="info"><a id="pdfA" class="btn" href="#" target="_blank" rel="noopener" hidden>PDF nota’yı aç</a></p>
     <details class="adv" id="aiBox"><summary>PDF / resimden nota ve güfte aktar (yapay zekâ)</summary>

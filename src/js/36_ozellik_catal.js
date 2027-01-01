@@ -14,8 +14,8 @@ function hpDraw(){
       if(up){for(k=a;k<=z;k++)if(notes[k].sy){yc-=14;break;}}/* yay varsa çatal biraz yukarı */
       yc+=(o.hy||0);if(yc<oy+8)yc=oy+8;
       x1=LAY.pos[a].x-(a===i?5:12);x2=LAY.pos[z].x+(z===j?9:15);
-      if(a===i&&notes[a].dy)x1+=16;
-      if(z===j&&notes[z].dy&&!/^(cresc|dim)/.test(notes[z].dy))x2-=14;
+      if(a===i&&notes[a].dy&&(notes[a].dq==="d")===(o.hq==="d"))x1+=16;
+      if(z===j&&notes[z].dy&&!/^(cresc|dim)/.test(notes[z].dy)&&(notes[z].dq==="d")===(o.hq==="d"))x2-=14;
       var hh=6,single=(j===i);
       if(single){/* tek nota: kısa çatal; yandaki notanın çatalıyla birleşmesin */
         var nx=LAY.pos[i+1],gap=(nx&&nx.r===r)?nx.x-LAY.pos[i].x:60;
@@ -30,12 +30,13 @@ function hpDraw(){
   return h;
 }
 /* seçili işaret (çatal / yazı notu): dokununca seçilir, ▲▼ ve ok tuşları yukarı-aşağı taşır */
-var selMk=null,MKAD={h:"Çatal",x:"Yazı notu",s:"Yay",t:"Bağ"};
+var selMk=null,MKAD={h:"Çatal",x:"Yazı notu",s:"Yay",t:"Bağ",m:"İşaret"},MKM={d:"Dinamik",n:"Nefes",c:"Staccato",f:"Fermata"},MKF={d:["dyx","dyv"],n:["nfx","nfv"],c:["scx","scv"],f:["fex","fev"]};
+function mkName(m){return m.t==="m"?MKM[m.k]:MKAD[m.t];}
 function mkSelUi(){
   setTimeout(mkDelUi,0);
   var q=document.querySelectorAll("#ed .mksel,.mksel");Array.prototype.forEach.call(q,function(x){x.classList.remove("mksel");});
   if(!selMk)return;
-  var g=document.querySelector("#ed "+({h:".hpin",x:".txg",s:".syg",t:".tig"})[selMk.t]+'[data-i="'+selMk.i+'"]');
+  var g=document.querySelector("#ed "+(selMk.t==="m"?'.mkg[data-k="'+selMk.k+'"]':({h:".hpin",x:".txg",s:".syg",t:".tig"})[selMk.t])+'[data-i="'+selMk.i+'"]');
   if(g)g.classList.add("mksel");else selMk=null;
 }
 function mkDelUi(){var b=document.getElementById("mkDel");if(b)b.hidden=!selMk;}
@@ -46,14 +47,15 @@ function mkDelete(){
   else if(m.t==="x"){delete o.tx;delete o.txp;delete o.tdx;delete o.tdy;}
   else if(m.t==="s"){var kk=m.i;while(notes[kk]&&notes[kk].sy){delete notes[kk].sy;delete notes[kk].sdy;kk++;}}
   else if(m.t==="t"){delete o.t;delete o.tyo;}
-  selMk=null;commit();mkDelUi();inf.textContent=MKAD[m.t]+" silindi. Geri al ile döndürebilirsiniz. · "+inf.textContent;return true;
+  else if(m.t==="m"){({d:["dy","dq"],n:["nf"],c:["stc"],f:["fe"]})[m.k].concat(MKF[m.k]).forEach(function(k){delete o[k];});}
+  selMk=null;commit();mkDelUi();inf.textContent=mkName(m)+" silindi. Geri al ile döndürebilirsiniz. · "+inf.textContent;return true;
 }
 function mkMove(d){/* d=+1 yukarı, -1 aşağı; işaret seçiliyse true döner */
   if(!selMk)return false;var o=notes[selMk.i];if(!o){selMk=null;return false;}
-  pushHist();var st=5,k=({h:"hy",x:"tdy",s:"sdy",t:"tyo"})[selMk.t],lim=selMk.t==="x"?120:80;
+  pushHist();var st=5,k=selMk.t==="m"?MKF[selMk.k][1]:({h:"hy",x:"tdy",s:"sdy",t:"tyo"})[selMk.t],lim=selMk.t==="x"?120:80;
   var v=Math.max(-lim,Math.min(lim,(o[k]||0)-d*st));if(Math.abs(v)<2)delete o[k];else o[k]=v;
   var m=selMk;commit();selMk=m;mkSelUi();
-  inf.textContent=MKAD[m.t]+(d>0?" yukarı":" aşağı")+" taşındı. ▲▼ ile devam edin; vazgeçmek için boş yere dokunun.";
+  inf.textContent=mkName(m)+(d>0?" yukarı":" aşağı")+" taşındı. ▲▼ ile devam edin; vazgeçmek için boş yere dokunun.";
   return true;
 }
 document.addEventListener("keydown",function(e){
@@ -63,7 +65,7 @@ document.addEventListener("keydown",function(e){
   var t=e.target,tg=t&&t.tagName;if(tg==="INPUT"||tg==="TEXTAREA"||tg==="SELECT"||(t&&t.isContentEditable))return;
   e.preventDefault();e.stopImmediatePropagation();mkMove(e.key==="ArrowUp"?1:-1);
 },true);
-ed.addEventListener("pointerdown",function(e){if(selMk&&!(e.target.closest&&e.target.closest(".hpin,.txg,.syg,.tig"))){selMk=null;mkSelUi();}},true);
+ed.addEventListener("pointerdown",function(e){if(selMk&&!(e.target.closest&&e.target.closest(".hpin,.txg,.syg,.tig,.mkg"))){selMk=null;mkSelUi();}},true);
 /* çatalı fare/parmakla yukarı-aşağı sürükle; çift tıkla: sıfırla */
 (function(){
   var dg=null;
@@ -101,7 +103,13 @@ ed.addEventListener("pointerdown",function(e){if(selMk&&!(e.target.closest&&e.ta
     if(!(typeof selMode!=="undefined"&&selMode&&selA>=0)){inf.textContent="Önce “Seç” ile çatalı olan notayı seçin.";return;}
     var a=selA,b=selB,i,first=null,to;
     for(i=a;i<=b;i++)if(notes[i].hp){first=notes[i];break;}
-    if(!first){inf.textContent="Seçimde çatal yok.";return;}
+    if(!first){
+      var dn=null;for(i=a;i<=b;i++)if(notes[i].dy){dn=notes[i];break;}
+      if(!dn){inf.textContent="Seçimde çatal ya da dinamik harf yok.";return;}
+      to=(dn.dq==="d")?"u":"d";pushHist();
+      for(i=a;i<=b;i++)if(notes[i].dy){if(to==="d")notes[i].dq="d";else delete notes[i].dq;}
+      selKeep=true;commit();selA=a;selB=b;draw();selUpd();
+      inf.textContent="Dinamik harf "+(to==="d"?"portenin altına":"portenin üstüne")+" alındı · "+inf.textContent;return;}
     to=(first.hq==="d")?"u":"d";pushHist();
     for(i=a;i<=b;i++)if(notes[i].hp){if(to==="d")notes[i].hq="d";else delete notes[i].hq;}
     selKeep=true;commit();selA=a;selB=b;draw();selUpd();

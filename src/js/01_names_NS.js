@@ -94,6 +94,7 @@
   var KAR=[["Rast (Sol)",4],["Dügâh (La)",5],["Çargâh (Do)",0],["Nevâ (Re)",1],["Hüseynî (Mi)",2],["Acem (Fa)",3],["Segâh (Si koma bemol)",6]];
   var US={"Serbest":[4,4],"Sofyan":[4,4],"Nim Sofyan":[2,4],"Semai":[3,4],"Türk Aksağı":[5,8],"Yürük Semai":[6,8],"Devr-i Hindî":[7,8],"Düyek":[8,8],"Müsemmen":[8,8],"Aksak":[9,8],"Aksak Semai":[10,8],"Curcuna":[10,8]};
   var GR={"Serbest":[4,4,4,4],"Sofyan":[4,4,4,4],"Nim Sofyan":[4,4],"Semai":[4,4,4],"Türk Aksağı":[4,6],"Yürük Semai":[6,6],"Devr-i Hindî":[6,4,4],"Düyek":[4,4,4,4],"Müsemmen":[6,4,6],"Aksak":[4,4,4,6],"Aksak Semai":[10,10],"Curcuna":[6,4,4,6]},hist=[],delMode=false,delSticky=false,lastMk="0",pu=0,curSrc="",curBy="",curForm="",curSub="",curGt="",curSec="",curPub="",usPre=false,accSel=null,mpl=0,zm=130,zml=0,selMode=false,selA=-1,selB=-1,selAnc=-1,selKeep=false,clip=[],ex=[],exT=0,exRef=null,exSaveT=null,exPlaying=null;
+  var curUa="",curNa="";
 
   var BK=[
   ["Nim Sofyan",2,4,0,"Düm:1 Tek:1",[["Velvele","Düm:1 Te:.5 Ke:.5"],["2. Velvele","Düm:1 Tek:.5 Kâ:.5"]]],
@@ -237,6 +238,7 @@
     if(o.bs!==undefined&&o.bs!==1)return false;
     if((o.sdy!==undefined&&!(Number.isInteger(o.sdy)&&Math.abs(o.sdy)<=80))||(o.tyo!==undefined&&!(Number.isInteger(o.tyo)&&Math.abs(o.tyo)<=80)))return false;
     if((o.tdx!==undefined&&!(Number.isInteger(o.tdx)&&Math.abs(o.tdx)<=300))||(o.tdy!==undefined&&!(Number.isInteger(o.tdy)&&Math.abs(o.tdy)<=120)))return false;
+    if(["dyx","dyv","nfx","nfv","scx","scv","fex","fev"].some(function(k){return o[k]!==undefined&&!(Number.isInteger(o[k])&&Math.abs(o[k])<=300);})||(o.dq!==undefined&&o.dq!=="d"))return false;
     if(o.hy!==undefined&&!(Number.isInteger(o.hy)&&Math.abs(o.hy)<=80))return false;
     if(o.tx!==undefined&&(typeof o.tx!=="string"||o.tx.length>80||(o.txp!==undefined&&o.txp!=="u"&&o.txp!=="d")))return false;
     if(o.be!==undefined&&o.be!==0&&o.be!==1)return false;
