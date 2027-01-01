@@ -6,7 +6,7 @@ function txDraw(){
     o=notes[i];if(!o.tx||!LAY.pos[i])continue;
     p=LAY.pos[i];oy=p.r*ROW;up=o.txp!=="d";
     if(up){y=Y1+oy-14;if(o.r!==1){yn=yy(o.n,oy);if(yn-14<y)y=yn-20;}y=Math.max(y,oy+12);}
-    else{y=Y0+oy+50+Math.max(1,L)*16;}
+    else{y=Y0+oy+lyB(p.r)+4+Math.max(1,L)*16;}
     w=String(o.tx).length*6.8;x=Math.max(8,Math.min(p.x-6,710-w));
     if(up&&o.hp&&o.hq!=="d")y-=18;/* aynı notada çatal varsa yazı çatalın üstüne çıkar */
     x+=(o.tdx||0);y+=(o.tdy||0);

@@ -13,7 +13,7 @@
     Array.prototype.slice.call(src.querySelectorAll("rect[fill-opacity],g[stroke='var(--accent)'],text.lbl,rect.lycell,foreignObject,#mkw,#ghostNote,.bsx,#barGhost")).forEach(function(x){x.remove();});
     rows=Math.max(1,Math.round(ed.viewBox.baseVal.height/ROW));
     (function(){
-      var bands=[],q,mm=(210-2*PS.mar)*(PS.wid/100)/720,capMm=297-2*PS.mar,gap=PS.gap,i,cur,used,titleMm=0,hasT=!blk.hidden;
+      var bands=[],q,mm=(210-2*PS.mar)*(PS.wid/100)/720,capMm=297-2*PS.mar-9,gap=PS.gap,i,cur,used,titleMm=0,hasT=!blk.hidden;
       for(q=0;q<rows;q++)bands.push({r:q,top:Y1-20,bot:Y0+24,ab:false});
       notes.forEach(function(o,i){
         var p=LAY.pos[i],b=bands[p.r];if(!b)return;
@@ -21,7 +21,7 @@
           b.top=Math.min(b.top,yy(o.n,0)-10-(o.n<6?24:0));b.bot=Math.max(b.bot,yy(o.n,0)+10+(o.n>=6?24:0));
           if(o.fe)b.top=Math.min(b.top,Math.min(Y1-6,yy(o.n,0)-34)-18);
         }else if(o.fe)b.top=Math.min(b.top,Y1-24);
-        if(o.w&&o.r!==1)b.bot=Math.max(b.bot,Y0+56);
+        if(o.r!==1){for(var V=1;V<=5;V++)if(lyW(o,V))b.bot=Math.max(b.bot,Y0+lyB(p.r)+(V-1)*16+10);}
       });
       LAY.meas.forEach(function(m){
         var b=bands[m.r],a,z;if(!b||!m.n)return;a=notes[m.i0];z=notes[m.i0+m.n-1];

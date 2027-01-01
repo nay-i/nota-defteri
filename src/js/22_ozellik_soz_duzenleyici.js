@@ -34,7 +34,7 @@
     var tg=lyrTargets(),q=tg.indexOf(i),pc=LAY.pos[i],dmin=60;
     [tg[q-1],tg[q+1]].forEach(function(nj){if(nj===undefined)return;var nb=LAY.pos[nj];if(nb.r===pc.r)dmin=Math.min(dmin,Math.abs(nb.x-pc.x));});
     var w=Math.max(18,Math.min(46,dmin-3));
-    return {x:pc.x-w/2,y:Y0+pc.r*ROW+46+(v-1)*16-12,w:w};
+    return {x:pc.x-w/2,y:Y0+pc.r*ROW+lyB(pc.r)+(v-1)*16-12,w:w};
   }
   function lyPlace(){
     var tg=lyrTargets(),g,fo,inp,o;
@@ -190,7 +190,7 @@
   function lyHit(e){
     var r=ed.getBoundingClientRect(),vy=(e.clientY-r.top)*(ed.viewBox.baseVal.height/r.height),vx=(e.clientX-r.left)*(720/r.width),
         row=Math.min(Math.floor(vy/ROW),LAY.rows-1),ly=vy-row*ROW,v,bi=-1,bd=1e9,vv=0;
-    for(v=1;v<=lyLines();v++){var y0=Y0+46+(v-1)*16-12;if(ly>=y0-2&&ly<=y0+18){vv=v;break;}}
+    for(v=1;v<=lyLines();v++){var y0=Y0+lyB(row)+(v-1)*16-12;if(ly>=y0-2&&ly<=y0+18){vv=v;break;}}
     if(!vv)return null;
     lyrTargets().forEach(function(i){var p=LAY.pos[i];if(p.r!==row)return;var d=Math.abs(vx-p.x);if(d<bd&&d<=26){bd=d;bi=i;}});
     return bi<0?null:{i:bi,v:vv};

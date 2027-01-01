@@ -260,8 +260,8 @@
   }
 /* ==[ÖZELLİK: nota şekli seçimi · Claude]== */
   /* ==[ÖZELLİK: boyutlar ve yazı tipi · Claude]== */
-  var SZ={n:100,s:100,t:100,f:0},SFONTS=[["Nota stiline göre",""],["Times (klasik)","'Times New Roman',Times,serif"],["Georgia","Georgia,serif"],["Palatino","'Palatino Linotype',Palatino,'Book Antiqua',serif"],["Arial (sade)","Arial,Helvetica,sans-serif"],["Verdana (geniş)","Verdana,Geneva,sans-serif"],["Trebuchet","'Trebuchet MS',Tahoma,sans-serif"],["Daktilo (Courier)","'Courier New',Courier,monospace"]];
-  try{var _sz=JSON.parse(localStorage.getItem("nd-boy")||"null");if(_sz){SZ.n=Math.max(70,Math.min(140,+_sz.n||100));SZ.s=Math.max(70,Math.min(150,+_sz.s||100));SZ.t=Math.max(70,Math.min(150,+_sz.t||100));SZ.f=Math.max(0,Math.min(SFONTS.length-1,+_sz.f||0));}}catch(e){}
+  var SZ={n:100,s:100,t:100,f:0,g:0,a:0},SFONTS=[["Nota stiline göre",""],["Times (klasik)","'Times New Roman',Times,serif"],["Georgia","Georgia,serif"],["Palatino","'Palatino Linotype',Palatino,'Book Antiqua',serif"],["Arial (sade)","Arial,Helvetica,sans-serif"],["Verdana (geniş)","Verdana,Geneva,sans-serif"],["Trebuchet","'Trebuchet MS',Tahoma,sans-serif"],["Daktilo (Courier)","'Courier New',Courier,monospace"]];
+  try{var _sz=JSON.parse(localStorage.getItem("nd-boy")||"null");if(_sz){SZ.n=Math.max(70,Math.min(140,+_sz.n||100));SZ.s=Math.max(70,Math.min(150,+_sz.s||100));SZ.t=Math.max(70,Math.min(150,+_sz.t||100));SZ.f=Math.max(0,Math.min(SFONTS.length-1,+_sz.f||0));SZ.g=Math.max(0,Math.min(3,+_sz.g||0));SZ.a=Math.max(0,Math.min(2,+_sz.a||0));}}catch(e){}
   /* ==[/ÖZELLİK: boyutlar ve yazı tipi]== */
   var NS=[
     {n:"Standart",h:0,f:'var(--serif)',it:0},

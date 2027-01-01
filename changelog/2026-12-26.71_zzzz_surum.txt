@@ -1,0 +1,1 @@
+- [2026-12-26.71] yeni taban sürüm: 2026-12-26.70 + Yazdırmada çok kıtalı güfte kesilmesi ve boş sayfa düzeltildi; güfte mesafesi (otomatik/yakın/normal/uzak) ve satır aralığı ayarı eklendi.
