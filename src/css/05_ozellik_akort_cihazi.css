@@ -375,12 +375,13 @@ html.tn-fs,html.tn-fs body{overflow:hidden}
 /* ==[ÖZELLİK: akort · yatay tambur düzeni · Claude]== */
 #tnCDir{white-space:nowrap}
 #tnDev[data-dir=h] #tnWh text{text-anchor:middle}
-#tnDev[data-dir=h] #tnWh .hcap{text-anchor:start;font:700 10px/1 system-ui,sans-serif;fill:#6b5520;opacity:.85;letter-spacing:.3px}
+#tnDev[data-dir=h] #tnWh .hcap{text-anchor:start;font:800 9.5px/1 system-ui,sans-serif;fill:#6b5520;letter-spacing:.4px}
+#tnDev[data-dir=h] #tnWh .hcd{font-weight:600;letter-spacing:0;fill:#7d6a35}
 #tnDev[data-dir=h] #tnWh .hcl{fill:#b43a20;opacity:.9;pointer-events:none}
 #tnDev[data-dir=h][data-st=ok] #tnWh .hcl{fill:#1f9a10}
 #tnDev[data-dir=h][data-st=mid] #tnWh .hcl{fill:#a3a010}
-#tnDev[data-dir=h] #tnWh .dn{font-size:16px}
-#tnDev[data-dir=h] #tnWh .dw{font-size:18px}
+#tnDev[data-dir=h] #tnWh .dn{font-size:14.5px;font-weight:800}
+#tnDev[data-dir=h] #tnWh .dw{font-size:22px}
 #tnDev[data-dir=h] #tnWh .dx{font-size:13px}
 #tnDev[data-dir=h] #tnWh .d3n{fill:#3b2a0c;font-weight:700}
 #tnDev[data-dir=h] #tnWh .dl{fill:#3b2a0c;opacity:1;font-weight:700}

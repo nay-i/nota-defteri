@@ -2,32 +2,43 @@
    Aynı durum (tnCur.u, tnCur.s) ile çalışır; yalnız çizim ve sürükleme ekseni değişir. */
 var tnHz=false;
 function tnHKaba(n){return String(n||"").replace(/^Kaba /,"");}
-function tnHInfo(){var per=tnS.mode==="serbest"?12:53,two=per!==12,n=two?3:2;return {per:per,two:two,n:n,sh:62,gap:8,H:n*70+4};}
+function tnHInfo(){
+  var per=tnS.mode==="serbest"?12:53,two=per!==12,S=two?[96,68,72]:[74,70],T=[6],k;
+  for(k=1;k<S.length;k++)T.push(T[k-1]+S[k-1]+8);
+  return {per:per,two:two,n:S.length,S:S,T:T,H:T[S.length-1]+S[S.length-1]+6};
+}
+function tnHTxt(el,name,ya,yb){
+  var w=String(name||"").split(" "),a,b;
+  while(el.firstChild)el.removeChild(el.firstChild);
+  if(w.length>1){a=w.shift();b=w.join(" ");}else{a="";b=w[0];}
+  [[a,ya],[b,yb]].forEach(function(q){if(!q[0])return;var t=document.createElementNS("http://www.w3.org/2000/svg","tspan");t.setAttribute("x","0");t.setAttribute("y",q[1]);t.textContent=q[0];el.appendChild(t);});
+}
 function tnHBuild(){
-  var I=tnHInfo(),per=I.per,key="h|"+per+"|"+tnS.lang+"|"+tnS.ah+"|"+tnRefHz(),sv=$u("tnWh"),W=360,m,pc,e,nat,len,i,k,s,h1="",h2="",h3="",y,ah0,faces="",c;
+  var I=tnHInfo(),per=I.per,key="h|"+per+"|"+tnS.lang+"|"+tnS.ah+"|"+tnRefHz(),sv=$u("tnWh"),W=360,m,pc,e,nat,len,i,k,h1="",h2="",h3="",ah0,faces="",c,T=I.T,S=I.S,tk=[],ni,lo;
   if(tnWhFor===key)return;tnWhFor=key;
-  TNW.H=I.H;TNW.per=per;TNW.pk=8.6;TNW.pk12=46;TNW.y3=6+2*70;TNW.R=1;
+  for(c=0;c<I.n;c++)tk.push(T[c]+S[c]-22);
+  TNW.H=I.H;TNW.per=per;TNW.pk=8.6;TNW.pk12=46;TNW.y3=T[2]||9999;TNW.R=1;
   sv.setAttribute("viewBox","0 0 "+W+" "+I.H);
   ah0=TN_AH[tnS.ah][0]+12;TNW.ah=ah0;tnCur.per=per;
-  function strip(t,cap){return '<rect x="3" y="'+(t-2)+'" width="354" height="'+(I.sh+4)+'" rx="10" fill="url(#hB)"/><rect x="6" y="'+t+'" width="348" height="'+I.sh+'" rx="8" fill="#0c0d0e"/><rect x="8" y="'+(t+2)+'" width="344" height="'+(I.sh-4)+'" rx="7" fill="url(#hF)"/>';}
-  for(c=0;c<I.n;c++)faces+=strip(6+c*70);
-  function cap(t,x){return '<text class="hcap" x="14" y="'+(t+11)+'">'+x+'</text>';}
+  function strip(t,h){return '<rect x="3" y="'+(t-2)+'" width="354" height="'+(h+4)+'" rx="10" fill="url(#hB)"/><rect x="6" y="'+t+'" width="348" height="'+h+'" rx="8" fill="#0c0d0e"/><rect x="8" y="'+(t+2)+'" width="344" height="'+(h-4)+'" rx="7" fill="url(#hF)"/>';}
+  for(c=0;c<I.n;c++)faces+=strip(T[c],S[c]);
+  function cap(t,a,b){return '<text class="hcap" x="14" y="'+(t+12)+'">'+a+'<tspan class="hcd"> · '+b+'</tspan></text>';}
   for(m=0;m<per;m++){
     if(per===12){
       var nm=TN_NM[m],nt=nm.indexOf("♭")<0&&nm.indexOf("♯")<0;
-      h1+='<g class="dr" data-m="'+m+'" data-l="'+tnLetterize(nm)+'"><line class="dt dtN" x1="0" x2="0" y1="'+(6+42)+'" y2="'+(6+(nt?58:52))+'"/><text class="dl" style="font-size:'+(nt?30:24)+'px" x="0" y="'+(6+24)+'"></text></g>';
-      h2+='<g class="dr" data-m="'+m+'"><line class="dt dtN" x1="0" x2="0" y1="'+(76+42)+'" y2="'+(76+(nt?58:52))+'"/><text class="dh" x="0" y="'+(76+24)+'"></text></g>';
+      h1+='<g class="dr" data-m="'+m+'" data-l="'+tnLetterize(nm)+'"><line class="dt dtN" x1="0" x2="0" y1="'+tk[0]+'" y2="'+(tk[0]+(nt?20:13))+'"/><text class="dl" style="font-size:'+(nt?30:25)+'px" x="0" y="'+(T[0]+44)+'"></text></g>';
+      h2+='<g class="dr" data-m="'+m+'"><line class="dt dtN" x1="0" x2="0" y1="'+tk[1]+'" y2="'+(tk[1]+(nt?20:13))+'"/><text class="dh" x="0" y="'+(T[1]+42)+'"></text></g>';
       continue;
     }
-    pc=(40+m)%53;e=TN_PD[pc];nat=TN_NAT.indexOf(pc)>=0;len=nat?16:(e?10:5);
-    h1+='<g class="dr" data-m="'+m+'" data-pc="'+pc+'"><line class="dt'+(nat?" dtN":(e?" dtE":""))+'" x1="0" x2="0" y1="'+(6+44)+'" y2="'+(6+44+len)+'"/>'+(nat?'<text class="dn" x="0" y="'+(6+((pc-TN_NAT[(TN_NAT.indexOf(pc)+6)%7]+53)%53<7?41:23))+'"></text>':'')+'</g>';
-    h2+='<g class="dr" data-m="'+m+'"><line class="dt'+(nat?" dtN":(e?" dtE":""))+'" x1="0" x2="0" y1="'+(76+44)+'" y2="'+(76+44+len)+'"/>'+
-      (nat?'<text class="dw" x="0" y="'+(76+26)+'">'+tnWr(pc)+'</text>':'')+'</g>';
+    pc=(40+m)%53;e=TN_PD[pc];nat=TN_NAT.indexOf(pc)>=0;len=nat?20:(e?12:6);
+    ni=TN_NAT.indexOf(pc);lo=nat&&((pc-TN_NAT[(ni+6)%7]+53)%53<7);
+    h1+='<g class="dr" data-m="'+m+'" data-pc="'+pc+'" data-lo="'+(lo?1:0)+'"><line class="dt'+(nat?" dtN":(e?" dtE":""))+'" x1="0" x2="0" y1="'+tk[0]+'" y2="'+(tk[0]+len)+'"/>'+(nat?'<text class="dn" x="0" y="0"></text>':'')+'</g>';
+    h2+='<g class="dr" data-m="'+m+'"><line class="dt'+(nat?" dtN":(e?" dtE":""))+'" x1="0" x2="0" y1="'+tk[1]+'" y2="'+(tk[1]+len)+'"/>'+(nat?'<text class="dw" x="0" y="'+(T[1]+42)+'">'+tnWr(pc)+'</text>':'')+'</g>';
   }
   if(I.two){
     for(k=0;k<120;k++){
       nat=(k%10===0);i=k/10;
-      h3+='<g class="dr" data-s="'+(k/10)+'" '+(nat?'data-i="'+i+'"':'')+'><line class="dt'+(nat?" dtN":(k%10===5?" dtE":""))+'" x1="0" x2="0" y1="'+(146+44)+'" y2="'+(146+44+(nat?16:(k%10===5?10:5)))+'"/>'+(nat?'<text class="d3n" style="font-size:'+(TN_NM[i].length>2?19:23)+'px" x="0" y="'+(146+26)+'"></text>':'')+'</g>';
+      h3+='<g class="dr" data-s="'+(k/10)+'" '+(nat?'data-i="'+i+'"':'')+'><line class="dt'+(nat?" dtN":(k%10===5?" dtE":""))+'" x1="0" x2="0" y1="'+tk[2]+'" y2="'+(tk[2]+(nat?20:(k%10===5?12:6)))+'"/>'+(nat?'<text class="d3n" style="font-size:'+(TN_NM[i].length>2?19:23)+'px" x="0" y="'+(T[2]+41)+'"></text>':'')+'</g>';
     }
   }
   $u("tnRot").innerHTML='<defs>'+
@@ -37,12 +48,12 @@ function tnHBuild(){
     '<clipPath id="hC"><rect x="8" y="0" width="344" height="'+I.H+'"/></clipPath></defs>'+
     faces+
     '<g clip-path="url(#hC)"><g id="hD1">'+h1+'</g><g id="hD2">'+h2+'</g>'+(I.two?'<g id="hD3">'+h3+'</g>':'')+'</g>'+
-    (function(){var o="",cc;for(cc=0;cc<I.n;cc++)o+='<rect x="8" y="'+(8+cc*70)+'" width="344" height="'+(I.sh-4)+'" rx="7" fill="url(#hS)" pointer-events="none"/>';return o;})()+
-    cap(6,per===12?"Nota":"Perde")+cap(76,per===12?"Frekans":"Yazılan nota")+(I.two?cap(146,"Duyulan nota"):"")+
+    (function(){var o="",cc;for(cc=0;cc<I.n;cc++)o+='<rect x="8" y="'+(T[cc]+2)+'" width="344" height="'+(S[cc]-4)+'" rx="7" fill="url(#hS)" pointer-events="none"/>';return o;})()+
+    (per===12?cap(T[0],"NOTA","çalınan Batı sesi")+cap(T[1],"FREKANS","Hz cinsinden"):cap(T[0],"PERDE","Türk müziği perde adı")+cap(T[1],"YAZILAN NOTA","partide yazıldığı gibi")+cap(T[2],"DUYULAN NOTA","gerçekte çıkan Batı sesi"))+
     '<rect class="hcl" x="178.5" y="2" width="3" height="'+(I.H-4)+'" rx="1.5"/>';
   TNW.rows=Array.prototype.slice.call($u("tnRot").querySelectorAll(".dr")).map(function(g){
-    var ii=g.getAttribute("data-i"),pp=g.getAttribute("data-pc"),lb=g.getAttribute("data-l"),tt=g.querySelectorAll("text");
-    return {lb:lb,lt:lb?tt[0]:null,ht:(lb===null&&per===12)?tt[0]:null,g:g,m:+g.getAttribute("data-m"),s:g.hasAttribute("data-s")?+g.getAttribute("data-s"):null,i:ii===null?-1:+ii,tx:ii===null?null:g.querySelector("text"),o:-99,nt:pp===null?null:g.querySelector("text"),pc:+pp,p:-999};
+    var ii=g.getAttribute("data-i"),pp=g.getAttribute("data-pc"),lb=g.getAttribute("data-l"),tt=g.querySelectorAll("text"),lw=g.getAttribute("data-lo")==="1";
+    return {lb:lb,lt:lb?tt[0]:null,ht:(lb===null&&per===12)?tt[0]:null,g:g,m:+g.getAttribute("data-m"),s:g.hasAttribute("data-s")?+g.getAttribute("data-s"):null,i:ii===null?-1:+ii,tx:ii===null?null:g.querySelector("text"),o:-99,nt:pp===null?null:g.querySelector("text"),pc:+pp,p:-999,ya:T[0]+(lw?56:28),yb:T[0]+(lw?69:42)};
   });
   TNW.kn=null;
   var pt=I.H;$u("tnPtr").setAttribute("d","M173 0h14l-7 9zM173 "+pt+"h14l-7 -9z");
@@ -72,7 +83,7 @@ function tnHDraw(){
         if(r.lt)r.lt.textContent=r.lb+tnSub(o);
         else{var hf=tnRefHz()*Math.pow(2,n/12);r.ht.textContent=tnFmt(hf,hf<100?2:1)+" Hz";}}
     }
-    if(r.nt){n=Math.round(u+d);if(r.p!==n){r.p=n;r.nt.textContent=tnHKaba(tnPerdeAd(n,r.pc));}}
+    if(r.nt){n=Math.round(u+d);if(r.p!==n){r.p=n;tnHTxt(r.nt,tnHKaba(tnPerdeAd(n,r.pc)),r.ya,r.yb);}}
   }
 }
 function tnHApply(){
