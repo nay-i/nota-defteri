@@ -10,7 +10,7 @@ let fail = 0; const ok = (c, m) => { console.log((c ? 'TAMAM  ' : 'HATA   ') + m
   const b = await chromium.launch();
   const p = await (await b.newContext({ viewport: { width: 412, height: 860 } })).newPage();
   const errs = []; p.on('pageerror', e => errs.push(e.message));
-  await p.addInitScript(s => localStorage.setItem('nd-state-v2', JSON.stringify({ s, t: Date.now() })), state);
+  await p.addInitScript(s => { localStorage.setItem('nd-state-v2', JSON.stringify({ s, t: Date.now() })); localStorage.setItem('nd-sb-oturum', JSON.stringify({ a: 'x', r: 'y', x: Date.now() + 3600000, uid: 'u1', em: 'a@b.c', ad: 'Deneme' })); }, state);
   await p.goto(page_url + '#yazim'); await p.waitForTimeout(1200);
   ok(errs.length === 0, 'sayfa hatasız açıldı' + (errs.length ? ': ' + errs[0] : ''));
   const surum = await p.evaluate(() => window.ND_SURUM); ok(!!surum, 'sürüm: ' + surum);
@@ -21,6 +21,11 @@ let fail = 0; const ok = (c, m) => { console.log((c ? 'TAMAM  ' : 'HATA   ') + m
   }
   await p.evaluate(() => { location.hash = 'yazim'; }); await p.waitForTimeout(250);
   ok(errs.length === 0, 'görünümler arasında gezerken hata yok' + (errs.length ? ': ' + errs[0] : ''));
+  /* misafir: kilitli bölüme girilemez */
+  const g = await (await b.newContext({ viewport: { width: 412, height: 860 } })).newPage();
+  await g.goto(page_url + '#yazim'); await g.waitForTimeout(800);
+  await g.evaluate(() => { location.hash = '#egzersiz'; }); await g.waitForTimeout(500);
+  ok(await g.evaluate(() => location.hash === '#yazim' && document.body.classList.contains('nd-basit')), 'misafir: Egzersiz kilitli, görünüm Basit');
   await b.close();
   console.log(fail ? '\n' + fail + ' HATA' : '\nTüm denemeler geçti'); process.exit(fail ? 1 : 0);
 })();

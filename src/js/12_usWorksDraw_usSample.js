@@ -202,10 +202,11 @@
     UL.forEach(function(u,i){
       if(u.draft||(u.g||0)!==usGrp)return;
       if(q&&fold2(u.name).indexOf(q)<0)return;n++;
-      var b=el("button","uitem","");b.type="button";
-      b.appendChild(el("span","badge",u.z+"/"+u.m));
-      var d=el("span","","");d.appendChild(el("b","",u.name));d.appendChild(document.createElement("br"));d.appendChild(el("small","",u.z+" zamanlı"+(u.custom?" · özel":(u.edited?" · düzenlendi":""))));
-      b.appendChild(d);b.addEventListener("click",function(){usShow(i);});box.appendChild(b);
+      var b=el("button","uitem",""),lk=ndGuest()&&UL.filter(function(x){return !x.draft;}).indexOf(u)>=10;b.type="button";
+      b.appendChild(el("span","badge",lk?"🔒":u.z+"/"+u.m));
+      var d=el("span","","");d.appendChild(el("b","",u.name));d.appendChild(document.createElement("br"));d.appendChild(el("small","",lk?"Üyelere özel":u.z+" zamanlı"+(u.custom?" · özel":(u.edited?" · düzenlendi":""))));
+      if(lk)b.style.opacity=".7";
+      b.appendChild(d);b.addEventListener("click",function(){if(lk){ndGate("İlk 10 usulden sonrasını görmek için üye olun. Üyelik ücretsizdir.","usul-kilit");return;}usShow(i);});box.appendChild(b);
     });
     if(!n)box.appendChild(el("p","note",q?"Eşleşen usul yok.":"Bu grupta usul yok. “+ Usul ekle” ile yenisini ekleyebilirsiniz."));
   }

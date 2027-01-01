@@ -1,12 +1,30 @@
 /* ==[ÖZELLİK: giriş / üye ol (Supabase) · Claude]== */
   (function(){
     var SB_URL="https://vnfxbhllgbgnhlufqtsl.supabase.co",SB_KEY="sb_publishable_dKfPQcjOkBSajf8bR2mg9g_ziKVbGxS";/* yalnızca herkese açık anahtar; veri satır güvenliği (RLS) ile korunur */
+    window.ndGuest=function(){return false;};window.ndGate=function(){return true;};window.ndLog=function(){};
     if(window.claude&&claude.use)return;/* Claude içindeki sürümde kendi bulut katmanı var */
     var SS="nd-sb-oturum",LU="nd-sb-son",ses=null,mode="in",busy=false;
     var B=$u("sbB"),D=$u("sbDlg"),MSG=$u("sbMsg");
     if(!B||!D)return;
     B.hidden=false;
     window.__ndSb={req:req,rest:rest,ses:function(){return ses;}};/* oyun modülü için */
+    /* ==[ÖZELLİK: üyelik kapısı ve kullanım sayacı]== */
+    window.ndGuest=function(){return !ses;};
+    window.ndGate=function(why,key){
+      if(ses)return true;
+      window.ndLog("kilit",key||"genel");
+      open();var w=$u("sbWhy");if(w){w.textContent=why||"Bu özellik için üye olmanız gerekir.";w.hidden=false;}
+      return false;
+    };
+    var DEV=lg("nd-cihaz");if(!DEV){DEV=(Date.now().toString(36)+Math.random().toString(36).slice(2,10));ls("nd-cihaz",DEV);}
+    window.ndLog=function(tur,ad){
+      try{
+        var b={cihaz:DEV,tur:tur,ad:String(ad||"").slice(0,60),surum:String(window.ND_SURUM||"").slice(0,30)};
+        var send=function(t){return req("/rest/v1/olaylar",{m:"POST",prefer:"return=minimal",tok:t||undefined,b:b}).catch(function(){});};
+        if(ses)token().then(send,function(){send();});else send();
+      }catch(e){}
+    };
+    /* ==[/ÖZELLİK: üyelik kapısı ve kullanım sayacı]== */
     function lg(k){try{return localStorage.getItem(k);}catch(e){return null;}}
     function ls(k,v){try{if(v===null)localStorage.removeItem(k);else localStorage.setItem(k,v);}catch(e){}}
     function msg(t,c){MSG.textContent=t||"";MSG.className="sbs"+(c?" "+c:"");}
@@ -88,16 +106,18 @@
       msg("");
     }
     function open(){D.hidden=false;ui();msg("");setTimeout(function(){var f=$u(ses?"sbExit":"sbEp");if(f)f.focus();},30);}
-    function close(){D.hidden=true;B.focus();}
+    function close(){D.hidden=true;var w=$u("sbWhy");if(w)w.hidden=true;B.focus();}
     function fresh(uid){/* hesap değiştiyse önceki kullanıcının yerel verisi yeni hesaba karışmasın */
       var son=lg(LU);ls(LU,uid);
       if(son&&son!==uid){ls(SK,null);ls(LIBK,null);ls(EXK,null);return true;}
       return false;
     }
     function done(r){
+      var wasGuest=!ses;
       setSes(r);
       if(fresh(ses.uid)){location.reload();return;}
       ui();msg("Giriş yapıldı.","ok");attach();setTimeout(function(){if(!D.hidden)close();},900);
+      if(wasGuest)setTimeout(function(){location.reload();},1600);/* kilitli bölümler açılsın */
     }
     function submit(ev){
       ev.preventDefault();if(busy)return;

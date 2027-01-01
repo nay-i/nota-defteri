@@ -273,12 +273,12 @@
         box.appendChild(d);return;
       }
       k.L.forEach(function(l){
-        var open=lsOpen(l),b=el("button","uitem","");b.type="button";
+        var gl=ndGuest()&&lsAll(l.kind).indexOf(l)>=5,open=!gl&&lsOpen(l),b=el("button","uitem","");b.type="button";
         b.style.cssText="display:flex;justify-content:space-between;align-items:center;width:100%;margin-bottom:6px;text-align:left";
         b.appendChild(el("b","",(l.test?"★ ":"")+l.t));
-        b.appendChild(el("small","",lsDone(l.id)?"✓ Tamamlandı ("+lsD[l.id]+")":(open?"Başla":(NC.on&&!NC.teacher&&!lsAsg(l)?"Atanmadı":"Kilitli"))));
-        b.disabled=!open;if(!open)b.style.opacity=".55";
-        b.addEventListener("click",function(){lsShow(l);});
+        b.appendChild(el("small","",lsDone(l.id)?"✓ Tamamlandı ("+lsD[l.id]+")":(gl?"🔒 Üyelere özel":(open?"Başla":(NC.on&&!NC.teacher&&!lsAsg(l)?"Atanmadı":"Kilitli")))));
+        b.disabled=!open&&!gl;if(!open)b.style.opacity=".55";
+        b.addEventListener("click",function(){if(gl){ndGate("İlk 5 dersten sonrası üyelere açıktır. Üyelik ücretsizdir.","ders-kilit");return;}lsShow(l);});
         d.appendChild(b);
       });
       box.appendChild(d);

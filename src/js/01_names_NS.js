@@ -1,10 +1,12 @@
   window.ND_SURUM="{{SURUM}}";
-  var names=["yazim","kutuphane","makam","usul","dersler","notadersleri","makamdersleri","hoca","akort","egzersiz","oyun","sinif"];
+  window.ndGuest=window.ndGuest||function(){return false;};window.ndGate=window.ndGate||function(){return true;};window.ndLog=window.ndLog||function(){};
+  var names=["yazim","kutuphane","makam","usul","dersler","notadersleri","makamdersleri","hoca","akort","egzersiz","oyun","sinif","yonetici"];
   function navKey(h){return (h==="notadersleri"||h==="makamdersleri")?"dersler":h;}
   function show(){
     var h=(location.hash||"").replace("#","");
     if(names.indexOf(h)<0)h="yazim";
     if(h==="hoca"&&!window.__ndTeacher)h="yazim";
+    if(h==="yonetici"&&!window.__ndAdmin)h="yazim";
     names.forEach(function(n){
       if(n==="notadersleri"||n==="makamdersleri")return;
       document.getElementById("v-"+n).classList.toggle("on",n===navKey(h));

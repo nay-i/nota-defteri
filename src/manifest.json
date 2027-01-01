@@ -25,6 +25,7 @@
  "src/html/28_giris_penceresi.html",
  "src/html/29_gorunum_oyun.html",
  "src/html/30_gorunum_sinif.html",
+ "src/html/31_gorunum_yonetici.html",
  "src/html/90_alt_ve_betik_baslangici.html",
  "src/js/01_names_NS.js",
  "src/js/02_ellP_draw.js",
@@ -71,5 +72,7 @@
  "src/js/42_ozellik_usulsuz_menu.js",
  "src/js/43_ozellik_porte_arac.js",
  "src/js/44_ozellik_kaydir_sik.js",
+ "src/js/45_ozellik_uyelik_kapisi.js",
+ "src/js/46_ozellik_akort_yatay.js",
  "src/html/99_son.html"
 ]

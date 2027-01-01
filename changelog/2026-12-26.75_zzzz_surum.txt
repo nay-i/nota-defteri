@@ -1,0 +1,1 @@
+- [2026-12-26.75] yeni taban sürüm: 2026-12-26.74 + Akort: Tambur yönü seçilebilir (Dikey/Yatay); tamburda 'Kaba' ön eki kaldırıldı

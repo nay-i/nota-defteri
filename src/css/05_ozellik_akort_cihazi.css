@@ -371,3 +371,37 @@ html.tn-fs,html.tn-fs body{overflow:hidden}
 #v-akort .tnx-bot .tnx-b{flex-basis:27%}
 #v-akort .tnx-bc #tnMsg{position:static;transform:none;width:auto;max-width:none;margin:0;padding:3px 6px;background:rgba(20,0,8,.35);border:1px solid rgba(224,189,90,.55);border-radius:8px;color:#fbefcf;font-size:11.5px;line-height:1.2;text-align:center;box-shadow:none;pointer-events:none;overflow:hidden;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:4;flex:1 1 auto;min-height:0}
 #v-akort .tnx-bc #tnMsg:empty{display:block;visibility:hidden}
+
+/* ==[ÖZELLİK: akort · yatay tambur düzeni · Claude]== */
+#tnCDir{white-space:nowrap}
+#tnDev[data-dir=h] #tnWh text{text-anchor:middle}
+#tnDev[data-dir=h] #tnWh .hcap{text-anchor:start;font:700 10px/1 system-ui,sans-serif;fill:#6b5520;opacity:.85;letter-spacing:.3px}
+#tnDev[data-dir=h] #tnWh .hcl{fill:#b43a20;opacity:.9;pointer-events:none}
+#tnDev[data-dir=h][data-st=ok] #tnWh .hcl{fill:#1f9a10}
+#tnDev[data-dir=h][data-st=mid] #tnWh .hcl{fill:#a3a010}
+#tnDev[data-dir=h] #tnWh .dn{font-size:16px}
+#tnDev[data-dir=h] #tnWh .dw{font-size:18px}
+#tnDev[data-dir=h] #tnWh .dx{font-size:13px}
+#tnDev[data-dir=h] #tnWh .d3n{fill:#3b2a0c;font-weight:700}
+#tnDev[data-dir=h] #tnWh .dl{fill:#3b2a0c;opacity:1;font-weight:700}
+#tnDev[data-dir=h] #tnWh .dh{font-size:14px;fill:#3b2a0c}
+#tnDev[data-dir=h] #tnWh #tnPtr{fill:#b43a20}
+#tnDev[data-dir=h] #tnWh{touch-action:none}
+/* yatay: tambur üstte tam genişlik, sent ölçeri altında yatay şerit */
+#v-akort .tnx[data-dir=h] .tnx-mid{flex-direction:column}
+#v-akort .tnx[data-dir=h] .tnx-mid .tnx-wh{width:100%;flex:none}
+#v-akort .tnx[data-dir=h] .tnx-vm{width:auto;height:58px;flex:none}
+#v-akort .tnx[data-dir=h] .tnx-vm .vm-h{top:50%;bottom:auto;left:auto;right:auto;width:auto;transform:translateY(-50%);padding:0 5px;font-size:10px}
+#v-akort .tnx[data-dir=h] .tnx-vm .vm-t{right:3px;left:auto}
+#v-akort .tnx[data-dir=h] .tnx-vm .vm-b{left:3px;right:auto}
+#v-akort .tnx.tnx.tnx[data-dir=h] .tnx-vm .tnx-scale{left:46px;right:46px;top:0;bottom:0}
+#v-akort .tnx.tnx.tnx[data-dir=h] .tnx-vm .tnx-scale .z{top:0;bottom:0;height:auto;background:linear-gradient(0deg,rgba(95,174,106,.35),rgba(123,209,136,.65),rgba(95,174,106,.35))}
+#v-akort .tnx.tnx.tnx[data-dir=h] .tnx-vm .tnx-scale .t{left:auto;right:auto;top:auto;bottom:0;width:2px;height:10px;margin:0 0 0 -1px}
+#v-akort .tnx.tnx.tnx[data-dir=h] .tnx-vm .tnx-scale .t.m{height:16px}
+#v-akort .tnx.tnx.tnx[data-dir=h] .tnx-vm .tnx-scale .t.M{height:22px;margin-left:-1px}
+#v-akort .tnx.tnx.tnx[data-dir=h] .tnx-vm .tnx-scale b{top:3px;bottom:auto;left:auto;transform:translateX(-50%);font:700 10px/1 Georgia,serif}
+#v-akort .tnx.tnx.tnx[data-dir=h] .tnx-vm .tnx-scale .mk{top:-2px;bottom:-2px;left:auto;right:auto;width:9px;height:auto;margin:0 0 0 -4px}
+/* ==[/ÖZELLİK: akort · yatay tambur düzeni]== */
+#v-akort .tnx.tnx[data-dir=h] .tnx-mid{justify-content:center;gap:16px}
+#v-akort .tnx.tnx[data-dir=h] .tnx-mid .tnx-wh{height:auto;min-height:0;flex:none;display:block}
+#v-akort .tnx.tnx[data-dir=h] .tnx-mid #tnWh{height:auto;max-height:none;width:100%}
