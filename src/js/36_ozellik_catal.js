@@ -87,11 +87,13 @@ ed.addEventListener("pointerdown",function(e){if(selMk&&!(e.target.closest&&e.ta
   var $=function(i){return document.getElementById(i);};
   function put(t){
     var mo=$("more");if(mo)mo.open=false;
-    if(!(typeof selMode!=="undefined"&&selMode&&selA>=0)){inf.textContent="Önce “Seç” ile çatalın kapsayacağı notayı ya da notaları seçin.";return;}
-    var a=selA,b=selB,o=notes[a],n=b-a+1,same=(o.hp===t&&o.hn===n);
+    var hasSel=typeof selMode!=="undefined"&&selMode&&selA>=0,a,b;
+    if(hasSel){a=selA;b=selB;}
+    else{if(!notes.length){inf.textContent="Önce nota yazın.";return;}a=b=(insAt>=0&&insAt<notes.length)?Math.max(0,insAt-1):notes.length-1;if(notes[a].r===1){inf.textContent="Çatal bir notaya konur; sus seçili değil.";return;}}
+    var o=notes[a],n=b-a+1,same=(o.hp===t&&o.hn===n);
     pushHist();
     if(same){delete o.hp;delete o.hn;}else{o.hp=t;o.hn=n;}
-    selKeep=true;commit();selA=a;selB=b;draw();selUpd();
+    if(hasSel){selKeep=true;commit();selA=a;selB=b;draw();selUpd();}else commit();
     inf.textContent=(same?"Çatal kaldırıldı":(t==="c"?"Crescendo":"Decrescendo")+" eklendi ("+n+" nota)")+" · "+inf.textContent;
   }
   $("hpP").addEventListener("click",function(){

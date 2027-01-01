@@ -31,3 +31,19 @@ body:not([data-tab="yazim"]) #gdTop{display:none}
 #barTool.on{background:#2f6fed;color:#fff;border-color:#2f6fed}
 .syg:hover path:not(.syhit),.tig:hover path:not(.tihit){stroke:#2f6fed}
 .syg.mksel path:not(.syhit),.tig.mksel path:not(.tihit){stroke:#2f6fed;stroke-width:3}
+
+/* 26.70: alt menü yana kaydırılır; oktav penceresi kalktı, tüm perdeler tek şeritte */
+.kbd .kwin{display:none!important}
+.kbd .kr1{min-width:0}
+.kbd .kscr{display:flex;gap:4px;align-items:center;flex:1 1 auto;min-width:0}
+.kbd .kscr>.btn{flex:0 0 auto}
+.kbd .kscr,.kbd .durrow,.kbd .keys{overflow-x:auto;overflow-y:hidden;scrollbar-width:none;-webkit-overflow-scrolling:touch;overscroll-behavior-x:contain;touch-action:pan-x;
+ -webkit-mask-image:linear-gradient(to right,transparent 0,#000 var(--fl,0px),#000 calc(100% - var(--fr,0px)),transparent 100%);mask-image:linear-gradient(to right,transparent 0,#000 var(--fl,0px),#000 calc(100% - var(--fr,0px)),transparent 100%)}
+.kbd .kscr::-webkit-scrollbar,.kbd .durrow::-webkit-scrollbar,.kbd .keys::-webkit-scrollbar{display:none}
+.kbd .durrow{flex-wrap:nowrap;min-width:0}
+.kbd .durrow>*{flex:0 0 auto}
+.kbd .durrow .pal{flex-wrap:nowrap}
+.kbd .keys{gap:3px;min-width:0}
+.kbd .keys button{flex:0 0 58px;width:58px}
+@media (min-width:860px){.kbd .keys button{flex-basis:64px;width:64px}}
+.kbd .kfav{border-style:dashed;color:var(--accent)}

@@ -50,12 +50,15 @@
       no=addAt(p.n,false);if(no){play(no);hint(nName(no.n)+" tekrar · "+durName());}return;
     }
     if(e.shiftKey&&(k==="ArrowUp"||k==="ArrowDown")){e.preventDefault();octOff+=k==="ArrowUp"?1:-1;octOff=Math.max(-2,Math.min(2,octOff));hint("Sıradaki nota "+(octOff===0?"en yakın oktavda":Math.abs(octOff)+" oktav "+(octOff>0?"yukarıda":"aşağıda")));return;}
+    if(k===","){e.preventDefault();B("mNf").click();hint("Nefes işareti");return;}
+    if(k==="<"){e.preventDefault();B("hpC").click();hint("Crescendo < (son nota)");return;}
+    if(k===">"){e.preventDefault();B("hpD").click();hint("Decrescendo > (son nota)");return;}
     if(k==="Backspace"){e.preventDefault();B("undo").click();return;}
   });
   var kb=B("kbKeys");
   if(kb)kb.addEventListener("click",function(){
     var d=B("more");if(d)d.open=false;
-    hint("Klavye ile hızlı yazma\n1–7 Do…Si (en yakın oktav) · 0 sus · R önceki notayı tekrarla\n+ / − süre uzat/kısalt · . noktalı · Shift+↑/↓ oktav · ⌫ geri al",9000);
+    hint("Klavye ile hızlı yazma\n1–7 Do…Si (en yakın oktav) · 0 sus · R önceki notayı tekrarla\n+ / − süre uzat/kısalt · . noktalı · Shift+↑/↓ oktav · ⌫ geri al\n, nefes · < crescendo · > decrescendo (son yazılan nota)",9000);
   });
 })();
 /* ==[/ÖZELLİK: klavyeyle hızlı nota girişi]== */

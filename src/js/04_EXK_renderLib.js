@@ -75,20 +75,21 @@
     if(pendBm){e.textContent=pendBm==="s"?"Serbest bölüm başlayacak: ilk notayı yazın":"Usule dönülecek: sıradaki notayı yazın";buildKeys();return;}
     e.textContent=Mm===Infinity?"Serbest ölçü (bitirmek için “Ölçüyü bitir”)":(r>0.01&&r<Mm-0.01)?"Kalan: "+vname(r):"Yeni ölçü başlıyor";buildKeys();
   }
-  var kw=3,kSig="",kbTr=false;
+  var kw=3,kSig="",kbTr=false,KW_W=58;
   /* ==[ÖZELLİK: tuşlarda Türk perde adları · Claude]== */ try{kbTr=localStorage.getItem("nd-trkeys")==="1";}catch(e){} /* ==[/ÖZELLİK: tuşlarda Türk perde adları]== */
-  function kwHome(){kw=Math.max(NMIN,Math.min(NMAX-7,md(kn)-1));kSig="";}
   var NN7=["Do","Re","Mi","Fa","Sol","La","Si"];
   function nName(n){return NN7[((n%7)+7)%7]+(4+Math.floor(n/7));}
+  var kwScroll=true;
+  function kwHome(){kw=Math.max(NMIN,Math.min(NMAX-7,md(kn)-1));kSig="";kwScroll=true;}
   function buildKeys(){
-    var sig=kw+"|"+key.join(",")+"|"+(kbTr?1:0),host=document.getElementById("keys"),i,n,j,o,b,g,tn;
+    var sig=key.join(",")+"|"+(kbTr?1:0)+"|"+kw,host=document.getElementById("keys"),i,n,j,o,b,g,tn,sl;
     if(sig===kSig||!host)return;
-    kSig=sig;host.innerHTML="";
-    for(i=0;i<8;i++){
-      n=kw+i;j=((n%7)+7)%7;o=4+Math.floor(n/7);
+    sl=host.scrollLeft;kSig=sig;host.innerHTML="";
+    for(n=NMIN;n<=NMAX;n++){
+      j=((n%7)+7)%7;o=4+Math.floor(n/7);
       b=document.createElement("button");b.type="button";
-      /* ==[ÖZELLİK: tuşlarda Türk perde adları · Claude]== */ tn=(kbTr&&typeof LNAT!=="undefined")?trNameP(lsP(n,key[j])):null; /* ==[/ÖZELLİK: tuşlarda Türk perde adları]== */
-      b.textContent=tn||(NN7[j]+((i===0||j===0)?String(o):""));if(tn)b.classList.add("tr");
+      tn=(kbTr&&typeof LNAT!=="undefined")?trNameP(lsP(n,key[j])):null;
+      b.textContent=tn||(NN7[j]+((n===NMIN||j===0)?String(o):""));if(tn)b.classList.add("tr");
       if(j===0)b.classList.add("oct");
       b.setAttribute("aria-label",NN7[j]+" "+o+". oktav");
       if(key[j]){g=document.createElement("span");g.className="kg";g.textContent=ac(key[j]);b.appendChild(g);}
@@ -98,6 +99,8 @@
       });})(n);
       host.appendChild(b);
     }
+    host.scrollLeft=kwScroll?Math.max(0,(kw-NMIN)*(KW_W+3)-4):sl;kwScroll=false;
+    try{host.dispatchEvent(new Event("scroll"));}catch(e){}
     document.getElementById("kbWin").textContent=nName(kw)+"–"+nName(kw+7);
   }
   document.getElementById("kbOL").addEventListener("click",function(){kw=Math.max(NMIN,kw-3);kSig="";buildKeys();});
