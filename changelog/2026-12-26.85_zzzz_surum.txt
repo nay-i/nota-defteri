@@ -1,0 +1,1 @@
+- [2026-12-26.85] yeni taban sürüm: 2026-12-26.84 + Çalma sesi: gerçek kayıttan Ney (22 örnek, uzun notalarda döngü)

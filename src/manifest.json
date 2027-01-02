@@ -34,6 +34,7 @@
  "src/js/05_TBL_exportWorks.js",
  "src/js/06_importJson_plKanun.js",
  "src/data/07_veri_KANS.js",
+ "src/data/08_veri_NEYS.js",
  "src/js/08_kkLoad_auBuild.js",
  "src/js/09_auRun_curSet.js",
  "src/js/10_printSrc_delSet.js",

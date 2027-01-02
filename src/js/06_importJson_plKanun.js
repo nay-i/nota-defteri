@@ -102,7 +102,7 @@
   function plFreq(o){return 440*Math.pow(2,(ak(o)-40+AHK)/53);}
   /* ==[/ÖZELLİK: ahenk (çalma perdesi)]== */
   var plVoice="kanunk",kanBuf={},kanN=0;
-  try{var vv=localStorage.getItem("nd-voice");if(vv==="sade"||vv==="kanun"||vv==="kanunk")plVoice=vv;}catch(e){}
+  try{var vv=localStorage.getItem("nd-voice");if(vv==="sade"||vv==="kanun"||vv==="kanunk"||vv==="ney")plVoice=vv;}catch(e){}
   function kanBuild(c,f){
     var key=Math.round(f*20),sr=22050,len=Math.floor(sr*2.6),buf,out,cents=[-1.6,0,1.4],pp=0.13,s,k,n,
         tau1=Math.max(0.7,Math.min(2.6,2.2*Math.pow(220/f,0.25))),K=Math.max(1,Math.min(14,Math.floor(9000/f))),pk=0,sc;
