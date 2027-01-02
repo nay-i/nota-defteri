@@ -1,6 +1,6 @@
 /* ==[ÖZELLİK: akort · Dijital görünüm (koyu ekran: perde adı, sent ölçeri, spektrum) · Claude]==
    Tambur (Dikey) ile aynı ölçüm verisini kullanır; yalnız gösterimi değiştirir. tnRender/tnIdle buraya bildirir. */
-var tnHz=false,dgSm=null,dgRaf=0,dgLast=null;
+var tnHz=false,dgSm=null,dgRaf=0,dgLast=null,dgOk=0,dgOkDone=false;
 function dgKaba(n){return String(n||"").replace(/^Kaba /,"");}
 function dgBuild(){
   var m=$u("dgMeter"),h="",i;
@@ -32,6 +32,13 @@ function dgRender(r){
   $u("dgSub").textContent=r?sub:($u("tnSub").textContent||"");
   $u("dgTg").textContent=$u("tnHzLine").textContent;
   $u("dgArr").setAttribute("data-a",arr);
+  var tg=$u("tnDg"),bn=$u("dgBan"),now=performance.now(),kan=tnS.inst==="kanun";
+  tg.setAttribute("data-a",arr);
+  if(arr==="ok"){if(!dgOk)dgOk=now;if(now-dgOk>1000&&!dgOkDone){dgOkDone=true;try{if(navigator.vibrate)navigator.vibrate(70);}catch(e){}}}
+  else{dgOk=0;if(arr)dgOkDone=false;}
+  bn.textContent=!r?(tnMs?"Bir ses çalın":"Mikrofonu açın"):(arr==="ok"?(dgOkDone?"✓ AKORTLANDI":"✓ AKORTLU"):(arr==="lo"?"SESİ YÜKSELT ▲":"SESİ ALÇALT ▼"));
+  bn.className="dg-ban"+(r?" a-"+arr:"");
+  if(r&&kan&&now-tnLast>400)bn.textContent+=" · son ölçüm";
   var k=$u("dgKnob"),z=$u("dgZone");
   if(k){k.style.left=(50+Math.max(-1,Math.min(1,c/50))*50)+"%";k.style.opacity=on?"1":".25";}
   if(z){var zl=Math.min(50,tol)/50*50;z.style.left=(50-zl)+"%";z.style.width=(zl*2)+"%";}

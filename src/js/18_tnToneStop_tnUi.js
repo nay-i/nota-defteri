@@ -2,7 +2,7 @@
   /* Perde adları: Arel–Ezgi–Uzdilek 53 koma, Çargâh = 0. [ad (Rast oktavı adlandırması), öteki oktavdaki adı] */
   var TN_PD={0:["Çargâh","Kaba Çargâh"],4:["Nîm Hicâz","Kaba Nîm Hicâz"],5:["Hicâz","Kaba Hicâz"],8:["Dik Hicâz","Kaba Dik Hicâz"],9:["Nevâ","Yegâh"],13:["Nîm Hisâr","Kaba Nîm Hisâr"],14:["Hisâr","Kaba Hisâr"],17:["Dik Hisâr","Kaba Dik Hisâr"],18:["Hüseynî","Hüseynî Aşîrân"],22:["Acem","Acem Aşîrân"],23:["Dik Acem","Dik Acem Aşîrân"],26:["Eviç","Irak"],27:["Mâhûr","Geveşt"],30:["Dik Mâhûr","Dik Geveşt"],31:["Râst","Gerdâniye"],35:["Nîm Zirgûle","Nîm Şehnâz"],36:["Zirgûle","Şehnâz"],39:["Dik Zirgûle","Dik Şehnâz"],40:["Dügâh","Muhayyer"],44:["Kürdî","Sünbüle"],45:["Dik Kürdî","Dik Sünbüle"],48:["Segâh","Tîz Segâh"],49:["Bûselik","Tîz Bûselik"],52:["Dik Bûselik","Tîz Dik Bûselik"]};
   var TN_UN={8:1,23:1,30:1,52:1};
-  var tnS={dir:"v",noi:0,dev:"",inst:"ney",sys:"53",anc:"dugah",kok:0,out:0,pu:0,ah:5,mode:"perde",ref:440,ince:0,tol:3,view:"yaz",lang:"tr",damp:2,wave:"sine",oct:0,all:0,tm:"tel"};
+  var tnS={tel:"tek",dir:"v",noi:0,dev:"",inst:"ney",sys:"53",anc:"dugah",kok:0,out:0,pu:0,ah:5,mode:"perde",ref:440,ince:0,tol:3,view:"yaz",lang:"tr",damp:2,wave:"sine",oct:0,all:0,tm:"tel"};
   var tnLock=null,tnLockW=null,tnMs=null,tnCtx=null,tnAn=null,tnBuf=null,tnRaf=0,tnT0=0,tnHist=[],tnLast=0,tnHold=false,tnShown=null,tnQuiet=0,tnOsc=null,tnStatic=false,tnLastR=null;
   var tnDragging=false,tnCur={u:0,c:0,s:0,per:53},tnTgt={u:0,c:0,s:0,on:false},tnAnim=0,tnLf=0,tnWhFor="",tnLiveT=0,tnLiveS="",tnRowEl={},tnRowOn=null,tnDlgBack=null,tnDlgDef=null;
   function tnLoad(){try{var o=JSON.parse(localStorage.getItem("nd-akort-v1")||"null");if(!o)return;
@@ -12,6 +12,7 @@
     if([0,1,2].indexOf(+o.noi)>=0)tnS.noi=+o.noi;
     if(typeof o.dev==="string"&&o.dev.length<300)tnS.dev=o.dev;
     if(o.sys==="53"||o.sys==="79")tnS.sys=o.sys;
+    if(o.tel==="tek"||o.tel==="uc")tnS.tel=o.tel;
     if(o.anc==="dugah"||o.anc==="rast")tnS.anc=o.anc;
     if([-2,-1,0,1].indexOf(+o.kok)>=0)tnS.kok=+o.kok;
     if(/^(karar|perde|serbest)$/.test(o.mode))tnS.mode=o.mode;
@@ -319,7 +320,7 @@
     if(tnLock!==null&&tnS.mode!=="serbest"){tnCur.s=tnTgt.s=12*Math.log(tnToneF()/tnRefHz())/Math.LN2;tnDrumDraw();}/* 3. tambur kilitli perdenin Batı karşılığını göstersin */
     for(i=0;i<ids.length;i++)$u(ids[i]).textContent="—";
     $u("tnTg").textContent=tnFmt(tnToneF(),2)+" Hz";
-    $u("tnNote").textContent="—";$u("tnSub").textContent=tnMs?"Bir ses çalın":"";$u("tnSub2").textContent="";tnDirSet(null);
+    $u("tnNote").textContent="—";$u("tnSub").textContent=tnMs?(tnS.inst==="kanun"?(tnS.tel==="uc"?"Üç teli birlikte çalın":"Tek tel çalın (diğer ikisini susturun)"):"Bir ses çalın"):"";$u("tnSub2").textContent="";tnDirSet(null);
     $u("tnCapN").textContent="—";$u("tnCapH").textContent="";
     $u("tnHzLine").textContent=tnTargetLine();
     $u("tnSt").className="tnst";$u("tnSt").textContent=tnMs?"Dinleniyor…":"Mikrofon kapalı";
@@ -443,6 +444,7 @@
       if(!best||e>best.e)best={e:e,buf:y,f0:cands[i]};
     }
     return best?{buf:best.buf,f0:best.f0,w:80}:{buf:buf,f0:base,w:80};}
+  var tnPrevRaw=0,tnAtk=0;
   var TN_GATE=[0,0.012,0.03],TN_CMIN=[0.8,0.8,0.85],tnWeak=0,tnWait=0,tnRec=[];
   /* kararlılık: son kareler birbirine yakın değilse (konuşma, koro) ölçümü gösterme */
   function tnStable(f,no){var n=no>1?4:3,i,mx,mn;tnRec.push(f);if(tnRec.length>n)tnRec.shift();if(tnRec.length<n)return false;
@@ -458,16 +460,20 @@
       if(no&&tnS.mode!=="serbest"&&(tnLock!==null||tnS.mode==="karar")){
         opt=tnFocus(tnBuf,tnCtx.sampleRate);bb=opt.buf;}
       d=tnDetect(bb,tnCtx.sampleRate,opt);
+      /* kanun: tel çalınınca ilk ~180 ms'lik "tık" (vuruş) yanlış frekans verir; o anı atla */
+      if(tnS.inst==="kanun"){if(raw>tnPrevRaw*2.2&&raw>0.01)tnAtk=now;tnPrevRaw=raw*.6+tnPrevRaw*.4;if(now-tnAtk<180){d=null;tnWait=now;}}
+      /* perde kilitliyken oktav hatası düzeltmesi: hedefe bir oktav uzak okunan ses yarıya/ikiye katlanır */
+      if(d&&tnLock!==null&&tnS.mode!=="serbest"){var tg=tnToneF(),c0=Math.abs(1200*Math.log(d.f/tg)/Math.LN2),mo,c1;[.5,2].forEach(function(q){c1=Math.abs(1200*Math.log(d.f*q/tg)/Math.LN2);if(c1<c0&&c1<150){c0=c1;mo=q;}});if(mo)d={f:d.f*mo,c:d.c,w:d.w};}
       if(d&&no&&raw<TN_GATE[no]){d=null;tnWeak=now;}
       if(d&&d.c>=TN_CMIN[no]&&no>1&&!tnStable(d.f,no)){d=null;tnWait=now;}
       if(d&&d.c>=TN_CMIN[no]){
         if(tnHist.length&&Math.abs(1200*Math.log(d.f/tnHist[tnHist.length-1])/Math.LN2)>60)tnHist=[];/* yeni sese atlandı: eski ölçümler bekletmesin */
-        tnHist.push(d.f);if(tnHist.length>5)tnHist.shift();
+        tnHist.push(d.f);if(tnHist.length>(tnS.inst==="kanun"&&tnS.tel==="uc"?11:5))tnHist.shift();
         s=tnHist.slice().sort(function(a,b){return a-b;});f=s[s.length>>1];
         tnLast=now;tnQuiet=0;
         if(!tnHold){tnShown=f;tnFeed(f);}
       }else{
-        if(now-tnLast>700){tnHist=[];if(!tnHold)tnIdle();}
+        if(now-tnLast>(tnS.inst==="kanun"?3500:700)){tnHist=[];if(!tnHold)tnIdle();}
         if(!d)tnQuiet++;
         $u("tnMsg").textContent=(no&&now-tnWeak<600&&now-tnLast>900)?"Ses eşiğin altında: mikrofonu çalgıya yaklaştırın ya da “Gürültülü ortam” ayarını gevşetin.":((tnQuiet>40&&now-tnLast>1500)?"Ses duyulmuyor. Telefonu ağza yaklaştırın, doğrudan mikrofona üflemeyin (rüzgâr sesi ölçümü bozar).":"");
       }
@@ -549,6 +555,7 @@
     return [
       {t:"Çalgı",get:tnS.inst==="kanun"?"Kanun (yazıldığı gibi öter)":"Ney (yazılandan bir oktav tiz)",type:"pick",cur:tnS.inst,opts:[{v:"ney",l:"Ney (yazılandan bir oktav tiz)"},{v:"kanun",l:"Kanun (yazıldığı gibi öter)"}],set:function(v){tnS.inst=v;tnLock=null;tnWhFor="";}},
       {t:"Ses sistemi",get:tnS.sys==="79"?"79 sesli (Yarman 2006)":"53 koma (Arel–Ezgi–Uzdilek)",type:"pick",cur:tnS.sys,opts:[{v:"53",l:"53 koma (Arel–Ezgi–Uzdilek)"},{v:"79",l:"79 sesli (Yarman 2006)"}],set:function(v){tnS.sys=v;tnLock=null;}},
+      tnS.inst==="kanun"?{t:"Kanun teli ölçümü",get:tnS.tel==="uc"?"Üç tel birlikte (ortalama)":"Tek tel (diğer ikisi susturulur)",type:"pick",cur:tnS.tel,opts:[{v:"tek",l:"Tek tel (diğer ikisini susturun)"},{v:"uc",l:"Üç tel birlikte (ortalama ölçülür)"}],set:function(v){tnS.tel=v;tnHist=[];}}:null,
       tnS.sys==="79"?{t:"79 sesli: sabit tutulan ses",get:tnS.anc==="dugah"?"Dügâh (karar)":"Râst",type:"pick",cur:tnS.anc,opts:[{v:"dugah",l:"Dügâh (karar sesi sabit)"},{v:"rast",l:"Râst (Râst sabit)"}],set:function(v){tnS.anc=v;}}:null,
       tnS.inst==="kanun"?{t:"Kanun oktavı",get:["2 oktav pes","1 oktav pes","Ney ile aynı","1 oktav tiz"][tnS.kok+2],type:"pick",cur:tnS.kok,opts:[{v:-2,l:"2 oktav pes"},{v:-1,l:"1 oktav pes"},{v:0,l:"Ney ile aynı"},{v:1,l:"1 oktav tiz"}],set:function(v){tnS.kok=+v;}}:null,
       {t:tnS.inst==="kanun"?"Ahenk":"Ney (ahenk)",get:a[1]+" · "+a[2],type:"pick",cur:tnS.ah,opts:TN_AH.map(function(z,i){return {v:i,l:z[1]+" ("+z[2]+")"};}),set:function(v){tnS.ah=+v;}},

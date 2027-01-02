@@ -1,0 +1,1 @@
+- [2026-12-26.79] yeni taban sürüm: 2026-12-26.78 + Akort: kanun için tek tel / üç tel birlikte ölçüm seçeneği
