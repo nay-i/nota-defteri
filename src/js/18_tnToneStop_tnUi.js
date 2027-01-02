@@ -471,6 +471,7 @@
         tnHist.push(d.f);if(tnHist.length>(tnS.inst==="kanun"&&tnS.tel==="uc"?11:5))tnHist.shift();
         s=tnHist.slice().sort(function(a,b){return a-b;});f=s[s.length>>1];
         tnLast=now;tnQuiet=0;
+        if(tnS.inst==="kanun"){dgEnv.push({t:now,v:raw});while(dgEnv.length&&now-dgEnv[0].t>3000)dgEnv.shift();}
         if(!tnHold){tnShown=f;tnFeed(f);}
       }else{
         if(now-tnLast>(tnS.inst==="kanun"?3500:700)){tnHist=[];if(!tnHold)tnIdle();}

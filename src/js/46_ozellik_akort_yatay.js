@@ -1,5 +1,22 @@
 /* ==[ÖZELLİK: akort · Dijital görünüm (koyu ekran: perde adı, sent ölçeri, spektrum) · Claude]==
    Tambur (Dikey) ile aynı ölçüm verisini kullanır; yalnız gösterimi değiştirir. tnRender/tnIdle buraya bildirir. */
+/* Vuru (üç telin birbirine yakın perdeleri yüzünden sesin dalgalanması): son ~3 sn'lik ses şiddeti zarfındaki dalgalanma hızı.
+   env: [{t:ms, v:rms}] ; dönüş: Hz ya da null (ölçülemiyor) */
+function dgBeat(env){
+  var n=env.length,i,a,b,sx=0,sy=0,sxx=0,sxy=0,y=[],m,z=0,last=null,zc=[],dur,ys;
+  if(n<30)return null;
+  dur=(env[n-1].t-env[0].t)/1000;if(dur<1.2)return null;
+  for(i=0;i<n;i++){var v=Math.log(Math.max(1e-5,env[i].v)),x=(env[i].t-env[0].t)/1000;y.push(v);sx+=x;sy+=v;sxx+=x*x;sxy+=x*v;}
+  b=(n*sxy-sx*sy)/(n*sxx-sx*sx||1);a=(sy-b*sx)/n;
+  for(i=0;i<n;i++)y[i]-=a+b*((env[i].t-env[0].t)/1000);
+  /* hafif yumuşatma */
+  ys=y.map(function(q,k){return ((y[k-1]===undefined?q:y[k-1])+q+(y[k+1]===undefined?q:y[k+1]))/3;});
+  m=0;for(i=0;i<n;i++)m+=Math.abs(ys[i]);m/=n;if(m<0.04)return 0;
+  for(i=1;i<n;i++){if(ys[i-1]<0&&ys[i]>=0)zc.push(env[i].t);}
+  if(zc.length<2)return 0;
+  return (zc.length-1)/((zc[zc.length-1]-zc[0])/1000);
+}
+var dgEnv=[];
 var tnHz=false,dgSm=null,dgRaf=0,dgLast=null,dgOk=0,dgOkDone=false;
 function dgKaba(n){return String(n||"").replace(/^Kaba /,"");}
 function dgBuild(){
@@ -29,6 +46,8 @@ function dgRender(r){
     $u("dgHz").textContent="—";$u("dgCt").textContent="—";
   }
   el.textContent=nm;el.className="dg-name"+(nm.length>13?" s3":(nm.length>8?" s2":""))+(on?"":" off");
+  if(r&&tnS.inst==="kanun"&&tnS.tel==="uc"){var bt=dgBeat(dgEnv);sub=(sub?sub+" · ":"")+(bt===null?"Vuru ölçülüyor…":(bt<0.3?"Vuru yok · teller eşit ✓":"Vuru "+tnFmt(bt,1)+" Hz · teller eşit değil"));}
+  if(!r)dgEnv=[];
   $u("dgSub").textContent=r?sub:($u("tnSub").textContent||"");
   $u("dgTg").textContent=$u("tnHzLine").textContent;
   $u("dgArr").setAttribute("data-a",arr);

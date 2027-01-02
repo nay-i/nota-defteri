@@ -416,3 +416,13 @@ html.tn-fs,html.tn-fs body{overflow:hidden}
 .dg-ch small{display:block;font-size:10.5px;opacity:.6}
 .dg-ch b{display:block;font-size:15px;font-weight:800;line-height:1.2}
 /* ==[/ÖZELLİK: akort · Dijital görünüm]== */
+/* tambur yazıları: daha büyük ve kalın */
+#tnWh .dn{font-size:22px;font-weight:800}
+#tnWh .da{font-size:16px;font-weight:800}
+#tnWh .dw{font-size:27px;font-weight:800}
+#tnWh .dx{font-size:16px;font-weight:800}
+#tnWh .d3n{font-size:30px;font-weight:800}
+#tnWh .d3a{font-size:23px;font-weight:800}
+#tnWh .dl{font-size:42px;font-weight:800}
+#tnWh .dla{font-size:34px;font-weight:800}
+#tnWh .dh{font-size:24px;font-weight:800}
