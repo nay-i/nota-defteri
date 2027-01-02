@@ -7,7 +7,7 @@
   var tnDragging=false,tnCur={u:0,c:0,s:0,per:53},tnTgt={u:0,c:0,s:0,on:false},tnAnim=0,tnLf=0,tnWhFor="",tnLiveT=0,tnLiveS="",tnRowEl={},tnRowOn=null,tnDlgBack=null,tnDlgDef=null;
   function tnLoad(){try{var o=JSON.parse(localStorage.getItem("nd-akort-v1")||"null");if(!o)return;
     if(o.ah>=0&&o.ah<TN_AH.length)tnS.ah=o.ah|0;
-    if(o.dir==="h"||o.dir==="v")tnS.dir=o.dir;
+    if(o.dir==="d"||o.dir==="h")tnS.dir="d";else if(o.dir==="v")tnS.dir="v";
     if(o.inst==="ney"||o.inst==="kanun")tnS.inst=o.inst;
     if([0,1,2].indexOf(+o.noi)>=0)tnS.noi=+o.noi;
     if(typeof o.dev==="string"&&o.dev.length<300)tnS.dev=o.dev;
@@ -303,7 +303,7 @@
     $u("tnJ").textContent=(r.j===null)?"—":(r.j===0?"0":(r.j>0?"+":"−")+Math.abs(r.j))+" koma";
     $u("tnSt").className="tnst "+S.cls;$u("tnSt").textContent=S.t;
     $u("tnDev").setAttribute("data-st",S.cls==="ok"?"ok":(near?"mid":"bad"));
-    tnOct(r.oct);tnTblMark(r.j);tnKick();
+    tnOct(r.oct);tnTblMark(r.j);tnKick();dgRender(r);
     j=r.j===null?r.snd0:(r.pd+" "+r.wr);
     if(j!==tnLiveS&&performance.now()-tnLiveT>900){tnLiveS=j;tnLiveT=performance.now();$u("tnLive").textContent=j+", "+S.t;}
   }
@@ -324,7 +324,7 @@
     $u("tnHzLine").textContent=tnTargetLine();
     $u("tnSt").className="tnst";$u("tnSt").textContent=tnMs?"Dinleniyor…":"Mikrofon kapalı";
     $u("tnDev").setAttribute("data-st","idle");
-    tnOct(tnOctOf(tnToneF()));tnTblMark(null);tnKick();
+    tnOct(tnOctOf(tnToneF()));tnTblMark(null);tnKick();dgRender(null);
   }
   var tnAutoJ=null,tnAutoN=0;
   function tnDirSet(r){

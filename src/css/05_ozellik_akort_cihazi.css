@@ -372,37 +372,42 @@ html.tn-fs,html.tn-fs body{overflow:hidden}
 #v-akort .tnx-bc #tnMsg{position:static;transform:none;width:auto;max-width:none;margin:0;padding:3px 6px;background:rgba(20,0,8,.35);border:1px solid rgba(224,189,90,.55);border-radius:8px;color:#fbefcf;font-size:11.5px;line-height:1.2;text-align:center;box-shadow:none;pointer-events:none;overflow:hidden;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:4;flex:1 1 auto;min-height:0}
 #v-akort .tnx-bc #tnMsg:empty{display:block;visibility:hidden}
 
-/* ==[ÖZELLİK: akort · yatay tambur düzeni · Claude]== */
+/* ==[ÖZELLİK: akort · Dijital görünüm · Claude]== */
 #tnCDir{white-space:nowrap}
-#tnDev[data-dir=h] #tnWh text{text-anchor:middle}
-#tnDev[data-dir=h] #tnWh .hcap{text-anchor:start;font:800 9.5px/1 system-ui,sans-serif;fill:#6b5520;letter-spacing:.4px}
-#tnDev[data-dir=h] #tnWh .hcd{font-weight:600;letter-spacing:0;fill:#7d6a35}
-#tnDev[data-dir=h] #tnWh .hcl{fill:#b43a20;opacity:.9;pointer-events:none}
-#tnDev[data-dir=h][data-st=ok] #tnWh .hcl{fill:#1f9a10}
-#tnDev[data-dir=h][data-st=mid] #tnWh .hcl{fill:#a3a010}
-#tnDev[data-dir=h] #tnWh .dn{font-size:14.5px;font-weight:800}
-#tnDev[data-dir=h] #tnWh .dw{font-size:22px}
-#tnDev[data-dir=h] #tnWh .dx{font-size:13px}
-#tnDev[data-dir=h] #tnWh .d3n{fill:#3b2a0c;font-weight:700}
-#tnDev[data-dir=h] #tnWh .dl{fill:#3b2a0c;opacity:1;font-weight:700}
-#tnDev[data-dir=h] #tnWh .dh{font-size:14px;fill:#3b2a0c}
-#tnDev[data-dir=h] #tnWh #tnPtr{fill:#b43a20}
-#tnDev[data-dir=h] #tnWh{touch-action:none}
-/* yatay: tambur üstte tam genişlik, sent ölçeri altında yatay şerit */
-#v-akort .tnx[data-dir=h] .tnx-mid{flex-direction:column}
-#v-akort .tnx[data-dir=h] .tnx-mid .tnx-wh{width:100%;flex:none}
-#v-akort .tnx[data-dir=h] .tnx-vm{width:auto;height:58px;flex:none}
-#v-akort .tnx[data-dir=h] .tnx-vm .vm-h{top:50%;bottom:auto;left:auto;right:auto;width:auto;transform:translateY(-50%);padding:0 5px;font-size:10px}
-#v-akort .tnx[data-dir=h] .tnx-vm .vm-t{right:3px;left:auto}
-#v-akort .tnx[data-dir=h] .tnx-vm .vm-b{left:3px;right:auto}
-#v-akort .tnx.tnx.tnx[data-dir=h] .tnx-vm .tnx-scale{left:46px;right:46px;top:0;bottom:0}
-#v-akort .tnx.tnx.tnx[data-dir=h] .tnx-vm .tnx-scale .z{top:0;bottom:0;height:auto;background:linear-gradient(0deg,rgba(95,174,106,.35),rgba(123,209,136,.65),rgba(95,174,106,.35))}
-#v-akort .tnx.tnx.tnx[data-dir=h] .tnx-vm .tnx-scale .t{left:auto;right:auto;top:auto;bottom:0;width:2px;height:10px;margin:0 0 0 -1px}
-#v-akort .tnx.tnx.tnx[data-dir=h] .tnx-vm .tnx-scale .t.m{height:16px}
-#v-akort .tnx.tnx.tnx[data-dir=h] .tnx-vm .tnx-scale .t.M{height:22px;margin-left:-1px}
-#v-akort .tnx.tnx.tnx[data-dir=h] .tnx-vm .tnx-scale b{top:3px;bottom:auto;left:auto;transform:translateX(-50%);font:700 10px/1 Georgia,serif}
-#v-akort .tnx.tnx.tnx[data-dir=h] .tnx-vm .tnx-scale .mk{top:-2px;bottom:-2px;left:auto;right:auto;width:9px;height:auto;margin:0 0 0 -4px}
-/* ==[/ÖZELLİK: akort · yatay tambur düzeni]== */
-#v-akort .tnx.tnx[data-dir=h] .tnx-mid{justify-content:center;gap:16px}
-#v-akort .tnx.tnx[data-dir=h] .tnx-mid .tnx-wh{height:auto;min-height:0;flex:none;display:block}
-#v-akort .tnx.tnx[data-dir=h] .tnx-mid #tnWh{height:auto;max-height:none;width:100%}
+.tdg{display:none}
+#v-akort .tnx[data-dir=d] .tnx-rd,#v-akort .tnx[data-dir=d] .tnx-mid{display:none}
+#v-akort .tnx[data-dir=d] .tdg{display:flex;flex-direction:column;gap:8px;margin:8px 0;padding:14px 14px 12px;border-radius:18px;background:linear-gradient(#171a20,#0f1116);color:#fff;border:3px solid #e0bd5a;box-shadow:0 0 0 2px #7a5a18,0 6px 14px rgba(20,0,5,.6);--dg:#5fe08a}
+#v-akort .tnx[data-dir=d][data-st=mid] .tdg{--dg:#e8c84a}
+#v-akort .tnx[data-dir=d][data-st=bad] .tdg{--dg:#ff7a5c}
+#v-akort .tnx.fs[data-dir=d] .tdg{flex:1 1 0;min-height:0}
+.dg-hd{font-size:12.5px;opacity:.7;text-align:center;min-height:16px}
+.dg-meter{position:relative;height:46px;border-radius:10px;background:#1f232b;overflow:hidden}
+.dg-meter i{position:absolute;bottom:0;width:2px;height:12px;margin-left:-1px;background:rgba(255,255,255,.35)}
+.dg-meter i.m{height:20px;background:rgba(255,255,255,.6)}
+.dg-meter i.z0{height:100%;width:2px;background:rgba(255,255,255,.55)}
+.dg-zone{position:absolute;top:0;bottom:0;background:rgba(95,224,138,.28);border-left:2px solid rgba(95,224,138,.7);border-right:2px solid rgba(95,224,138,.7)}
+.dg-knob{position:absolute;top:50%;left:50%;width:34px;height:34px;margin:-17px 0 0 -17px;border-radius:50%;background:#fff;box-shadow:0 0 0 3px var(--dg),0 2px 8px rgba(0,0,0,.6);transition:left .12s linear,box-shadow .2s;z-index:2}
+.dg-lbl{display:flex;justify-content:space-between;font-size:11px;font-weight:700;opacity:.55;margin-top:-4px}
+.dg-name{font:800 58px/1.05 Georgia,"Times New Roman",serif;text-align:center;letter-spacing:.3px;text-wrap:balance;padding:4px 0}
+.dg-name.s2{font-size:46px}.dg-name.s3{font-size:34px}
+.dg-name.off{opacity:.35}
+.dg-sub{text-align:center;font-size:13px;opacity:.7;min-height:0}
+.dg-sub:empty{display:none}
+.dg-sub{margin-top:-6px}
+.dg-row{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:0 6px}
+.dg-row b{font:500 30px/1 system-ui,sans-serif;letter-spacing:-.5px}
+.dg-row b:nth-of-type(1){flex:1}
+.dg-row b:last-child{font-size:24px;opacity:.9;text-align:right}
+.dg-arr{display:flex;flex-direction:column;gap:3px}
+.dg-arr i{display:block;width:0;height:0;border-left:9px solid transparent;border-right:9px solid transparent;opacity:.25}
+.dg-arr i.u{border-bottom:13px solid #fff}.dg-arr i.d{border-top:13px solid #fff}
+.dg-arr[data-a=lo] i.u{opacity:1;border-bottom-color:#ff7a5c}
+.dg-arr[data-a=hi] i.d{opacity:1;border-top-color:#ff7a5c}
+.dg-arr[data-a=ok] i{opacity:.9;border-bottom-color:#5fe08a;border-top-color:#5fe08a}
+.dg-sp{position:relative;height:120px;flex:1 1 auto;min-height:100px;border-radius:10px;background:#0b0d11;overflow:hidden}
+.dg-sp canvas{position:absolute;inset:0;width:100%;height:100%}
+.dg-ch{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.dg-ch div{background:#1f232b;border-radius:10px;padding:7px 6px;text-align:center}
+.dg-ch small{display:block;font-size:10.5px;opacity:.6}
+.dg-ch b{display:block;font-size:15px;font-weight:800;line-height:1.2}
+/* ==[/ÖZELLİK: akort · Dijital görünüm]== */
