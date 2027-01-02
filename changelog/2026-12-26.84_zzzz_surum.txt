@@ -1,0 +1,1 @@
+- [2026-12-26.84] yeni taban sürüm: 2026-12-26.83 + Akort: kanun mandal rehberi (Açık/Bakiye/K.Mücenneb/B.Mücenneb/Tanini); 79 sesli seçenekler kaldırıldı, yalnız 53 koma

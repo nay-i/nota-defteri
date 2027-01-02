@@ -19,6 +19,26 @@ function dgBeat(env){
 var dgEnv=[];
 var tnHz=false,dgSm=null,dgRaf=0,dgLast=null,dgOk=0,dgOkDone=false;
 function dgKaba(n){return String(n||"").replace(/^Kaba /,"");}
+/* Kanun mandal rehberi: açık telin (doğal perde) mandal konumları, koma olarak (Arel–Ezgi 24 perde sisteminde) */
+var DG_MD=[["Açık",0],["Bakiye",4],["K. Mücenneb",5],["B. Mücenneb",8],["Tanini",9]],dgMdKey="";
+function dgMandal(){
+  var el=$u("dgMd"),h="",i,k,j,key;
+  if(!el)return;
+  if(tnS.inst!=="kanun"){el.hidden=true;return;}
+  el.hidden=false;
+  key=tnLock+"|"+tnMandBase+"|"+tnS.ah+"|"+tnS.ref+"|"+tnS.ince+"|"+tnS.a53+"|"+tnS.kok;
+  if(key===dgMdKey)return;dgMdKey=key;
+  if(tnLock===null||tnMandBase===null){el.innerHTML='<div class="dg-mh">Mandal için önce bir tel seçip <b>Perdeye kilitle</b>yin</div>';return;}
+  h='<div class="dg-mt">'+dgKaba(tnPerdeAd(tnMandBase,tnPcOf(tnMandBase)))+' teli · mandal</div><div class="dg-mc">';
+  for(i=0;i<DG_MD.length;i++){k=DG_MD[i][1];j=tnMandBase+k;
+    h+='<button type="button" data-k="'+k+'" class="'+(tnLock===j?"on":"")+'"><span>'+DG_MD[i][0]+'</span><b>'+tnFmt(tnFreqJ(j),1)+' Hz</b></button>';}
+  el.innerHTML=h+'</div>';
+}
+function dgMdClick(e){
+  var b=e.target.closest&&e.target.closest("button[data-k]");if(!b||tnMandBase===null)return;
+  tnMandChip=true;try{tnLockSet(tnMandBase+(+b.getAttribute("data-k")));}finally{tnMandChip=false;}
+  dgMdKey="";dgMandal();
+}
 function dgBuild(){
   var m=$u("dgMeter"),h="",i;
   if(!m||m.getAttribute("data-b"))return;m.setAttribute("data-b","1");
@@ -26,7 +46,7 @@ function dgBuild(){
   m.insertAdjacentHTML("afterbegin",'<div class="dg-zone" id="dgZone"></div>'+h);
 }
 function dgRender(r){
-  var el=$u("dgName");if(!el)return;dgLast=r;
+  var el=$u("dgName");if(!el)return;dgLast=r;dgMandal();
   var nm,sub="",c=0,on=!!r,ct,arr="",tol=tnS.tol;
   dgBuild();
   if(r){
@@ -107,6 +127,7 @@ function dgApply(){
   else if(window.__tnDrumFit){window.__tnDrumFit();tnWhFor="";tnBuildWheel();tnKick();}
 }
 (function(){
+  var md=$u("dgMd");if(md)md.addEventListener("click",dgMdClick);
   var b=$u("tnCDir");
   if(b)b.addEventListener("click",function(){tnS.dir=(tnS.dir==="d")?"v":"d";tnSave();dgApply();});
   window.addEventListener("hashchange",function(){if(tnS.dir==="d"&&!dgRaf)dgRaf=requestAnimationFrame(dgSpec);});

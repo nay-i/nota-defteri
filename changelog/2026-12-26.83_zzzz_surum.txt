@@ -1,0 +1,1 @@
+- [2026-12-26.83] yeni taban sürüm: 2026-12-26.82 + Akort: 53 komada sabit tutulan ses seçeneği (Nevâ sabit / Dügâh sabit); kanunda varsayılan Nevâ

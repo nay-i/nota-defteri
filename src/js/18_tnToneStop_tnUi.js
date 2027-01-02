@@ -2,7 +2,7 @@
   /* Perde adları: Arel–Ezgi–Uzdilek 53 koma, Çargâh = 0. [ad (Rast oktavı adlandırması), öteki oktavdaki adı] */
   var TN_PD={0:["Çargâh","Kaba Çargâh"],4:["Nîm Hicâz","Kaba Nîm Hicâz"],5:["Hicâz","Kaba Hicâz"],8:["Dik Hicâz","Kaba Dik Hicâz"],9:["Nevâ","Yegâh"],13:["Nîm Hisâr","Kaba Nîm Hisâr"],14:["Hisâr","Kaba Hisâr"],17:["Dik Hisâr","Kaba Dik Hisâr"],18:["Hüseynî","Hüseynî Aşîrân"],22:["Acem","Acem Aşîrân"],23:["Dik Acem","Dik Acem Aşîrân"],26:["Eviç","Irak"],27:["Mâhûr","Geveşt"],30:["Dik Mâhûr","Dik Geveşt"],31:["Râst","Gerdâniye"],35:["Nîm Zirgûle","Nîm Şehnâz"],36:["Zirgûle","Şehnâz"],39:["Dik Zirgûle","Dik Şehnâz"],40:["Dügâh","Muhayyer"],44:["Kürdî","Sünbüle"],45:["Dik Kürdî","Dik Sünbüle"],48:["Segâh","Tîz Segâh"],49:["Bûselik","Tîz Bûselik"],52:["Dik Bûselik","Tîz Dik Bûselik"]};
   var TN_UN={8:1,23:1,30:1,52:1};
-  var tnS={tel:"tek",dir:"v",noi:0,dev:"",inst:"ney",sys:"53",anc:"dugah",kok:0,out:0,pu:0,ah:5,mode:"perde",ref:440,ince:0,tol:3,view:"yaz",lang:"tr",damp:2,wave:"sine",oct:0,all:0,tm:"tel"};
+  var tnS={a53:"",tel:"tek",dir:"v",noi:0,dev:"",inst:"ney",sys:"53",anc:"dugah",kok:0,out:0,pu:0,ah:5,mode:"perde",ref:440,ince:0,tol:3,view:"yaz",lang:"tr",damp:2,wave:"sine",oct:0,all:0,tm:"tel"};
   var tnLock=null,tnLockW=null,tnMs=null,tnCtx=null,tnAn=null,tnBuf=null,tnRaf=0,tnT0=0,tnHist=[],tnLast=0,tnHold=false,tnShown=null,tnQuiet=0,tnOsc=null,tnStatic=false,tnLastR=null;
   var tnDragging=false,tnCur={u:0,c:0,s:0,per:53},tnTgt={u:0,c:0,s:0,on:false},tnAnim=0,tnLf=0,tnWhFor="",tnLiveT=0,tnLiveS="",tnRowEl={},tnRowOn=null,tnDlgBack=null,tnDlgDef=null;
   function tnLoad(){try{var o=JSON.parse(localStorage.getItem("nd-akort-v1")||"null");if(!o)return;
@@ -11,8 +11,9 @@
     if(o.inst==="ney"||o.inst==="kanun")tnS.inst=o.inst;
     if([0,1,2].indexOf(+o.noi)>=0)tnS.noi=+o.noi;
     if(typeof o.dev==="string"&&o.dev.length<300)tnS.dev=o.dev;
-    if(o.sys==="53"||o.sys==="79")tnS.sys=o.sys;
+    tnS.sys="53";
     if(o.tel==="tek"||o.tel==="uc")tnS.tel=o.tel;
+    if(o.a53==="dugah"||o.a53==="neva")tnS.a53=o.a53;
     if(o.anc==="dugah"||o.anc==="rast")tnS.anc=o.anc;
     if([-2,-1,0,1].indexOf(+o.kok)>=0)tnS.kok=+o.kok;
     if(/^(karar|perde|serbest)$/.test(o.mode))tnS.mode=o.mode;
@@ -29,7 +30,8 @@
   }catch(e){}}
   function tnSave(){try{localStorage.setItem("nd-akort-v1",JSON.stringify(tnS));}catch(e){}}
   function tnRefHz(){return tnS.ref*Math.pow(2,tnS.ince/1200);}
-  function tnKr(){return tnRefHz()*Math.pow(2,(TN_AH[tnS.ah][0]+12+(tnS.inst==="kanun"?12*tnS.kok:0))/12);}/* ney yazılandan bir oktav tiz öter: Mansur Dügâh'ı La3 yazılır, La4 (440 Hz) duyulur */
+  function tnA53(){return tnS.a53||(tnS.inst==="kanun"?"neva":"dugah");}
+  function tnKr(){var k=tnRefHz()*Math.pow(2,(TN_AH[tnS.ah][0]+12+(tnS.inst==="kanun"?12*tnS.kok:0))/12);if(tnS.sys!=="79"&&tnA53()==="neva")k*=Math.pow(2,500/1200-22/53);return k;}/* ney yazılandan bir oktav tiz öter: Mansur Dügâh'ı La3 yazılır, La4 (440 Hz) duyulur */
   /* ==[ÖZELLİK: 79 sesli sistem (Yarman 2006, 79 MOS 159-tET) · Claude]==
      Makaledeki tablodaki perde adı karşılıkları: Râst'tan sent. 53 koma değerinden farkı hesaplanır; adı geçmeyen perdeler 53 komada kalır. */
   var TN_Y79={31:0,35:90.554,39:181.107,40:196.200,44:286.753,45:316.938,48:392.399,49:407.491,0:498.045,4:588.599,8:679.152,9:701.955,13:792.509,17:883.062,18:898.155,22:988.708,23:1018.893,26:1094.354,27:1109.446};
@@ -385,8 +387,10 @@
     if(top<w.scrollTop+34)w.scrollTop=Math.max(0,top-34);
     else if(bot>w.scrollTop+w.clientHeight)w.scrollTop=bot-w.clientHeight;
   }
+  var tnMandBase=null,tnMandChip=false;
   function tnLockSet(j){
     var k;
+    if(!tnMandChip)tnMandBase=j;
     if(tnLock!==null&&tnRowEl[tnLock])tnRowEl[tnLock].classList.remove("lk");
     tnLock=j;tnLockW=null;
     if(j!==null&&tnRowEl[j])tnRowEl[j].classList.add("lk");
@@ -555,9 +559,6 @@
     var a=TN_AH[tnS.ah];
     return [
       {t:"Çalgı",get:tnS.inst==="kanun"?"Kanun (yazıldığı gibi öter)":"Ney (yazılandan bir oktav tiz)",type:"pick",cur:tnS.inst,opts:[{v:"ney",l:"Ney (yazılandan bir oktav tiz)"},{v:"kanun",l:"Kanun (yazıldığı gibi öter)"}],set:function(v){tnS.inst=v;tnLock=null;tnWhFor="";}},
-      {t:"Ses sistemi",get:tnS.sys==="79"?"79 sesli (Yarman 2006)":"53 koma (Arel–Ezgi–Uzdilek)",type:"pick",cur:tnS.sys,opts:[{v:"53",l:"53 koma (Arel–Ezgi–Uzdilek)"},{v:"79",l:"79 sesli (Yarman 2006)"}],set:function(v){tnS.sys=v;tnLock=null;}},
-      tnS.inst==="kanun"?{t:"Kanun teli ölçümü",get:tnS.tel==="uc"?"Üç tel birlikte (ortalama)":"Tek tel (diğer ikisi susturulur)",type:"pick",cur:tnS.tel,opts:[{v:"tek",l:"Tek tel (diğer ikisini susturun)"},{v:"uc",l:"Üç tel birlikte (ortalama ölçülür)"}],set:function(v){tnS.tel=v;tnHist=[];}}:null,
-      tnS.sys==="79"?{t:"79 sesli: sabit tutulan ses",get:tnS.anc==="dugah"?"Dügâh (karar)":"Râst",type:"pick",cur:tnS.anc,opts:[{v:"dugah",l:"Dügâh (karar sesi sabit)"},{v:"rast",l:"Râst (Râst sabit)"}],set:function(v){tnS.anc=v;}}:null,
       tnS.inst==="kanun"?{t:"Kanun oktavı",get:["2 oktav pes","1 oktav pes","Ney ile aynı","1 oktav tiz"][tnS.kok+2],type:"pick",cur:tnS.kok,opts:[{v:-2,l:"2 oktav pes"},{v:-1,l:"1 oktav pes"},{v:0,l:"Ney ile aynı"},{v:1,l:"1 oktav tiz"}],set:function(v){tnS.kok=+v;}}:null,
       {t:tnS.inst==="kanun"?"Ahenk":"Ney (ahenk)",get:a[1]+" · "+a[2],type:"pick",cur:tnS.ah,opts:TN_AH.map(function(z,i){return {v:i,l:z[1]+" ("+z[2]+")"};}),set:function(v){tnS.ah=+v;}},
       {t:"Ölçüm biçimi",get:tnModeL(),type:"pick",cur:tnS.mode,opts:[{v:"perde",l:"Perde (53 koma)"},{v:"karar",l:"Yalnız karar sesi (ney akordu)"},{v:"serbest",l:"Serbest (12 ses)"}],set:function(v){tnS.mode=v;tnLock=null;$u("tnLk").setAttribute("aria-pressed","false");}},
@@ -803,8 +804,7 @@
   (function(){
     $u("tnCSys").addEventListener("click",function(){tnOptOpen("Ses sistemi",[
       {t:"12 sesli (Batı)",d:"Eşit aralıklı Batı sesleri; harf ve frekans tamburları birlikte",on:tnS.mode==="serbest",fn:function(){tnQSet("ser");}},
-      {t:"53 koma",d:"Arel–Ezgi–Uzdilek: klasik Türk müziği perdeleri",on:tnS.mode!=="serbest"&&tnS.sys==="53",fn:function(){tnSysSet("53");}},
-      {t:"79 sesli",d:"Yarman (2006): kanun ve ney için 79 sesli düzen",on:tnS.mode!=="serbest"&&tnS.sys==="79",fn:function(){tnSysSet("79");}}]);});
+      {t:"53 koma",d:"Arel–Ezgi–Uzdilek: klasik Türk müziği perdeleri",on:tnS.mode!=="serbest"&&tnS.sys==="53",fn:function(){tnSysSet("53");}},]);});
     $u("tnCNoi").addEventListener("click",function(){tnOptOpen("Ortam",[
       {t:"Sessiz",d:"Sakin ortam: duyulan her sesi en yakın perdeye göre ölçer",on:tnS.noi===0,fn:function(){tnS.noi=0;tnSave();tnQUi();}},
       {t:"Gürültülü",d:"Yakındaki sesi dinler; ilk ses sabit kalınca perdeye kilitlenir",on:tnS.noi===1,fn:function(){tnS.noi=1;tnSave();tnQUi();}},
